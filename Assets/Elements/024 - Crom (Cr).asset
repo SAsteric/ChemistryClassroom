@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 024 - Crom (Cr)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 24
-  symbol: Cr
   englishName: Chromium
   vietnameseName: Crom
-  molecularFormula: 
-  formationReaction: "Cr2O3 + 2Al \u2192 2Cr + Al2O3"
   isColorless: 0
   color: {r: 0.7647059, g: 0.78431374, b: 0.8, a: 1}
+  atomicNumber: 24
+  symbol: Cr
+  molecularFormula: 
+  formationReaction: "Cr2O3 + 2Al \u2192 2Cr + Al2O3"

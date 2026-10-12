@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "030 - K\u1EBDm (Zn)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 30
-  symbol: Zn
   englishName: Zinc
   vietnameseName: "K\u1EBDm"
-  molecularFormula: 
-  formationReaction: "ZnO + C \u2192 Zn + CO"
   isColorless: 0
   color: {r: 0.7019608, g: 0.7294118, b: 0.75686276, a: 1}
+  atomicNumber: 30
+  symbol: Zn
+  molecularFormula: 
+  formationReaction: "ZnO + C \u2192 Zn + CO"

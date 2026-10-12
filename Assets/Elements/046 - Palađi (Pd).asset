@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "046 - Pala\u0111i (Pd)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 46
-  symbol: Pd
   englishName: Palladium
   vietnameseName: "Pala\u0111i"
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7882353, g: 0.8, b: 0.80784315, a: 1}
+  atomicNumber: 46
+  symbol: Pd
+  molecularFormula: 
+  formationReaction: 

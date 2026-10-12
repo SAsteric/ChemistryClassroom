@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "080 - Th\u1EE7y ng\xE2n (Hg)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 80
-  symbol: Hg
   englishName: Mercury
   vietnameseName: "Th\u1EE7y ng\xE2n"
-  molecularFormula: 
-  formationReaction: "2HgO \u2192 2Hg + O2"
   isColorless: 0
   color: {r: 0.77254903, g: 0.79607844, b: 0.8156863, a: 1}
+  atomicNumber: 80
+  symbol: Hg
+  molecularFormula: 
+  formationReaction: "2HgO \u2192 2Hg + O2"

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "082 - Ch\xEC (Pb)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 82
-  symbol: Pb
   englishName: Lead
   vietnameseName: "Ch\xEC"
-  molecularFormula: 
-  formationReaction: "PbO + H2 \u2192 Pb + H2O"
   isColorless: 0
   color: {r: 0.41960785, g: 0.4509804, b: 0.47058824, a: 1}
+  atomicNumber: 82
+  symbol: Pb
+  molecularFormula: 
+  formationReaction: "PbO + H2 \u2192 Pb + H2O"

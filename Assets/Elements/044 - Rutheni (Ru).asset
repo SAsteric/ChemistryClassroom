@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 044 - Rutheni (Ru)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 44
-  symbol: Ru
   englishName: Ruthenium
   vietnameseName: Rutheni
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7607843, g: 0.7764706, b: 0.7921569, a: 1}
+  atomicNumber: 44
+  symbol: Ru
+  molecularFormula: 
+  formationReaction: 

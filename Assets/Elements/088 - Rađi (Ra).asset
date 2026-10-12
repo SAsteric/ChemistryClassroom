@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "088 - Ra\u0111i (Ra)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 88
-  symbol: Ra
   englishName: Radium
   vietnameseName: "Ra\u0111i"
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7647059, g: 0.78039217, b: 0.79607844, a: 1}
+  atomicNumber: 88
+  symbol: Ra
+  molecularFormula: 
+  formationReaction: 

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 020 - Canxi (Ca)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 20
-  symbol: Ca
   englishName: Calcium
   vietnameseName: Canxi
-  molecularFormula: 
-  formationReaction: "CaCl2 \u2192 Ca + Cl2 (\u0111i\u1EC7n ph\xE2n)"
   isColorless: 0
   color: {r: 0.75686276, g: 0.7764706, b: 0.79607844, a: 1}
+  atomicNumber: 20
+  symbol: Ca
+  molecularFormula: 
+  formationReaction: "CaCl2 \u2192 Ca + Cl2 (\u0111i\u1EC7n ph\xE2n)"

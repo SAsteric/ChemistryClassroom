@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 090 - Thori (Th)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 90
-  symbol: Th
   englishName: Thorium
   vietnameseName: Thori
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.6901961, g: 0.69803923, b: 0.7137255, a: 1}
+  atomicNumber: 90
+  symbol: Th
+  molecularFormula: 
+  formationReaction: 

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 019 - Kali (K)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 19
-  symbol: K
   englishName: Potassium
   vietnameseName: Kali
-  molecularFormula: 
-  formationReaction: "Na + KCl \u2192 K + NaCl (ch\u01B0ng c\u1EA5t)"
   isColorless: 0
   color: {r: 0.76862746, g: 0.7882353, b: 0.80784315, a: 1}
+  atomicNumber: 19
+  symbol: K
+  molecularFormula: 
+  formationReaction: "Na + KCl \u2192 K + NaCl (ch\u01B0ng c\u1EA5t)"

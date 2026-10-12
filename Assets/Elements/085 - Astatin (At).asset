@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 085 - Astatin (At)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 85
-  symbol: At
   englishName: Astatine
   vietnameseName: Astatin
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.23137255, g: 0.20784314, b: 0.25882354, a: 1}
+  atomicNumber: 85
+  symbol: At
+  molecularFormula: 
+  formationReaction: 

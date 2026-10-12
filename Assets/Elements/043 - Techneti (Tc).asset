@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 043 - Techneti (Tc)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 43
-  symbol: Tc
   englishName: Technetium
   vietnameseName: Techneti
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.6627451, g: 0.6784314, b: 0.6862745, a: 1}
+  atomicNumber: 43
+  symbol: Tc
+  molecularFormula: 
+  formationReaction: 

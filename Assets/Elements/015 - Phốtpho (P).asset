@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "015 - Ph\u1ED1tpho (P)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 15
-  symbol: P
   englishName: Phosphorus
   vietnameseName: "Ph\u1ED1tpho"
-  molecularFormula: P4
-  formationReaction: "2Ca3(PO4)2 + 10C + 6SiO2 \u2192 6CaSiO3 + 10CO + P4"
   isColorless: 0
   color: {r: 0.9607843, g: 0.9411765, b: 0.7529412, a: 1}
+  atomicNumber: 15
+  symbol: P
+  molecularFormula: P4
+  formationReaction: "2Ca3(PO4)2 + 10C + 6SiO2 \u2192 6CaSiO3 + 10CO + P4"

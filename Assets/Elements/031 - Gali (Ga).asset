@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 031 - Gali (Ga)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 31
-  symbol: Ga
   englishName: Gallium
   vietnameseName: Gali
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.74509805, g: 0.77254903, b: 0.8156863, a: 1}
+  atomicNumber: 31
+  symbol: Ga
+  molecularFormula: 
+  formationReaction: 

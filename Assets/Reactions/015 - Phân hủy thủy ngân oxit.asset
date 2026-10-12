@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "015 - Ph\xE2n h\u1EE7y th\u1EE7y ng\xE2n oxit"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 529746ca580295449a7a18d6305ea3ba, type: 2}
+    count: 2
+  products:
+  - substance: {fileID: 11400000, guid: 0c258c9204e4414428001be416b91f44, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1
+  conditions: 1
+  description: "Ph\xE2n h\u1EE7y th\u1EE7y ng\xE2n oxit"

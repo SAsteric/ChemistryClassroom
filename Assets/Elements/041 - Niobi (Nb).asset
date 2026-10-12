@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 041 - Niobi (Nb)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 41
-  symbol: Nb
   englishName: Niobium
   vietnameseName: Niobi
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.654902, g: 0.67058825, b: 0.6901961, a: 1}
+  atomicNumber: 41
+  symbol: Nb
+  molecularFormula: 
+  formationReaction: 

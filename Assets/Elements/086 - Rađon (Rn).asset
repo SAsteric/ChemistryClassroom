@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "086 - Ra\u0111on (Rn)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 86
-  symbol: Rn
   englishName: Radon
   vietnameseName: "Ra\u0111on"
-  molecularFormula: 
-  formationReaction: 
   isColorless: 1
   color: {r: 1, g: 1, b: 1, a: 1}
+  atomicNumber: 86
+  symbol: Rn
+  molecularFormula: 
+  formationReaction: 

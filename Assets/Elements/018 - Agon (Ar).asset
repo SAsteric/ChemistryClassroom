@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 018 - Agon (Ar)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 18
-  symbol: Ar
   englishName: Argon
   vietnameseName: Agon
-  molecularFormula: 
-  formationReaction: 
   isColorless: 1
   color: {r: 1, g: 1, b: 1, a: 1}
+  atomicNumber: 18
+  symbol: Ar
+  molecularFormula: 
+  formationReaction: 

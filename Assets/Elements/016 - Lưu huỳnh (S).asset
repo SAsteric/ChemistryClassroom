@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "016 - L\u01B0u hu\u1EF3nh (S)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 16
-  symbol: S
   englishName: Sulfur
   vietnameseName: "L\u01B0u hu\u1EF3nh"
-  molecularFormula: S8
-  formationReaction: 
   isColorless: 0
   color: {r: 1, g: 0.88235295, b: 0.27058825, a: 1}
+  atomicNumber: 16
+  symbol: S
+  molecularFormula: S8
+  formationReaction: 

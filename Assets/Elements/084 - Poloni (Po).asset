@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 084 - Poloni (Po)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 84
-  symbol: Po
   englishName: Polonium
   vietnameseName: Poloni
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.69803923, g: 0.67058825, b: 0.72156864, a: 1}
+  atomicNumber: 84
+  symbol: Po
+  molecularFormula: 
+  formationReaction: 

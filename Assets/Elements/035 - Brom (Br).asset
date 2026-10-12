@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 035 - Brom (Br)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 35
-  symbol: Br
   englishName: Bromine
   vietnameseName: Brom
-  molecularFormula: Br2
-  formationReaction: "2NaBr + Cl2 \u2192 2NaCl + Br2"
   isColorless: 0
   color: {r: 0.6, g: 0.17254902, b: 0.05490196, a: 1}
+  atomicNumber: 35
+  symbol: Br
+  molecularFormula: Br2
+  formationReaction: "2NaBr + Cl2 \u2192 2NaCl + Br2"

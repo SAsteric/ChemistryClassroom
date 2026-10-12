@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 003 - Liti (Li)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 3
-  symbol: Li
   englishName: Lithium
   vietnameseName: Liti
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7882353, g: 0.80784315, b: 0.83137256, a: 1}
+  atomicNumber: 3
+  symbol: Li
+  molecularFormula: 
+  formationReaction: 

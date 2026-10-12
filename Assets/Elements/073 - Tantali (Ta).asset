@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 073 - Tantali (Ta)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 73
-  symbol: Ta
   englishName: Tantalum
   vietnameseName: Tantali
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.627451, g: 0.65882355, b: 0.6901961, a: 1}
+  atomicNumber: 73
+  symbol: Ta
+  molecularFormula: 
+  formationReaction: 

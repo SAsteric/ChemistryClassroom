@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 025 - Mangan (Mn)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 25
-  symbol: Mn
   englishName: Manganese
   vietnameseName: Mangan
-  molecularFormula: 
-  formationReaction: "3MnO2 + 4Al \u2192 3Mn + 2Al2O3"
   isColorless: 0
   color: {r: 0.6039216, g: 0.627451, b: 0.64705884, a: 1}
+  atomicNumber: 25
+  symbol: Mn
+  molecularFormula: 
+  formationReaction: "3MnO2 + 4Al \u2192 3Mn + 2Al2O3"

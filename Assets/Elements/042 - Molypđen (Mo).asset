@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "042 - Molyp\u0111en (Mo)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 42
-  symbol: Mo
   englishName: Molybdenum
   vietnameseName: "Molyp\u0111en"
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.6039216, g: 0.61960787, b: 0.6313726, a: 1}
+  atomicNumber: 42
+  symbol: Mo
+  molecularFormula: 
+  formationReaction: 

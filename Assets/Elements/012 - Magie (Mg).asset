@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 012 - Magie (Mg)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 12
-  symbol: Mg
   englishName: Magnesium
   vietnameseName: Magie
-  molecularFormula: 
-  formationReaction: "MgCl2 \u2192 Mg + Cl2 (\u0111i\u1EC7n ph\xE2n)"
   isColorless: 0
   color: {r: 0.7764706, g: 0.79607844, b: 0.81960785, a: 1}
+  atomicNumber: 12
+  symbol: Mg
+  molecularFormula: 
+  formationReaction: "MgCl2 \u2192 Mg + Cl2 (\u0111i\u1EC7n ph\xE2n)"

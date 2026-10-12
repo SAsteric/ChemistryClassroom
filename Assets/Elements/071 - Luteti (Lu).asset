@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 071 - Luteti (Lu)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 71
-  symbol: Lu
   englishName: Lutetium
   vietnameseName: Luteti
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
+  atomicNumber: 71
+  symbol: Lu
+  molecularFormula: 
+  formationReaction: 

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "079 - V\xE0ng (Au)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 79
-  symbol: Au
   englishName: Gold
   vietnameseName: "V\xE0ng"
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 1, g: 0.84313726, b: 0, a: 1}
+  atomicNumber: 79
+  symbol: Au
+  molecularFormula: 
+  formationReaction: 

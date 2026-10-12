@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 092 - Urani (U)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 92
-  symbol: U
   englishName: Uranium
   vietnameseName: Urani
-  molecularFormula: 
-  formationReaction: "UF4 + 2Mg \u2192 U + 2MgF2"
   isColorless: 0
   color: {r: 0.5568628, g: 0.5764706, b: 0.59607846, a: 1}
+  atomicNumber: 92
+  symbol: U
+  molecularFormula: 
+  formationReaction: "UF4 + 2Mg \u2192 U + 2MgF2"

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 113 - Nihoni (Nh)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 113
-  symbol: Nh
   englishName: Nihonium
   vietnameseName: Nihoni
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7529412, g: 0.76862746, b: 0.78431374, a: 1}
+  atomicNumber: 113
+  symbol: Nh
+  molecularFormula: 
+  formationReaction: 

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 051 - Antimon (Sb)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 51
-  symbol: Sb
   englishName: Antimony
   vietnameseName: Antimon
-  molecularFormula: 
-  formationReaction: "Sb2O3 + 3C \u2192 2Sb + 3CO"
   isColorless: 0
   color: {r: 0.6784314, g: 0.69803923, b: 0.7294118, a: 1}
+  atomicNumber: 51
+  symbol: Sb
+  molecularFormula: 
+  formationReaction: "Sb2O3 + 3C \u2192 2Sb + 3CO"

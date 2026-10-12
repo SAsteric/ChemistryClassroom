@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: "029 - \u0110\u1ED3ng (Cu)"
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 29
-  symbol: Cu
   englishName: Copper
   vietnameseName: "\u0110\u1ED3ng"
-  molecularFormula: 
-  formationReaction: "CuO + H2 \u2192 Cu + H2O"
   isColorless: 0
   color: {r: 0.72156864, g: 0.4509804, b: 0.2, a: 1}
+  atomicNumber: 29
+  symbol: Cu
+  molecularFormula: 
+  formationReaction: "CuO + H2 \u2192 Cu + H2O"

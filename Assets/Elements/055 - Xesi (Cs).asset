@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 055 - Xesi (Cs)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 55
-  symbol: Cs
   englishName: Caesium
   vietnameseName: Xesi
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.8509804, g: 0.7607843, b: 0.39215687, a: 1}
+  atomicNumber: 55
+  symbol: Cs
+  molecularFormula: 
+  formationReaction: 

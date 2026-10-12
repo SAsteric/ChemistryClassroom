@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 083 - Bitmut (Bi)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 83
-  symbol: Bi
   englishName: Bismuth
   vietnameseName: Bitmut
-  molecularFormula: 
-  formationReaction: 
   isColorless: 0
   color: {r: 0.7058824, g: 0.6862745, b: 0.7294118, a: 1}
+  atomicNumber: 83
+  symbol: Bi
+  molecularFormula: 
+  formationReaction: 

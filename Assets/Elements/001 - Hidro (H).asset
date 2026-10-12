@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 001 - Hidro (H)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 1
-  symbol: H
   englishName: Hydrogen
   vietnameseName: Hidro
-  molecularFormula: H2
-  formationReaction: "Zn + 2HCl \u2192 ZnCl2 + H2"
   isColorless: 1
   color: {r: 1, g: 1, b: 1, a: 1}
+  atomicNumber: 1
+  symbol: H
+  molecularFormula: H2
+  formationReaction: "Zn + 2HCl \u2192 ZnCl2 + H2"

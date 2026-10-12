@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 014 - Silic (Si)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 14
-  symbol: Si
   englishName: Silicon
   vietnameseName: Silic
-  molecularFormula: 
-  formationReaction: "SiO2 + 2C \u2192 Si + 2CO"
   isColorless: 0
   color: {r: 0.49803922, g: 0.54509807, b: 0.59607846, a: 1}
+  atomicNumber: 14
+  symbol: Si
+  molecularFormula: 
+  formationReaction: "SiO2 + 2C \u2192 Si + 2CO"

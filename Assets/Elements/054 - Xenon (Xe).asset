@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a793e40ccd9b0ce458f0dd4e697fe4f0, type: 3}
   m_Name: 054 - Xenon (Xe)
   m_EditorClassIdentifier: Assembly-CSharp::ElementData
-  atomicNumber: 54
-  symbol: Xe
   englishName: Xenon
   vietnameseName: Xenon
-  molecularFormula: 
-  formationReaction: 
   isColorless: 1
   color: {r: 1, g: 1, b: 1, a: 1}
+  atomicNumber: 54
+  symbol: Xe
+  molecularFormula: 
+  formationReaction: 
