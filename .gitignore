@@ -1,0 +1,33 @@
+# Unity auto-generated folders — regenerated per machine, NEVER commit
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+
+# Never ignore asset meta files
+!/[Aa]ssets/**/*.meta
+
+# IDE junk
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+
+# Builds & exports — share via GitHub Releases, not commits
+*.apk
+*.aab
+*.unitypackage
+
+# OS junk
+.DS_Store
+Thumbs.db
