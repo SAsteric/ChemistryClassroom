@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Aluminium
   vietnameseName: "Nh\xF4m"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 27
   color: {r: 0.7254902, g: 0.74509805, b: 0.7607843, a: 1}
   atomicNumber: 13
   symbol: Al

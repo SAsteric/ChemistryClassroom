@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Magnesium oxide
   vietnameseName: Magie oxit
   isColorless: 0
+  isLiquid: 0
+  molarMass: 40
   color: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}
   formula: MgO
   description: "B\u1ED9t tr\u1EAFng, s\u1EA3n ph\u1EA9m \u0111\u1ED1t magie"

@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Copper(II) oxide
   vietnameseName: "\u0110\u1ED3ng (II) oxit"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 80
   color: {r: 0.12941177, g: 0.12941177, b: 0.12941177, a: 1}
   formula: CuO
   description: "B\u1ED9t \u0111en"

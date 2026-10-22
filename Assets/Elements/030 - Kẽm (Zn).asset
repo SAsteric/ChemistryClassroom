@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Zinc
   vietnameseName: "K\u1EBDm"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 65
   color: {r: 0.7019608, g: 0.7294118, b: 0.75686276, a: 1}
   atomicNumber: 30
   symbol: Zn

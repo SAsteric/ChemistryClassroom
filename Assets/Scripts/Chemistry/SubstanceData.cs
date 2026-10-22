@@ -17,6 +17,10 @@ public abstract class SubstanceData : ScriptableObject
     [Tooltip("Không màu? (khí, dung dịch trong...)")]
     public bool isColorless;
 
+    public bool isLiquid;
+
+    public float molarMass;
+
     public Color color = Color.white;
 
     /// <summary>Số lượng chất trong phản ứng / Amount used in reactions.</summary>

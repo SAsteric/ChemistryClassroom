@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Carbon monoxide
   vietnameseName: Cacbon monoxit
   isColorless: 1
+  isLiquid: 0
+  molarMass: 28
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: CO
   description: "Kh\xED kh\xF4ng m\xE0u, R\u1EA4T \u0110\u1ED8C"

@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Bromine
   vietnameseName: Brom
   isColorless: 0
+  isLiquid: 0
+  molarMass: 80
   color: {r: 0.6, g: 0.17254902, b: 0.05490196, a: 1}
   atomicNumber: 35
   symbol: Br

@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Manganese
   vietnameseName: Mangan
   isColorless: 0
+  isLiquid: 0
+  molarMass: 55
   color: {r: 0.6039216, g: 0.627451, b: 0.64705884, a: 1}
   atomicNumber: 25
   symbol: Mn

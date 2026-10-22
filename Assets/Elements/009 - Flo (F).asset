@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Fluorine
   vietnameseName: Flo
   isColorless: 0
+  isLiquid: 0
+  molarMass: 19
   color: {r: 0.94509804, g: 0.9019608, b: 0.49411765, a: 1}
   atomicNumber: 9
   symbol: F

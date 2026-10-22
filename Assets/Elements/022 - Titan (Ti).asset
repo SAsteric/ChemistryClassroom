@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Titanium
   vietnameseName: Titan
   isColorless: 0
+  isLiquid: 0
+  molarMass: 48
   color: {r: 0.7019608, g: 0.7176471, b: 0.7372549, a: 1}
   atomicNumber: 22
   symbol: Ti

@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Gold
   vietnameseName: "V\xE0ng"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 179
   color: {r: 1, g: 0.84313726, b: 0, a: 1}
   atomicNumber: 79
   symbol: Au

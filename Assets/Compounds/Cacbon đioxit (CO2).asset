@@ -15,8 +15,9 @@ MonoBehaviour:
   englishName: Carbon dioxide
   vietnameseName: "Cacbon \u0111ioxit"
   isColorless: 1
+  isLiquid: 0
+  molarMass: 44
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: CO2
-  description: "Kh\xED kh\xF4ng m\xE0u, n\u1EB7ng h\u01A1n kh\xF4ng kh\xED; l\xE0m
-    \u0111\u1EE5c n\u01B0\u1EDBc v\xF4i trong"
+  description: "Kh\xED kh\xF4ng m\xE0u, n\u1EB7ng h\u01A1n kh\xF4ng kh\xED; l\xE0m \u0111\u1EE5c n\u01B0\u1EDBc v\xF4i trong"
   composedOf: []

@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Iron(III) oxide
   vietnameseName: "S\u1EAFt (III) oxit"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 160
   color: {r: 0.54509807, g: 0.22745098, b: 0.11764706, a: 1}
   formula: Fe2O3
   description: "G\u1EC9 s\u1EAFt, m\xE0u n\xE2u \u0111\u1ECF"

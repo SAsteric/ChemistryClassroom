@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Iodine
   vietnameseName: "I\u1ED1t"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 172
   color: {r: 0.32156864, g: 0.1764706, b: 0.41960785, a: 1}
   atomicNumber: 53
   symbol: I

@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Cobalt
   vietnameseName: Coban
   isColorless: 0
+  isLiquid: 0
+  molarMass: 59
   color: {r: 0.49411765, g: 0.5411765, b: 0.5882353, a: 1}
   atomicNumber: 27
   symbol: Co

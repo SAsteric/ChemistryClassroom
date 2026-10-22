@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Sulfur dioxide
   vietnameseName: "L\u01B0u hu\u1EF3nh \u0111ioxit"
   isColorless: 1
+  isLiquid: 0
+  molarMass: 64
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: SO2
   description: "Kh\xED kh\xF4ng m\xE0u, m\xF9i h\u1EAFc"

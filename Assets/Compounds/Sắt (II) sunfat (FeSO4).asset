@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Iron(II) sulfate
   vietnameseName: "S\u1EAFt (II) sunfat"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 152
   color: {r: 0.49803922, g: 0.65882355, b: 0.41960785, a: 1}
   formula: FeSO4
   description: "Dung d\u1ECBch xanh l\u1EE5c nh\u1EA1t"

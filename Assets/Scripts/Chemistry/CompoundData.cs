@@ -7,6 +7,7 @@ public class CompoundData : SubstanceData
     [Tooltip("Công thức hóa học / Chemical formula (H2O, NaCl, CaCO3...)")]
     public string formula;
 
+
     [TextArea(2, 4)]
     public string description;
 
