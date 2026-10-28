@@ -21,7 +21,6 @@ public class BeakerController : MonoBehaviour
     [SerializeField] private float currentVolumeMl = 0f;      // Tổng thể tích hiện tại (ml)
     [SerializeField] private ReactionCondition currentCondition = ReactionCondition.None;
 
-    // Cấu trúc lưu trữ chi tiết: Chất nào -> Chiếm bao nhiêu ml trong cốc
     private readonly Dictionary<SubstanceData, float> substanceVolumes = new Dictionary<SubstanceData, float>();
 
     private void Awake()
@@ -33,8 +32,6 @@ public class BeakerController : MonoBehaviour
 
         UpdateVisuals();
     }
-
-    //Các Thao Tác Tương Tác & Chọn Thể Tích
 
     /// <summary>
     /// Cho phép Người dùng chọn trước lượng dung dịch muốn rót
@@ -111,7 +108,6 @@ public class BeakerController : MonoBehaviour
     {
         if (reactionDatabase == null || substanceVolumes.Count == 0) return;
 
-        // Lấy danh sách các chất đang có mặt trong cốc
         var presentSubstances = new HashSet<SubstanceData>(substanceVolumes.Keys);
 
         ReactionData bestReaction = reactionDatabase.FindBest(presentSubstances, currentCondition);
@@ -124,10 +120,8 @@ public class BeakerController : MonoBehaviour
 
     private void ExecuteReaction(ReactionData reaction)
     {
-        // 1. GỌI HÀM SO SÁNH SỐ MOL ĐỂ TÌM CHẤT HẾT VÀ TỈ LỆ PHẢN ỨNG
         float reactionScale = GetLimitingReactionScale(reaction);
 
-        // Nếu <= 0 nghĩa là không đủ chất để phản ứng
         if (reactionScale <= 0f || reactionScale == float.MaxValue)
         {
             return;
@@ -135,7 +129,6 @@ public class BeakerController : MonoBehaviour
 
         Debug.Log("Phản ứng đang xảy ra!");
 
-        // 2. TRỪ CHẤT THAM GIA ĐÃ BỊ TIÊU THỤ (Lượng dư tự động giữ nguyên)
         List<SubstanceData> keysToRemove = new List<SubstanceData>();
 
         foreach (var reactant in reaction.reactants)
@@ -143,14 +136,11 @@ public class BeakerController : MonoBehaviour
             SubstanceData sub = reactant.substance;
             int coef = Mathf.Max(1, reactant.count);
 
-            // Số mol bị tiêu thụ = Tỉ lệ giới hạn * Hệ số phương trình
             float consumedMoles = reactionScale * coef;
 
-            // Quy đổi mol về lại khối lượng để trừ
             float consumedMass = CalculateMassFromMoles(sub, consumedMoles);
             substanceVolumes[sub] -= consumedMass;
 
-            // Dọn dẹp các chất đã phản ứng hết sạch (sai số float)
             if (substanceVolumes[sub] <= 0.001f)
             {
                 keysToRemove.Add(sub);
@@ -162,14 +152,12 @@ public class BeakerController : MonoBehaviour
             substanceVolumes.Remove(key);
         }
 
-        // 3. CỘNG THÊM SẢN PHẨM SINH RA TỪ PHẢN ỨNG
         foreach (var product in reaction.products)
         {
             if (product.substance == null) continue;
 
             int coef = Mathf.Max(1, product.count);
 
-            // Số mol sinh ra = Tỉ lệ giới hạn * Hệ số phương trình
             float producedMoles = reactionScale * coef;
             float producedMass = CalculateMassFromMoles(product.substance, producedMoles);
 
@@ -183,7 +171,6 @@ public class BeakerController : MonoBehaviour
             }
         }
 
-        // 4. Cập nhật lại UI hiển thị
         RecalculateTotalVolume();
         UpdateVisuals();
     }
@@ -231,17 +218,6 @@ public class BeakerController : MonoBehaviour
             }
 
             liquidRenderer.material.color = blendedColor;
-        }
-    }
-    //Nhận Biết Hạt Nước Tự Động (Particle Physics)
-
-    private void OnParticleCollision(GameObject other)
-    {
-        var source = other.GetComponentInParent<ParticleEmitterSource>();
-        //if (source != null && source.chemicalData != null)
-        {
-            // Mỗi hạt nước chạm vào tương đương với 1ml (hoặc cấu hình tùy ý)
-            //AddSubstance(source.chemicalData, 1f);
         }
     }
     private float CalculateMassFromMoles(SubstanceData substance, float moles)

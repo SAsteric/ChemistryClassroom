@@ -10,10 +10,12 @@ public class PipetController : MonoBehaviour
     [Header("Trạng thái hiện tại (Read Only)")]
     [SerializeField] private SubstanceData heldSubstance;       // Chất lỏng đang giữ trong Pipet
     [SerializeField] private float heldVolumeMl = 0f;            // Thể tích đang giữ (ml)
+    [SerializeField] public float defaultSuckAmount = 1f;
 
     [Header("Visuals")]
     [SerializeField] private Renderer pipetteLiquidRenderer;
     [SerializeField] private Transform pipetteLiquidTransform;
+
 
     /// <summary>
     /// Hút dung dịch từ Chai (Bottle)
