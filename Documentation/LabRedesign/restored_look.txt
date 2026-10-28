@@ -1,0 +1,30 @@
+Renderers restored to original material references: 348
+Restored light Lighting/Directional Light intensity=1 bake=Mixed
+Restored light Lighting/Den/Area Light intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (1) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (2) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (3) intensity=1,49 bake=Baked
+Restored light Lighting/Den/Area Light (4) intensity=1,16 bake=Baked
+Restored light Lighting/Den/Area Light (6) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (7) intensity=1,24 bake=Baked
+Restored light Lighting/Den/Area Light (8) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (9) intensity=1,15 bake=Baked
+Restored light Lighting/Den/Area Light (10) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (11) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (12) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (13) intensity=0,98 bake=Baked
+Restored light Lighting/Den/Area Light (5) intensity=1,49 bake=Baked
+Restored light Lighting/Den/Area Light (14) intensity=1,49 bake=Baked
+Restored light Lighting/Den/Area Light (15) intensity=1,49 bake=Baked
+Restored light Lighting/Den/Area Light (16) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (17) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (18) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Area Light (19) intensity=1,36 bake=Baked
+Restored light Lighting/Den/Spot Light (1) intensity=2 bake=Realtime
+Restored light Lighting/Den/Spot Light (2) intensity=2 bake=Realtime
+Restored light Lighting/Den/Spot Light (3) intensity=2 bake=Realtime
+Restored light Lighting/Den/Spot Light (5) intensity=2 bake=Realtime
+Restored light Lighting/Den/Spot Light (6) intensity=0,48 bake=Realtime
+Restored light Lighting/Den/Spot Light intensity=4,32 bake=Realtime
+Restored light Lighting/Den/Area Light (20) intensity=1 bake=Baked
+Ambient and reflection settings restored from pre-redesign snapshot.

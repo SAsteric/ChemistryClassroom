@@ -1,0 +1,3 @@
+Restored original parts per station: 18
+Original assembly bounds: (4.14, 1.68, 1.93)
+Worktop Y: 1,171599
