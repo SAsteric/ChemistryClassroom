@@ -1,0 +1,15 @@
+Starting real Play Mode test
+FPS start: (-2.20, 0.16, 6.10); Camera.main=MainCamera
+WAYPOINT PASS 0 at (-2.20, 0.16, 10.01)
+WAYPOINT PASS 1 at (-2.20, 0.16, 14.31)
+WAYPOINT PASS 2 at (-8.30, 0.16, 14.49)
+WAYPOINT PASS 3 at (-8.49, 0.16, 10.70)
+WAYPOINT PASS 4 at (-8.50, 0.16, 5.80)
+WAYPOINT PASS 5 at (-2.66, 0.16, 5.60)
+WAYPOINT PASS 6 at (-2.49, 0.16, 2.49)
+WAYPOINT PASS 7 at (1.62, 0.16, 2.31)
+WAYPOINT PASS 8 at (4.11, 0.16, 2.30)
+WAYPOINT PASS 9 at (1.99, 0.16, 1.93)
+Cabinet E open angles: 99,99999,99,99999
+Cabinet E close PASS. Main door angle=(0.00, 265.00, 0.00)
+ALL PLAY TESTS PASSED

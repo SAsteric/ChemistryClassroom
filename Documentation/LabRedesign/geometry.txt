@@ -1,0 +1,19 @@
+Lab stations: 4
+Station_01 bounds center=(-5.60, 0.92, 8.00) size=(4.14, 1.68, 1.93)
+Station_02 bounds center=(1.50, 0.92, 8.00) size=(4.14, 1.68, 1.93)
+Station_03 bounds center=(-5.60, 0.92, 12.50) size=(4.14, 1.68, 1.93)
+Station_04 bounds center=(1.50, 0.92, 12.50) size=(4.14, 1.68, 1.93)
+Storage cabinets: 3
+Chemical_Cabinet_01 bounds min=(-5.45, 0.08, 0.36) max=(-3.95, 2.43, 0.94)
+Chemical_Cabinet_02 bounds min=(-2.20, 0.08, 0.36) max=(-0.70, 2.43, 0.94)
+Chemical_Cabinet_03 bounds min=(1.05, 0.08, 0.36) max=(2.55, 2.43, 0.94)
+Clearance (-2.20, 0.00, 10.20): PASS
+Clearance (-2.20, 0.00, 14.50): PASS
+Clearance (-8.50, 0.00, 14.50): PASS
+Clearance (-8.50, 0.00, 10.50): PASS
+Clearance (-8.50, 0.00, 5.60): PASS
+Clearance (-2.48, 0.00, 5.60): PASS
+Clearance (-2.48, 0.00, 2.30): PASS
+Clearance (1.80, 0.00, 2.30): PASS
+Clearance (4.30, 0.00, 2.30): PASS
+Clearance (1.80, 0.00, 1.90): PASS

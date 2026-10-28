@@ -1,0 +1,6 @@
+Missing scripts: 0
+Active renderers: 723
+Active lights: 30
+Shadow lights: 22
+Active cameras: 1
+Room doorway: original x=-2.48, z=4.13 retained. Existing DoorController reference preserved.
