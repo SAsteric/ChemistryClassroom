@@ -17,6 +17,8 @@ public class InventoryManager : MonoBehaviour
     private PickupItem currentEquippedItem = null;
     private int currentEquippedIndex = -1; // Lưu vị trí ô đang cầm
 
+    private InputSystem_Actions input;
+
     void Start()
     {
         if (itemNameText != null) itemNameText.text = "";
@@ -67,7 +69,12 @@ public class InventoryManager : MonoBehaviour
 
     public void EquipItem(int slotIndex)
     {
-        if (inventory[slotIndex] == null) return;
+        if (inventory[slotIndex] == null) 
+        {
+            playerHand.gameObject.SetActive(false);
+            Debug.Log("Hiện không có item nào ở ô vật phẩm này!");
+            return; 
+        }
 
         if (currentEquippedItem == inventory[slotIndex])
         {
@@ -81,6 +88,7 @@ public class InventoryManager : MonoBehaviour
             currentEquippedItem.transform.SetParent(this.transform);
         }
 
+        playerHand.gameObject.SetActive(true);
         currentEquippedItem = inventory[slotIndex];
         currentEquippedIndex = slotIndex;
 
@@ -104,6 +112,7 @@ public class InventoryManager : MonoBehaviour
     {
         if (currentEquippedItem != null)
         {
+            playerHand.gameObject.SetActive(false);
             currentEquippedItem.gameObject.SetActive(false);
             currentEquippedItem.transform.SetParent(this.transform);
             currentEquippedItem = null;
@@ -115,6 +124,8 @@ public class InventoryManager : MonoBehaviour
     public void DropCurrentItem()
     {
         if (currentEquippedItem == null) return;
+
+        playerHand.gameObject.SetActive(false);
 
         currentEquippedItem.transform.SetParent(null);
 

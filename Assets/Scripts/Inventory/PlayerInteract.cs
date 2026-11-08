@@ -1,36 +1,59 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class PlayerInteract : MonoBehaviour
 {
     public float interactRange = 3f; // Khoảng cách với tới
     public InventoryManager inventoryManager; // Kéo object InventorySystem vào đây
 
+    private InputSystem_Actions input;
     private Camera cam;
 
-    void Start()
+    void Awake()
     {
+        input = new InputSystem_Actions();
         cam = GetComponent<Camera>();
+        if (cam == null)
+        {
+            cam = Camera.main;
+        }
     }
 
-    void Update()
+    void OnEnable()
     {
-        // Bấm chuột trái để nhặt đồ
-        if (Input.GetMouseButtonDown(0))
+        input.Enable();
+        input.Player.Attack.performed += OnAttackPerformed;
+    }
+
+    void OnDisable()
+    {
+        input.Player.Attack.performed -= OnAttackPerformed;
+        input.Disable();
+    }
+    private void OnAttackPerformed(InputAction.CallbackContext context)
+    {
+        PickItem();
+    }
+    public void PickItem()
+    {
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+        RaycastHit hit;
+
+        // Nếu tia ngắm trúng một vật gì đó
+        if (Physics.Raycast(ray, out hit, interactRange))
         {
-            Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-            RaycastHit hit;
+            // Kiểm tra xem vật đó có gắn script PickupItem không
+            PickupItem itemToPick = hit.collider.GetComponent<PickupItem>();
 
-            // Nếu tia ngắm trúng một vật gì đó
-            if (Physics.Raycast(ray, out hit, interactRange))
+            if (itemToPick != null)
             {
-                // Kiểm tra xem vật đó có gắn script PickupItem không
-                PickupItem itemToPick = hit.collider.GetComponent<PickupItem>();
-
-                if (itemToPick != null)
-                {
-                    inventoryManager.AddItem(itemToPick);
-                }
+                inventoryManager.AddItem(itemToPick);
             }
         }
+    }
+    public void DebugChu()
+    {
+        Debug.Log("da nhan nut");
     }
 }
