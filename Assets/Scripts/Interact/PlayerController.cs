@@ -8,8 +8,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("Camera Look")]
     public Camera cam;
-    public float xSensitivity = 30f;
-    public float ySensitivity = 30f;
+    public float xSensitivity = 10f;
+    public float ySensitivity = 10f;
 
     [Header("References")]
     public InventoryManager inventory;
