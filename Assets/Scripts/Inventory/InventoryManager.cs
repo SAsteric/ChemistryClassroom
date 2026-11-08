@@ -17,7 +17,6 @@ public class InventoryManager : MonoBehaviour
     private PickupItem currentEquippedItem = null;
     private int currentEquippedIndex = -1; // Lưu vị trí ô đang cầm
 
-    private InputSystem_Actions input;
 
     void Start()
     {
@@ -25,6 +24,10 @@ public class InventoryManager : MonoBehaviour
         foreach (var icon in slotIcons)
         {
             if (icon != null) icon.color = new Color(1, 1, 1, 0);
+        }
+        if(mainCam == null)
+        {
+            mainCam = Camera.main;
         }
     }
 
