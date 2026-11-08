@@ -683,7 +683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6121968157016623125, guid: dfcfa8cdeb1acf14d9e4204ddc263ff5, type: 3}
       propertyPath: previewProgress
-      value: 0.46
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6601945890030161404, guid: dfcfa8cdeb1acf14d9e4204ddc263ff5, type: 3}
       propertyPath: m_Name

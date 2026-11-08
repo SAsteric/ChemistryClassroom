@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 1667630636857684892}
   - component: {fileID: 1448736617523675753}
   - component: {fileID: 1722352588209254142}
+  - component: {fileID: 4929795325915917819}
+  - component: {fileID: 4997625568615377827}
   m_Layer: 0
   m_Name: Liquid
   m_TagString: Untagged
@@ -114,6 +116,33 @@ CapsuleCollider:
   m_Height: 0.106106795
   m_Direction: 1
   m_Center: {x: -0.002808379, y: 0.050633203, z: 0}
+--- !u!114 &4929795325915917819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972352599573890166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b93584589c8db4ab406cee5c73110b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VesselLiquidLevel
+  fullLiquid: {fileID: 8648097273072157912, guid: 3f44b2fca30385c4db28c6a6d6b5bcbe, type: 3}
+  heightPercent: 100
+--- !u!114 &4997625568615377827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1972352599573890166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 651b06bfa55e7f942b7e9146f00be9bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LiquidTint
+  liquidColor: {r: 0.30196065, g: 0.68235296, b: 0.8509804, a: 0.47058824}
 --- !u!1 &8644284845318963540
 GameObject:
   m_ObjectHideFlags: 0
