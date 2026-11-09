@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f8c0d61b49c2c5d47a4e24a1baf86158
+guid: 673a130fb4808d24b840b802fe737717
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8253147458560141331
-    second: UI_Khuay_0
+      213: 4620562217168050260
+    second: UI_LightBurner_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Khuay_0
+      name: UI_LightBurner_0
       rect:
         serializedVersion: 2
         x: 0
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3182562f2e1198270800000000000000
-      internalID: 8253147458560141331
+      spriteID: 45894e01bd88f1040800000000000000
+      internalID: 4620562217168050260
       vertices: []
       indices: 
       edges: []

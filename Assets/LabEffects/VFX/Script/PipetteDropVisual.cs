@@ -7,7 +7,9 @@ namespace ChemistryClassroom.LabEffects
     {
         [SerializeField] private Renderer drop;
         [SerializeField] private Renderer ripples;
-        [Tooltip("Distance from the tip to the water, in local units.")]
+        [Tooltip("Liquid mesh beneath the upright pipette. Its top surface sets the impact height.")]
+        [SerializeField] private MeshFilter targetLiquid;
+        [Tooltip("Fallback distance when Target Liquid is unassigned, in local units.")]
         [SerializeField, Min(0.001f)] private float dropHeight = 0.06f;
         [SerializeField, Min(0.0001f)] private float dropRadius = 0.0038f;
         [SerializeField, Min(0.001f)] private float rippleRadius = 0.021f;
@@ -29,7 +31,7 @@ namespace ChemistryClassroom.LabEffects
             Draw();
         }
 
-        private void Update()
+        private void LateUpdate()
         {
             if (Application.IsPlaying(gameObject))
             {
@@ -42,8 +44,23 @@ namespace ChemistryClassroom.LabEffects
         private void Draw()
         {
             float t = Application.IsPlaying(gameObject) ? progress : previewProgress;
+            float distance = dropHeight;
+            if (targetLiquid)
+            {
+                Mesh mesh = targetLiquid.sharedMesh;
+                if (mesh && mesh.vertexCount > 0)
+                {
+                    Bounds bounds = mesh.bounds;
+                    Vector3 top = bounds.center;
+                    top.y = bounds.max.y;
+                    Vector3 surface = targetLiquid.transform.TransformPoint(top);
+                    distance = -transform.InverseTransformPoint(surface).y;
+                    if (distance <= 0f) t = 1f;
+                }
+                else t = 1f; // No liquid surface to hit.
+            }
             block ??= new MaterialPropertyBlock();
-            block.SetVector(Motion, new Vector4(t, dropHeight, dropRadius, rippleRadius));
+            block.SetVector(Motion, new Vector4(t, distance, dropRadius, rippleRadius));
             if (drop)
             {
                 block.SetFloat(Shape, 0f);
