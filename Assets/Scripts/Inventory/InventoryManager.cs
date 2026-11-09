@@ -24,6 +24,7 @@ public class InventoryManager : MonoBehaviour
         {
             GameObject temp = GameObject.Find("CanhTay");
             playerHand = temp.transform;
+            playerHand.gameObject.SetActive(false);
         }
         if (itemNameText != null) itemNameText.text = "";
         foreach (var icon in slotIcons)
