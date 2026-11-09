@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6d10990d051f6f140839f58345e2b65e
+guid: ae6b57edd37cf1f4d93f3994218911b8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6881298606623123987
-    second: UI_Hut_0
+      213: -4843909062957256044
+    second: UI_EmptySyringe_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Hut_0
+      name: UI_EmptySyringe_0
       rect:
         serializedVersion: 2
         x: 0
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: de596de3067b080a0800000000000000
-      internalID: -6881298606623123987
+      spriteID: 49233221f5af6ccb0800000000000000
+      internalID: -4843909062957256044
       vertices: []
       indices: 
       edges: []

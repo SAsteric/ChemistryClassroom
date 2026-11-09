@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dc2d10f18d4219a4e8b98f8e7ed98e3e
+guid: af3a4e7c5315f444593477c2a502a188
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -260854228974384319
-    second: UI_Lay_0
+      213: -3083940193412537377
+    second: Ui_QuitGame_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Lay_0
+      name: Ui_QuitGame_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1254
-        height: 1254
+        width: 2172
+        height: 724
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14bc2d7f572416cf0800000000000000
-      internalID: -260854228974384319
+      spriteID: fd3a817cbb4a335d0800000000000000
+      internalID: -3083940193412537377
       vertices: []
       indices: 
       edges: []

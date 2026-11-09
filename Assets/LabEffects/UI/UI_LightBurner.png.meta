@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 11c276c74b35beb4095f54f173e4c5a2
+guid: 673a130fb4808d24b840b802fe737717
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9116553461883966728
-    second: UI_DongGame_0
+      213: 4620562217168050260
+    second: UI_LightBurner_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_DongGame_0
+      name: UI_LightBurner_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2172
-        height: 724
+        width: 1254
+        height: 1254
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8fa6c809dee7b7180800000000000000
-      internalID: -9116553461883966728
+      spriteID: 45894e01bd88f1040800000000000000
+      internalID: 4620562217168050260
       vertices: []
       indices: 
       edges: []
