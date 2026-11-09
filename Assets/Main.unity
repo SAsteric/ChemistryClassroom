@@ -156,6 +156,7 @@ MonoBehaviour:
   cam: {fileID: 242153596}
   xSensitivity: 30
   ySensitivity: 30
+  inventory: {fileID: 0}
 --- !u!65 &75912685
 BoxCollider:
   m_ObjectHideFlags: 0

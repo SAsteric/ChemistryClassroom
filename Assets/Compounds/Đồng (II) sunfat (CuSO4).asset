@@ -17,7 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isLiquid: 0
   molarMass: 160
-  color: {r: 0.18039216, g: 0.49803922, b: 0.8156863, a: 1}
+  color: {r: 0.13800637, g: 0.47089005, b: 0.8037735, a: 1}
   formula: CuSO4
   description: "Dung d\u1ECBch m\xE0u xanh"
   composedOf: []
