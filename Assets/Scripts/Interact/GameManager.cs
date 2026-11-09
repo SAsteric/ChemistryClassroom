@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
     public GameObject ControlUI;
     [Header("UI Button Menu")]
     public GameObject SettingUI;
+    public GameObject EnterLabBtn;
+    public GameObject ExitLabBtn;
 
     [Header("UI Setting")]
     public Slider mouseSensitiveSlider;// chua co ham de apply sens
@@ -44,6 +46,9 @@ public class GameManager : MonoBehaviour
         {
             SettingUI.gameObject.SetActive(true);
         }
+        EnterLabBtn.SetActive(false);
+        ExitLabBtn.SetActive(false);
+
     }
     public void CloseSettingUI()
     {
@@ -55,6 +60,8 @@ public class GameManager : MonoBehaviour
         {
             SettingUI.gameObject.SetActive(false);
         }
+        EnterLabBtn.SetActive(true);
+        ExitLabBtn.SetActive(true);
     }
     public void EnterLab()
     {
