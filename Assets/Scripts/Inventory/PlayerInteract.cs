@@ -19,7 +19,14 @@ public class PlayerInteract : MonoBehaviour
             cam = Camera.main;
         }
     }
-
+    private void Start()
+    {
+        if (inventoryManager == null)
+        {
+            inventoryManager = FindAnyObjectByType<InventoryManager>();
+        }
+    }
+   
     void OnEnable()
     {
         input.Enable();
@@ -37,6 +44,10 @@ public class PlayerInteract : MonoBehaviour
     }
     public void PickItem()
     {
+        if (inventoryManager == null)
+        {
+            inventoryManager = FindAnyObjectByType<InventoryManager>();
+        }
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         RaycastHit hit;
 
