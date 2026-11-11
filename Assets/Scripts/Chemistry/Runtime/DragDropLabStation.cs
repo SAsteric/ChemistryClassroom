@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,31 +6,43 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// NOTE: if the compiler cannot find SubstanceData or Beaker, your chemistry
-// scripts use namespaces. Open Beaker.cs and SubstanceData.cs, look at their
-// "namespace ..." lines, and add matching "using ...;" lines below this one.
+// NOTE: if the compiler cannot find SubstanceData / ReactionData /
+// ReactionDatabase, your chemistry scripts use namespaces. Open
+// SubstanceData.cs and ReactionDatabase.cs, look at their "namespace ..."
+// lines, and add matching "using ...;" lines below this one.
 
 /// Walk-up lab table with mouse/touch drag-and-drop gameplay.
+/// - Chemistry runs through the LabFlask bridge component, which reads the
+///   team's ReactionDatabase directly - nothing from the old Core folder is
+///   referenced, so this table keeps compiling without it.
 /// - Walk into range: an "E" prompt button fades in at the bottom (tappable).
+///   The range is HORIZONTAL distance only, so the height of the player pivot
+///   or of the table never affects it. The player is found through a chain of
+///   fallbacks: PlayerLabBridge on the player root, the "Player" tag, a
+///   CharacterController, a root named like a player, or the main camera
+///   root. A small debug readout (showProximityDebug) shows the live distance
+///   so setup problems are visible at a glance.
 /// - Press E or tap the prompt: the view switches to the table, the crosshair
 ///   is hidden, the player controller and the team's inventory are parked.
 /// - Click/tap and hold an item: it stays upright while carried; when the
 ///   pointer reaches the flask it glides to the mouth and bends over it.
 /// - Release over the flask to pour. Pouring only ADDS the substance - the
-///   color blends and reactions fire when you stir (rod / S key).
-/// - Click/tap the lamp to heat: heat-conditioned reactions fire when you
-///   stir while the lamp is lit.
+///   color blends and reactions fire when you stir.
+/// - Stirring and heating are BUTTONS, bottom right: STIR mixes the flask
+///   and fires the reactions; LIGHT FIRE heats it. The glass rod only
+///   animates, and the flame is the lamp's particle fire. The S and H keys
+///   still work as shortcuts on desktop.
 /// - Esc or E (desktop) leaves and everything is restored exactly.
-/// The player is found through a PlayerLabBridge component on the player root
-/// (recommended) or, as a fallback, through the "Player" tag.
 public class DragDropLabStation : MonoBehaviour
 {
     [Header("Scene References")]
-    public Beaker beaker;
+    public LabFlask flask;
     public List<LabItem> items = new List<LabItem>();
+    [Tooltip("Visual only. It animates while the STIR button stirs the flask.")]
     public GameObject stirRod;
+    [Tooltip("Visual only. The FIRE button toggles the flame under the flask.")]
     public GameObject heatLamp;
-    [Tooltip("Child of the lamp that is switched on while heating.")]
+    [Tooltip("Switched on while the fire is lit.")]
     public GameObject flameObject;
 
     [Header("Camera")]
@@ -45,7 +58,12 @@ public class DragDropLabStation : MonoBehaviour
     public UnityEvent onLabClosed;
 
     [Header("Interaction")]
+    [Tooltip("How close the player must walk before the prompt appears. Horizontal distance only.")]
     public float interactionRange = 2.8f;
+    [Tooltip("Optional: where the range is measured from. Defaults to this transform.")]
+    public Transform rangeCenter;
+    [Tooltip("Shows a live player-distance readout while walking around. Turn off for release builds.")]
+    public bool showProximityDebug = true;
     public KeyCode enterKey = KeyCode.E;
     public KeyCode exitKey = KeyCode.Escape;
     public KeyCode stirKey = KeyCode.S;
@@ -67,6 +85,10 @@ public class DragDropLabStation : MonoBehaviour
 
     private PlayerLabBridge bridge;
     private GameObject player;
+    private Transform playerBody;
+    private float nextPlayerScan;
+    private float lastPlayerDist = -1f;
+    private bool lastInRange;
     private Camera playerCam;
     private Quaternion camStartLocalRot;
     private CursorLockMode cursorStartLock;
@@ -81,8 +103,6 @@ public class DragDropLabStation : MonoBehaviour
     private LabItem held;
     private float grabDepth;
     private bool overFlask;
-    private bool hoveringRod;
-    private bool hoveringLamp;
     private bool stirring;
     private bool heating;
     private bool unstirred;
@@ -95,6 +115,11 @@ public class DragDropLabStation : MonoBehaviour
     private Button promptButton;
     private GameObject leaveButtonGO;
     private GameObject rinseButtonGO;
+    private Button stirButton;
+    private Text stirLabel;
+    private Button fireButton;
+    private Image fireImage;
+    private Text fireLabel;
     private float promptAlpha;
     private Font uiFont;
 
@@ -113,6 +138,7 @@ public class DragDropLabStation : MonoBehaviour
     private GUIStyle panelStyle;
     private GUIStyle wrapStyle;
     private GUIStyle chipStyle;
+    private GUIStyle debugStyle;
 
     private static bool IsTouchDevice
     {
@@ -124,20 +150,99 @@ public class DragDropLabStation : MonoBehaviour
         get { return (labCamera != null && labCamera.enabled) ? labCamera : playerCam; }
     }
 
-    // Finds the player: PlayerLabBridge first (no tag needed), then the tag.
+    // Finds the player through a chain of fallbacks, so no scene setup is
+    // required: PlayerLabBridge on the player root first (explicit, safest),
+    // then the "Player" tag, a CharacterController (the player is usually the
+    // only one in the scene), a ROOT object with "player" in its name, and
+    // finally the main camera's root. Whatever works first is kept, and a
+    // console line says which one was used.
     private bool AcquirePlayer()
     {
         if (player != null) return true;
+        if (Time.unscaledTime < nextPlayerScan) return false;
+        nextPlayerScan = Time.unscaledTime + 0.25f;
+
+        string how = "unknown";
 
         if (bridge == null) bridge = FindFirstObjectByType<PlayerLabBridge>();
-        if (bridge != null)
+        if (bridge != null) { player = bridge.gameObject; how = "PlayerLabBridge"; }
+
+        if (player == null)
         {
-            player = bridge.gameObject;
-            return true;
+            GameObject tagged = GameObject.FindGameObjectWithTag("Player");
+            if (tagged != null) { player = tagged; how = "Player tag"; }
         }
 
-        player = GameObject.FindGameObjectWithTag("Player");
-        return player != null;
+        if (player == null)
+        {
+            CharacterController cc = FindFirstObjectByType<CharacterController>();
+            if (cc != null) { player = cc.gameObject; how = "CharacterController"; }
+        }
+
+        if (player == null)
+        {
+            GameObject[] all = GameObject.FindObjectsByType<GameObject>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < all.Length; i++)
+            {
+                GameObject go = all[i];
+                if (go == null || go.transform.parent != null) continue;
+                if (go.name.ToLowerInvariant().Contains("player"))
+                {
+                    player = go;
+                    how = "player name";
+                    break;
+                }
+            }
+        }
+
+        if (player == null)
+        {
+            Camera mc = Camera.main;
+            if (mc != null) { player = mc.transform.root.gameObject; how = "main camera root"; }
+        }
+
+        if (player == null) return false;
+
+        Debug.Log("[DragDropLabStation] Player found via " + how + ": '" + player.name +
+            "'. Tag it Player or add PlayerLabBridge if this is the wrong object.");
+        return true;
+    }
+
+    // The transform that actually travels through the scene: the body the
+    // physics lives on (CharacterController / Rigidbody / collider) rather
+    // than a rig root that some setups leave sitting at the spawn point.
+    private Transform PlayerBody()
+    {
+        if (playerBody != null) return playerBody;
+
+        CharacterController cc = player != null ? player.GetComponentInChildren<CharacterController>() : null;
+        if (cc != null) { playerBody = cc.transform; return playerBody; }
+
+        Rigidbody rb = player != null ? player.GetComponentInChildren<Rigidbody>() : null;
+        if (rb != null) { playerBody = rb.transform; return playerBody; }
+
+        Collider col = player != null ? player.GetComponentInChildren<Collider>() : null;
+        if (col != null) { playerBody = col.transform; return playerBody; }
+
+        playerBody = player != null ? player.transform : transform;
+        return playerBody;
+    }
+
+    // Walk-up check. HORIZONTAL distance only: the height of the player
+    // pivot (feet vs. mid-body) and of the table never eats into the range,
+    // so standing right next to the table always counts as in range.
+    private bool PlayerInRange(out float dist)
+    {
+        dist = -1f;
+        if (player == null) return false;
+
+        Vector3 p = PlayerBody().position;
+        Vector3 c = rangeCenter != null ? rangeCenter.position : transform.position;
+        float dx = p.x - c.x;
+        float dz = p.z - c.z;
+        dist = Mathf.Sqrt(dx * dx + dz * dz);
+        return dist <= interactionRange;
     }
 
     private Camera FindPlayerCam()
@@ -153,9 +258,7 @@ public class DragDropLabStation : MonoBehaviour
 
     private void Start()
     {
-        if (!AcquirePlayer())
-            Debug.LogWarning("[DragDropLabStation] Player not found. Attach PlayerLabBridge to " +
-                "your player root (recommended, needs no tag) or tag the player root 'Player'.");
+        AcquirePlayer();
     }
 
     private void Update()
@@ -172,10 +275,10 @@ public class DragDropLabStation : MonoBehaviour
         BillboardLabels();
         EnsureUI();
 
-        bool inRange = Vector3.Distance(player.transform.position, transform.position) <= interactionRange;
-        SetPromptVisible(inRange);
+        lastInRange = PlayerInRange(out lastPlayerDist);
+        SetPromptVisible(lastInRange);
 
-        if (inRange && Input.GetKeyDown(enterKey)) EnterLab();
+        if (lastInRange && Input.GetKeyDown(enterKey)) EnterLab();
     }
 
     private void UpdateLab()
@@ -186,11 +289,12 @@ public class DragDropLabStation : MonoBehaviour
         if (cam == null) { ExitLab(); return; }
 
         BillboardLabels();
+        RefreshActionButtons();
 
         if (stirring) return;
 
         if (Input.GetKeyDown(heatKey)) ToggleHeat();
-        if (Input.GetKeyDown(stirKey) && held == null) { StartCoroutine(StirRoutine()); return; }
+        if (Input.GetKeyDown(stirKey)) { TryStir(); return; }
         if (Input.GetKeyDown(rinseKey) && held == null) RinseFlask();
 
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
@@ -222,16 +326,11 @@ public class DragDropLabStation : MonoBehaviour
             return;
         }
 
-        // Not holding anything: hover and click/tap.
+        // Not holding anything: hover and click/tap. The rod and the lamp
+        // are deliberately NOT clickable anymore - stirring and heating are
+        // the STIR / FIRE buttons (plus the S / H key shortcuts).
         GameObject obj = RaycastFirst(ray);
-        bool objIsRod = IsOrUnder(obj, stirRod);
-        bool objIsLamp = IsOrUnder(obj, heatLamp);
-        hoveringRod = objIsRod;
-        hoveringLamp = objIsLamp && !objIsRod;
-
-        LabItem item = null;
-        if (obj != null && !objIsRod && !objIsLamp)
-            item = obj.GetComponentInParent<LabItem>();
+        LabItem item = obj != null ? obj.GetComponentInParent<LabItem>() : null;
 
         if (hovered != item)
         {
@@ -254,14 +353,6 @@ public class DragDropLabStation : MonoBehaviour
                     Vector3.Distance(cam.transform.position, held.transform.position),
                     minGrabDistance, maxGrabDistance);
             }
-            else if (objIsRod)
-            {
-                StartCoroutine(StirRoutine());
-            }
-            else if (objIsLamp)
-            {
-                ToggleHeat();
-            }
         }
     }
 
@@ -283,36 +374,36 @@ public class DragDropLabStation : MonoBehaviour
     // held, this is what pulls the item to the flask mouth.
     private bool CursorOverFlask(Ray ray)
     {
-        if (beaker == null) return false;
+        if (flask == null) return false;
 
         GameObject obj = RaycastFirst(ray);
         if (obj == null) return false;
         Transform t = obj.transform;
-        return t == beaker.transform || t.IsChildOf(beaker.transform);
+        return t == flask.transform || t.IsChildOf(flask.transform);
     }
 
     // World height of the flask mouth (top of the glass).
     private float FlaskMouthY()
     {
-        if (beaker == null) return transform.position.y + 0.15f;
+        if (flask == null) return transform.position.y + 0.15f;
 
         Bounds b = new Bounds();
         bool any = false;
-        foreach (Renderer r in beaker.GetComponentsInChildren<Renderer>(true))
+        foreach (Renderer r in flask.GetComponentsInChildren<Renderer>(true))
         {
             if (r == null || r.GetComponent<FlaskLiquid>() != null ||
                 r.GetComponent<TextMesh>() != null || r.name == "BeakerVisualDummy") continue;
             if (!any) { b = r.bounds; any = true; }
             else b.Encapsulate(r.bounds);
         }
-        return any ? b.max.y - 0.015f : beaker.transform.position.y + 0.15f;
+        return any ? b.max.y - 0.015f : flask.transform.position.y + 0.15f;
     }
 
     // Spot where a held item hovers while the pointer is over the flask:
     // a little above the mouth, slightly on the camera side.
     private Vector3 MouthHoverPoint()
     {
-        Vector3 c = beaker != null ? beaker.transform.position : transform.position;
+        Vector3 c = flask != null ? flask.transform.position : transform.position;
         Camera cam = ActiveCam;
         Vector3 off = Vector3.back * 0.055f;
         if (cam != null)
@@ -328,7 +419,7 @@ public class DragDropLabStation : MonoBehaviour
     // into the mouth. Everywhere else it keeps its home orientation.
     private Quaternion PourTilt(LabItem item)
     {
-        Vector3 dir = item.transform.position - beaker.transform.position;
+        Vector3 dir = item.transform.position - flask.transform.position;
         dir.y = 0f;
         Vector3 axis;
         if (dir.sqrMagnitude > 0.00001f)
@@ -346,12 +437,6 @@ public class DragDropLabStation : MonoBehaviour
         return Quaternion.AngleAxis(72f, axis) * item.homeRotation;
     }
 
-    private bool IsOrUnder(GameObject obj, GameObject target)
-    {
-        if (obj == null || target == null) return false;
-        return obj.transform == target.transform || obj.transform.IsChildOf(target.transform);
-    }
-
     // Keeps a dragged item from phasing through the bench, the floor or other
     // objects: it stops at the first collider between the camera and the
     // desired spot (the flask is excluded so items can still reach over its
@@ -365,8 +450,8 @@ public class DragDropLabStation : MonoBehaviour
         {
             Transform bt = block.transform;
             bool isHeld = bt != null && bt.IsChildOf(held.transform);
-            bool isFlask = beaker != null && bt != null &&
-                (bt == beaker.transform || bt.IsChildOf(beaker.transform));
+            bool isFlask = flask != null && bt != null &&
+                (bt == flask.transform || bt.IsChildOf(flask.transform));
             if (!isHeld && !isFlask && !block.collider.isTrigger)
                 target = block.point - ray.direction * 0.02f;
         }
@@ -388,7 +473,7 @@ public class DragDropLabStation : MonoBehaviour
         item.SetHighlight(false);
         item.SetHeld(false);
 
-        if (overFlask && item.substance != null && beaker != null)
+        if (overFlask && item.substance != null && flask != null)
         {
             // Pouring only ADDS the substance - no reaction and no color
             // blending. The player has to stir for that.
@@ -397,13 +482,20 @@ public class DragDropLabStation : MonoBehaviour
                 ? new Color(0.80f, 0.88f, 0.96f)
                 : item.substance.DisplayColor;
 
-            beaker.Pour(item.substance, item.unitsPerPour);
+            bool added = flask.Pour(item.substance, item.unitsPerPour);
 
-            if (Liquid() != null) Liquid().NotifyPoured(poured, wasEmpty);
-            if (!wasEmpty) unstirred = true;
+            if (added)
+            {
+                if (Liquid() != null) Liquid().NotifyPoured(poured, wasEmpty);
+                if (!wasEmpty) unstirred = true;
 
-            ShowToast("Poured " + item.unitsPerPour + " x " + item.substance.DisplayName +
-                (wasEmpty ? "" : " - stir to mix"));
+                ShowToast("Poured " + item.unitsPerPour + " x " + item.substance.DisplayName +
+                    (wasEmpty ? "" : " - stir to mix"));
+            }
+            else
+            {
+                ShowToast("The flask is full - rinse it first");
+            }
         }
         StartCoroutine(ReturnItem(item));
     }
@@ -427,38 +519,55 @@ public class DragDropLabStation : MonoBehaviour
     // Total units currently in the flask.
     private float TotalUnits()
     {
-        if (beaker == null || beaker.Contents == null) return 0f;
-        float total = 0f;
-        foreach (SubstanceData s in beaker.Contents.PresentSubstances())
-            total += beaker.Contents.AmountOf(s);
-        return total;
+        return flask != null ? flask.TotalUnits() : 0f;
     }
 
     // How many different substances are in the flask right now.
     private int PresentKinds()
     {
-        if (beaker == null || beaker.Contents == null) return 0;
-        return new List<SubstanceData>(beaker.Contents.PresentSubstances()).Count;
+        return flask != null ? flask.KindCount() : 0;
     }
 
     // The tapered liquid visual inside the flask, if there is one.
     private FlaskLiquid Liquid()
     {
-        if (flaskLiquid == null && beaker != null)
-            flaskLiquid = beaker.GetComponentInChildren<FlaskLiquid>(true);
+        if (flaskLiquid == null && flask != null)
+            flaskLiquid = flask.GetComponentInChildren<FlaskLiquid>(true);
         return flaskLiquid;
+    }
+
+    // One stir entry point for the STIR button and the S key. Guards: not
+    // while already stirring, not while carrying an item (the carried item
+    // would freeze mid-air), and stirring an empty flask is pointless.
+    private void TryStir()
+    {
+        if (mode != Mode.Lab || stirring || flask == null) return;
+
+        if (held != null)
+        {
+            ShowToast("Put the item down first");
+            return;
+        }
+
+        if (TotalUnits() <= 0f)
+        {
+            ShowToast("The flask is empty");
+            return;
+        }
+
+        StartCoroutine(StirRoutine());
     }
 
     private IEnumerator StirRoutine()
     {
-        if (beaker == null) yield break;
+        if (flask == null) yield break;
         stirring = true;
         ShowToast("Stirring...");
 
         Transform rod = stirRod != null ? stirRod.transform : null;
         Vector3 rodHome = rod != null ? rod.position : Vector3.zero;
 
-        Vector3 c = beaker.transform.position;
+        Vector3 c = flask.transform.position;
         float mouthY = c.y + 0.10f;
         float r = 0.045f;
 
@@ -474,33 +583,38 @@ public class DragDropLabStation : MonoBehaviour
 
         if (rod != null) rod.position = rodHome;
 
-        string before = beaker.Contents != null ? beaker.Contents.Describe() : "";
-        beaker.TryReact();
-        string after = beaker.Contents != null ? beaker.Contents.Describe() : "";
+        // Stirring is the moment everything reacts (never on pour) and the
+        // colors blend together. The bridge matches the contents against the
+        // team's ReactionDatabase and returns what fired, if anything.
+        ReactionData fired = flask.TryReact();
 
-        // Stirring is the moment everything blends together.
         if (Liquid() != null) Liquid().NotifyStirred();
         unstirred = false;
 
-        ShowToast(before != after ? "Something changed in the flask!" : "Nothing new happened.");
+        if (fired != null)
+            ShowToast(string.IsNullOrEmpty(fired.description)
+                ? "Something changed in the flask!"
+                : fired.description);
+        else
+            ShowToast("Nothing new happened.");
 
         stirring = false;
     }
 
+    // One heat entry point for the FIRE button and the H key.
     private void ToggleHeat()
     {
         heating = !heating;
-        if (beaker != null) beaker.SetHeat(heating);
+        if (flask != null) flask.SetHeat(heating);
         if (flameObject != null) flameObject.SetActive(heating);
-        ShowToast(heating ? "Lamp lit - the flask is being heated" : "Lamp off");
+        ShowToast(heating ? "Fire lit - the flask is being heated" : "Fire out");
+        RefreshActionButtons();
     }
 
     private void RinseFlask()
     {
-        if (beaker == null || beaker.Contents == null) return;
-        List<SubstanceData> present = new List<SubstanceData>(beaker.Contents.PresentSubstances());
-        foreach (SubstanceData s in present)
-            beaker.Contents.Remove(s, beaker.Contents.AmountOf(s));
+        if (flask == null) return;
+        flask.Clear();
         if (Liquid() != null) Liquid().NotifyRinsed();
         unstirred = false;
         ShowToast("Flask rinsed");
@@ -511,9 +625,9 @@ public class DragDropLabStation : MonoBehaviour
     private void EnterLab()
     {
         if (mode == Mode.Lab) return;
-        if (beaker == null)
+        if (flask == null)
         {
-            Debug.LogWarning("[DragDropLabStation] No Beaker assigned.");
+            Debug.LogWarning("[DragDropLabStation] No flask assigned.");
             return;
         }
         if (playerCam == null) playerCam = FindPlayerCam();
@@ -586,6 +700,9 @@ public class DragDropLabStation : MonoBehaviour
         }
         if (leaveButtonGO != null) leaveButtonGO.SetActive(true);
         if (rinseButtonGO != null) rinseButtonGO.SetActive(true);
+        if (stirButton != null) stirButton.gameObject.SetActive(true);
+        if (fireButton != null) fireButton.gameObject.SetActive(true);
+        RefreshActionButtons();
 
         labStartTime = Time.time;
         ShowToast(IsTouchDevice ? "Tap an item, then drag it over the flask" : "Click an item, then drop it over the flask");
@@ -596,7 +713,7 @@ public class DragDropLabStation : MonoBehaviour
     {
         Transform ct = playerCam.transform;
         Quaternion startLocal = ct.localRotation;
-        Vector3 lookAt = beaker.transform.position + Vector3.up * 0.10f;
+        Vector3 lookAt = flask.transform.position + Vector3.up * 0.10f;
         Quaternion targetWorld = Quaternion.LookRotation(lookAt - ct.position);
         Transform parent = ct.parent;
         Quaternion targetLocal = parent != null ? Quaternion.Inverse(parent.rotation) * targetWorld : targetWorld;
@@ -648,6 +765,8 @@ public class DragDropLabStation : MonoBehaviour
 
         if (leaveButtonGO != null) leaveButtonGO.SetActive(false);
         if (rinseButtonGO != null) rinseButtonGO.SetActive(false);
+        if (stirButton != null) stirButton.gameObject.SetActive(false);
+        if (fireButton != null) fireButton.gameObject.SetActive(false);
 
         if (onLabClosed != null) onLabClosed.Invoke();
         mode = Mode.Idle;
@@ -711,8 +830,9 @@ public class DragDropLabStation : MonoBehaviour
 
     // ------------------------------------------------------------------ ui build
 
-    // Builds the whole UI at runtime: an "E" prompt button, and LEAVE / RINSE
-    // buttons for touch screens. No prefab or scene setup needed.
+    // Builds the whole UI at runtime: an "E" prompt button, LEAVE / RINSE
+    // buttons for touch screens, and the STIR / FIRE action buttons.
+    // No prefab or scene setup needed.
     private void EnsureUI()
     {
         if (uiCanvas == null) BuildUI();
@@ -750,6 +870,12 @@ public class DragDropLabStation : MonoBehaviour
         BuildPrompt(canvasGO.transform);
         leaveButtonGO = CreateTopButton("LeaveButton", "LEAVE", 0, ExitLab).gameObject;
         rinseButtonGO = CreateTopButton("RinseButton", "RINSE", 1, RinseFlask).gameObject;
+
+        stirButton = CreateActionButton("StirButton", "STIR", 0, TryStir);
+        stirLabel = stirButton.GetComponentInChildren<Text>();
+        fireButton = CreateActionButton("FireButton", "LIGHT FIRE", 1, ToggleHeat);
+        fireImage = fireButton.GetComponent<Image>();
+        fireLabel = fireButton.GetComponentInChildren<Text>();
     }
 
     private void BuildPrompt(Transform parent)
@@ -842,6 +968,52 @@ public class DragDropLabStation : MonoBehaviour
 
         go.SetActive(false);
         return btn;
+    }
+
+    // Big primary action buttons (STIR / FIRE) in the bottom-right corner.
+    private Button CreateActionButton(string name, string label, int row, UnityAction handler)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(uiCanvas.transform, false);
+
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+        rt.pivot = new Vector2(1f, 0f);
+        rt.anchoredPosition = new Vector2(-24f, 24f + row * 74f);
+        rt.sizeDelta = new Vector2(216f, 58f);
+
+        Image img = go.AddComponent<Image>();
+        img.sprite = RoundedSprite();
+        img.type = Image.Type.Sliced;
+        img.color = new Color(0.07f, 0.07f, 0.09f, 0.82f);
+        img.raycastTarget = true;
+
+        MakeText(go.transform, label, 24, Color.white, TextAnchor.MiddleCenter, false);
+
+        Button btn = go.AddComponent<Button>();
+        btn.targetGraphic = img;
+        btn.transition = Selectable.Transition.ColorTint;
+        btn.onClick.AddListener(handler);
+
+        go.SetActive(false);
+        return btn;
+    }
+
+    // Keeps the STIR / FIRE buttons in sync with the current state.
+    private void RefreshActionButtons()
+    {
+        if (stirButton == null || fireButton == null) return;
+
+        if (stirLabel != null)
+            stirLabel.text = stirring ? "STIRRING..." : "STIR";
+        stirButton.interactable = !stirring;
+
+        if (fireLabel != null)
+            fireLabel.text = heating ? "PUT OUT" : "LIGHT FIRE";
+        if (fireImage != null)
+            fireImage.color = heating
+                ? new Color(0.82f, 0.33f, 0.06f, 0.92f)
+                : new Color(0.07f, 0.07f, 0.09f, 0.82f);
     }
 
     private static Image CreateStretchImage(Transform parent, string name, Color color, bool raycastTarget)
@@ -987,9 +1159,10 @@ public class DragDropLabStation : MonoBehaviour
 
         if (mode == Mode.Idle)
         {
+            if (showProximityDebug) DrawProximityDebug();
+
             // Fallback text only when the UI canvas could not be built.
-            if (promptGroup == null && player != null &&
-                Vector3.Distance(player.transform.position, transform.position) <= interactionRange)
+            if (promptGroup == null && player != null && lastInRange)
             {
                 Rect r = new Rect(Screen.width * 0.5f - 180f, Screen.height - 96f, 360f, 30f);
                 ShadowLabel(r, "Press " + enterKey + " to use the mixing table", hintStyle);
@@ -1003,11 +1176,11 @@ public class DragDropLabStation : MonoBehaviour
 
         string contents = "(empty)";
         Color mix = new Color(0.75f, 0.75f, 0.75f);
-        if (beaker != null && beaker.Contents != null)
+        if (flask != null)
         {
-            string d = beaker.Contents.Describe();
+            string d = flask.Describe();
             if (!string.IsNullOrEmpty(d)) contents = d;
-            mix = Liquid() != null ? Liquid().CurrentColor : beaker.Contents.MixedColor();
+            mix = Liquid() != null ? Liquid().CurrentColor : flask.MixedColor();
         }
 
         Rect textRect = new Rect(panel.x + 10f, panel.y + 26f, panel.width - 20f, panel.height - 76f);
@@ -1036,13 +1209,11 @@ public class DragDropLabStation : MonoBehaviour
         string hint;
         if (stirring) hint = "Stirring...";
         else if (held != null) hint = overFlask ? "Release to pour into the flask" : "Move over the flask and release to pour";
-        else if (hoveringRod) hint = IsTouchDevice ? "Tap the rod to stir" : "Click to stir the flask";
-        else if (hoveringLamp) hint = heating ? "Click to put the lamp out" : "Click to light the lamp";
         else if (hovered != null && hovered.substance != null) hint = hovered.substance.DisplayName + pickSuffix;
         else hint = IsTouchDevice
-            ? "Drag items into the flask  |  Tap the rod: stir  |  Tap the lamp: heat"
-            : "Drag items into the flask  |  Rod or " + stirKey + ": stir  |  Lamp or " + heatKey +
-              ": heat  |  " + rinseKey + ": rinse  |  " + exitKey + ": leave";
+            ? "Drag items into the flask  |  STIR and FIRE buttons, bottom right"
+            : "Drag items into the flask  |  " + stirKey + ": stir  |  " + heatKey +
+              ": fire  |  " + rinseKey + ": rinse  |  " + exitKey + ": leave";
 
         Rect hintRect = new Rect(Screen.width * 0.5f - 340f, Screen.height - 80f, 680f, 30f);
         ShadowLabel(hintRect, hint, hintStyle);
@@ -1054,6 +1225,27 @@ public class DragDropLabStation : MonoBehaviour
             Rect tr = new Rect(Screen.width * 0.5f - 220f, Screen.height * 0.30f, 440f, 30f);
             ShadowLabel(tr, toast, toastStyle);
         }
+    }
+
+    // Small live readout while walking around: shows the exact distance the
+    // station sees, or why it cannot see any player at all. Turn it off with
+    // showProximityDebug once the range works.
+    private void DrawProximityDebug()
+    {
+        string line;
+        if (player == null)
+        {
+            line = "MIXING TABLE: no player found yet. Add PlayerLabBridge to the " +
+                "player root, or tag it 'Player'.";
+        }
+        else
+        {
+            line = "MIXING TABLE: player '" + player.name + "' at " +
+                lastPlayerDist.ToString("F1") + "m / range " + interactionRange.ToString("F1") + "m - " +
+                (lastInRange ? "IN RANGE" : "out of range");
+        }
+        Rect r = new Rect(12f, 8f, 640f, 22f);
+        ShadowLabel(r, line, debugStyle);
     }
 
     private void EnsureStyles()
@@ -1081,6 +1273,11 @@ public class DragDropLabStation : MonoBehaviour
 
         chipStyle = new GUIStyle(hintStyle);
         chipStyle.normal.textColor = new Color(1f, 0.72f, 0.25f);
+
+        debugStyle = new GUIStyle(hintStyle);
+        debugStyle.fontSize = 14;
+        debugStyle.alignment = TextAnchor.UpperLeft;
+        debugStyle.normal.textColor = new Color(1f, 0.62f, 0.55f);
     }
 
     private void ShadowLabel(Rect r, string text, GUIStyle style)
@@ -1094,7 +1291,21 @@ public class DragDropLabStation : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = new Color(0.2f, 0.8f, 0.9f, 0.6f);
-        Gizmos.DrawWireSphere(transform.position, interactionRange);
+        Transform c = rangeCenter != null ? rangeCenter : transform;
+
+        // The real footprint: a flat circle, because the check is horizontal.
+        Gizmos.color = new Color(0.2f, 0.8f, 0.9f, 0.9f);
+        Vector3 p = c.position;
+        for (int i = 0; i < 36; i++)
+        {
+            float a0 = i / 36f * Mathf.PI * 2f;
+            float a1 = (i + 1) / 36f * Mathf.PI * 2f;
+            Gizmos.DrawLine(
+                p + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * interactionRange,
+                p + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * interactionRange);
+        }
+
+        Gizmos.color = new Color(0.2f, 0.8f, 0.9f, 0.35f);
+        Gizmos.DrawWireSphere(c.position, interactionRange);
     }
 }
