@@ -1,12 +1,14 @@
+// FlaskLiquid.cs  (UPDATED - reads the bridge instead of the old type)
 using UnityEngine;
 
-// NOTE: if the compiler cannot find SubstanceData or Beaker, add the matching
-// "using <namespace>;" lines (see Beaker.cs / SubstanceData.cs).
+// NOTE: if the compiler cannot find SubstanceData / ReactionData /
+// ReactionDatabase, add the matching "using <namespace>;" lines
+// (see SubstanceData.cs / ReactionDatabase.cs).
 
 /// Draws the liquid inside the flask as a tapered shape that follows the
 /// flask walls (wide cone body + narrow neck), so the flask looks properly
 /// filled at any amount.
-/// The fill level is read from the Beaker every frame, but the COLOR is not:
+/// The fill level is read from the LabFlask bridge every frame, but the COLOR is not:
 /// pouring only raises the level. The color blends when the player stirs
 /// (NotifyStirred, called by DragDropLabStation) - that is the whole point
 /// of the mixing gameplay.
@@ -23,12 +25,12 @@ public class FlaskLiquid : MonoBehaviour
     public float maxLiquidHeight = 0.24f;
 
     [Header("Fill")]
-    [Tooltip("Units that fill the flask completely. Keep the same as unitsPerFull on the Beaker.")]
+    [Tooltip("Units that fill the flask completely. Keep the same as unitsPerFull on the LabFlask component.")]
     public float unitsPerFull = 10f;
     [Tooltip("Slices around the liquid mesh.")]
     public int radialSegments = 28;
 
-    private Beaker beaker;
+    private LabFlask flask;
     private Mesh mesh;
     private MeshRenderer meshRenderer;
     private Transform flaskParent;
@@ -92,7 +94,7 @@ public class FlaskLiquid : MonoBehaviour
         if (flaskParent == null) flaskParent = transform.parent;
         if (flaskParent != null && baseScale == Vector3.zero)
             baseScale = transform.localScale;
-        if (beaker == null) beaker = GetComponentInParent<Beaker>();
+        if (flask == null) flask = GetComponentInParent<LabFlask>();
     }
 
     private void EnsureMesh()
@@ -215,18 +217,13 @@ public class FlaskLiquid : MonoBehaviour
 
     private void Update()
     {
-        if (beaker == null)
+        if (flask == null)
         {
-            beaker = GetComponentInParent<Beaker>();
-            if (beaker == null) return;
+            flask = GetComponentInParent<LabFlask>();
+            if (flask == null) return;
         }
 
-        float units = 0f;
-        if (beaker.Contents != null)
-        {
-            foreach (SubstanceData s in beaker.Contents.PresentSubstances())
-                units += beaker.Contents.AmountOf(s);
-        }
+        float units = flask.TotalUnits();
 
         float p = unitsPerFull > 0f ? Mathf.Clamp01(units / unitsPerFull) : 0f;
         if (Mathf.Abs(p - lastP) > 0.0005f) ApplyFill(p);
@@ -234,7 +231,7 @@ public class FlaskLiquid : MonoBehaviour
         if (takeMixtureColor)
         {
             takeMixtureColor = false;
-            if (beaker.Contents != null) ApplyColor(beaker.Contents.MixedColor());
+            ApplyColor(flask.MixedColor());
         }
     }
 }

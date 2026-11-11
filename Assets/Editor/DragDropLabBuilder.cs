@@ -1,726 +1,1103 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using UnityEditor;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-// NOTE: if the compiler cannot find SubstanceData / Beaker / ReactionData etc.,
-// your chemistry scripts use namespaces. Open Beaker.cs and SubstanceData.cs,
-// look at their "namespace ..." lines, and add matching "using ...;" lines.
+// NOTE: if the compiler cannot find SubstanceData / ReactionData /
+// ReactionDatabase, your chemistry scripts use namespaces. Open
+// SubstanceData.cs and ReactionDatabase.cs, look at their "namespace ..."
+// lines, and add matching "using ...;" lines below this one.
 
-/// One-click builder for the drag-and-drop chemistry lab.
-/// Menu: Chemistry > Build Drag-Drop Lab In Current Scene
-/// - Reuses the flask that already has a Beaker component if the scene has one.
-/// - Puts the heat lamp UNDER the flask and lifts the flask on top of it;
-///   a real particle flame burns in the gap while heating.
-/// - Uses ModelsLab models by name when it can find them, otherwise primitives.
-/// - Picks up to 8 starter substances from your ReactionData assets.
-/// Safe to run again: it removes the previous build first.
-public static class DragDropLabBuilder
+/// Walk-up lab table with mouse/touch drag-and-drop gameplay.
+/// - Chemistry runs through the LabFlask bridge component, which reads the
+///   team's ReactionDatabase directly - nothing from the old Core folder is
+///   referenced, so this table keeps compiling without it.
+/// - Walk into range: an "E" prompt button fades in at the bottom (tappable).
+///   The range is HORIZONTAL distance only, so the height of the player pivot
+///   or of the table never affects it. The player is found through a chain of
+///   fallbacks: PlayerLabBridge on the player root, the "Player" tag, a
+///   CharacterController, a root named like a player, or the main camera
+///   root. A small debug readout (showProximityDebug) shows the live distance
+///   so setup problems are visible at a glance.
+/// - Press E or tap the prompt: the view switches to the table, the crosshair
+///   is hidden, the player controller and the team's inventory are parked.
+/// - Click/tap and hold an item: it stays upright while carried; when the
+///   pointer reaches the flask it glides to the mouth and bends over it.
+/// - Release over the flask to pour. Pouring only ADDS the substance - the
+///   color blends and reactions fire when you stir.
+/// - Stirring and heating are BUTTONS, bottom right: STIR mixes the flask
+///   and fires the reactions; LIGHT FIRE heats it. The glass rod only
+///   animates, and the flame is the lamp's particle fire. The S and H keys
+///   still work as shortcuts on desktop.
+/// - Esc or E (desktop) leaves and everything is restored exactly.
+public class DragDropLabStation : MonoBehaviour
 {
-    private const string FlaskModel = "Erlenmeyer_flask";
-    private const string TubeModel = "Glass_Lab_test_tube";
-    private const string LampModel = "Spirit_Lamp";
+    [Header("Scene References")]
+    public LabFlask flask;
+    public List<LabItem> items = new List<LabItem>();
+    [Tooltip("Visual only. It animates while the STIR button stirs the flask.")]
+    public GameObject stirRod;
+    [Tooltip("Visual only. The FIRE button toggles the flame under the flask.")]
+    public GameObject heatLamp;
+    [Tooltip("Switched on while the fire is lit.")]
+    public GameObject flameObject;
 
-    private const string RootName = "DragDropLabStation";
-    private const string ItemsName = "LabItems";
-    private const string RodName = "StirRod";
-    private const string LampName = "HeatLamp";
+    [Header("Camera")]
+    [Tooltip("Optional: a dedicated camera for the lab close-up. If empty, the player camera is smoothly aimed at the flask instead.")]
+    public Camera labCamera;
 
-    // Air gap between the lamp top and the flask bottom, where the flame burns.
-    private const float FlameGap = 0.055f;
+    [Header("UI")]
+    [Tooltip("The crosshair object, hidden while the lab view is open. Auto-found from PlayerLabBridge or by the name 'Crosshair' if left empty.")]
+    public GameObject crosshair;
+    [Tooltip("Fired when the lab view opens. Hook extra UI hiding here (joysticks, HUD, ...).")]
+    public UnityEvent onLabOpened;
+    [Tooltip("Fired when the lab view closes. Restore your UI here.")]
+    public UnityEvent onLabClosed;
 
-    [MenuItem("Chemistry/Build Drag-Drop Lab In Current Scene")]
-    public static void Build()
+    [Header("Interaction")]
+    [Tooltip("How close the player must walk before the prompt appears. Horizontal distance only.")]
+    public float interactionRange = 2.8f;
+    [Tooltip("Optional: where the range is measured from. Defaults to this transform.")]
+    public Transform rangeCenter;
+    [Tooltip("Shows a live player-distance readout while walking around. Turn off for release builds.")]
+    public bool showProximityDebug = true;
+    public KeyCode enterKey = KeyCode.E;
+    public KeyCode exitKey = KeyCode.Escape;
+    public KeyCode stirKey = KeyCode.S;
+    public KeyCode heatKey = KeyCode.H;
+    public KeyCode rinseKey = KeyCode.R;
+
+    [Header("Dragging")]
+    [Tooltip("Minimum distance between the camera and a held item.")]
+    public float minGrabDistance = 0.5f;
+    [Tooltip("Maximum distance between the camera and a held item.")]
+    public float maxGrabDistance = 2.5f;
+    [Tooltip("Horizontal distance from the flask center that still counts as a drop.")]
+    public float dropRadius = 0.18f;
+    [Tooltip("Seconds a dropped item takes to glide back to its spot.")]
+    public float returnDuration = 0.35f;
+
+    private enum Mode { Idle, Lab }
+    private Mode mode = Mode.Idle;
+
+    private PlayerLabBridge bridge;
+    private GameObject player;
+    private Transform playerBody;
+    private float nextPlayerScan;
+    private float lastPlayerDist = -1f;
+    private bool lastInRange;
+    private Camera playerCam;
+    private Quaternion camStartLocalRot;
+    private CursorLockMode cursorStartLock;
+    private bool cursorStartVisible;
+
+    private class Parked { public Behaviour behaviour; public bool wasEnabled; }
+    private readonly List<Parked> parked = new List<Parked>();
+    private bool ccWasEnabled;
+    private bool rbWasKinematic;
+
+    private LabItem hovered;
+    private LabItem held;
+    private float grabDepth;
+    private bool overFlask;
+    private bool stirring;
+    private bool heating;
+    private bool unstirred;
+    private FlaskLiquid flaskLiquid;
+    private float labStartTime = -10f;
+
+    // UI built at runtime.
+    private Canvas uiCanvas;
+    private CanvasGroup promptGroup;
+    private Button promptButton;
+    private GameObject leaveButtonGO;
+    private GameObject rinseButtonGO;
+    private Button stirButton;
+    private Text stirLabel;
+    private Button fireButton;
+    private Image fireImage;
+    private Text fireLabel;
+    private float promptAlpha;
+    private Font uiFont;
+
+    // Restore state for crosshair and dedicated camera.
+    private bool crosshairHandled;
+    private bool crosshairWasActive;
+    private bool playerCamWasEnabled = true;
+    private AudioListener labAudioListener;
+    private bool labListenerWasEnabled;
+    private bool labCameraObjectWasActive = true;
+
+    private string toast = "";
+    private float toastTimer;
+    private GUIStyle hintStyle;
+    private GUIStyle toastStyle;
+    private GUIStyle panelStyle;
+    private GUIStyle wrapStyle;
+    private GUIStyle chipStyle;
+    private GUIStyle debugStyle;
+
+    private static bool IsTouchDevice
     {
-        // 0. Remove a previous build FIRST. Doing this before the lamp is
-        // placed matters: the old lamp must not be detected as the "table
-        // surface" under the flask, otherwise the new lamp stacks on top of
-        // the old one and the flask climbs higher on every rebuild.
-        GameObject previous = GameObject.Find(RootName);
-        if (previous == null)
-        {
-            DragDropLabStation oldStation = FindStation();
-            if (oldStation != null) previous = oldStation.gameObject;
-        }
-        if (previous != null) Undo.DestroyObjectImmediate(previous);
+        get { return Application.isMobilePlatform || Input.touchSupported; }
+    }
 
-        // 1. Flask: reuse the existing Beaker if there is one.
-        Beaker beaker = FindBeaker();
-        bool reusedFlask = beaker != null;
-        float surfaceY;
+    private Camera ActiveCam
+    {
+        get { return (labCamera != null && labCamera.enabled) ? labCamera : playerCam; }
+    }
 
-        if (beaker != null)
+    // Finds the player through a chain of fallbacks, so no scene setup is
+    // required: PlayerLabBridge on the player root first (explicit, safest),
+    // then the "Player" tag, a CharacterController (the player is usually the
+    // only one in the scene), a ROOT object with "player" in its name, and
+    // finally the main camera's root. Whatever works first is kept, and a
+    // console line says which one was used.
+    private bool AcquirePlayer()
+    {
+        if (player != null) return true;
+        if (Time.unscaledTime < nextPlayerScan) return false;
+        nextPlayerScan = Time.unscaledTime + 0.25f;
+
+        string how = "unknown";
+
+        if (bridge == null) bridge = FindFirstObjectByType<PlayerLabBridge>();
+        if (bridge != null) { player = bridge.gameObject; how = "PlayerLabBridge"; }
+
+        if (player == null)
         {
-            Vector3 p = beaker.transform.position;
-            surfaceY = FindSurfaceY(p.x, p.z, beaker.transform);
-            if (float.IsNaN(surfaceY)) surfaceY = GetBounds(beaker.gameObject).min.y;
+            GameObject tagged = GameObject.FindGameObjectWithTag("Player");
+            if (tagged != null) { player = tagged; how = "Player tag"; }
         }
-        else
+
+        if (player == null)
         {
-            surfaceY = FindSurfaceY(0f, 0f, null);
-            if (float.IsNaN(surfaceY))
+            CharacterController cc = FindFirstObjectByType<CharacterController>();
+            if (cc != null) { player = cc.gameObject; how = "CharacterController"; }
+        }
+
+        if (player == null)
+        {
+            GameObject[] all = GameObject.FindObjectsByType<GameObject>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < all.Length; i++)
             {
-                CreateBench();
-                surfaceY = 0.4f;
-            }
-            beaker = CreateFlask(surfaceY);
-        }
-
-        // 2. Heat lamp UNDER the flask, then lift the flask on top of it.
-        Vector3 c0 = beaker.transform.position;
-        GameObject lamp = CreateLamp(new Vector3(c0.x, surfaceY, c0.z));
-        Bounds lampB = GetBounds(lamp);
-        LiftFlaskTo(beaker, lampB.max.y + FlameGap);
-
-        // 3. Liquid visuals + database + collider.
-        FixUpBeaker(beaker);
-
-        Vector3 c = beaker.transform.position;
-
-        // 4. Station root.
-        GameObject root = new GameObject(RootName);
-        root.transform.position = new Vector3(c.x, surfaceY, c.z);
-        DragDropLabStation station = root.AddComponent<DragDropLabStation>();
-        station.beaker = beaker;
-
-        lamp.transform.SetParent(root.transform, true);
-        station.heatLamp = lamp;
-
-        // 5. Items.
-        GameObject itemsRoot = new GameObject(ItemsName);
-        itemsRoot.transform.SetParent(root.transform, false);
-
-        List<SubstanceData> substances = PickSubstances(8);
-        List<LabItem> items = new List<LabItem>();
-        for (int i = 0; i < substances.Count; i++)
-        {
-            float t = substances.Count == 1 ? 0.5f : i / (float)(substances.Count - 1);
-            float x = Mathf.Lerp(-0.52f, 0.52f, t);
-            Vector3 pos = new Vector3(c.x + x, surfaceY, c.z + 0.44f);
-            items.Add(CreateItem(substances[i], itemsRoot.transform, pos));
-        }
-        station.items = items;
-
-        // 6. Stir rod.
-        GameObject rod = CreateRod(new Vector3(c.x + 0.17f, surfaceY, c.z + 0.12f));
-        rod.transform.SetParent(root.transform, true);
-        station.stirRod = rod;
-
-        // 7. Flame in the gap between lamp and flask.
-        GameObject flame = CreateFlame(new Vector3(c.x, lampB.max.y + 0.006f, c.z));
-        flame.transform.SetParent(root.transform, true);
-        station.flameObject = flame;
-
-        Undo.RegisterCreatedObjectUndo(root, "Build Drag-Drop Lab");
-        AssetDatabase.SaveAssets();
-
-        string msg = "Drag-and-drop lab built.\n\n" +
-            (reusedFlask
-                ? "Reused the existing flask and lifted it on top of the heat lamp.\n"
-                : "Created a new flask sitting on top of the heat lamp.\n") +
-            "Items: " + items.Count + " (names only show on hover)\n" +
-            "Flask position: " + beaker.transform.position + "\n\n" +
-            "NOTE: the flask is now ~" + (lampB.size.y + FlameGap).ToString("F2") +
-            " m higher than before - nudge your LabCamera if the framing is off.\n\n" +
-            (items.Count == 0
-                ? "WARNING: no ReactionData or ElementData assets were found, so no items were created.\n\n"
-                : "") +
-            "Now press Play, walk to the table and press E.\n" +
-            "Remember to save the scene (Ctrl+S).";
-        Debug.Log("[DragDropLabBuilder] " + msg);
-        EditorUtility.DisplayDialog("Drag-Drop Lab", msg, "OK");
-    }
-
-    // ------------------------------------------------------------------ flask
-
-    private static Beaker CreateFlask(float surfaceY)
-    {
-        GameObject flask = InstantiateModel(FlaskModel, 0.30f);
-        if (flask == null)
-        {
-            flask = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            flask.transform.localScale = new Vector3(0.085f, 0.15f, 0.085f);
-        }
-        flask.name = "MixingFlask";
-        PlaceOn(flask, surfaceY, 0f, 0f);
-        return flask.AddComponent<Beaker>();
-    }
-
-    // Moves the flask so its bottom sits at targetBottomY (on top of the lamp).
-    private static void LiftFlaskTo(Beaker beaker, float targetBottomY)
-    {
-        Bounds b = GetBounds(beaker.gameObject);
-        if (b.size.y <= 0.0001f) return;
-        float delta = targetBottomY - b.min.y;
-        if (Mathf.Abs(delta) > 0.0005f)
-            beaker.transform.position = beaker.transform.position + Vector3.up * delta;
-    }
-
-    // Makes sure the Beaker component is usable: database, unitsPerFull,
-    // tapered liquid visuals and a click/drop collider.
-    private static void FixUpBeaker(Beaker beaker)
-    {
-        SerializedObject so = new SerializedObject(beaker);
-
-        SerializedProperty pDb = so.FindProperty("database");
-        if (pDb != null && pDb.objectReferenceValue == null)
-        {
-            ReactionDatabase db = Resources.Load<ReactionDatabase>("ReactionDatabase");
-            if (db != null) pDb.objectReferenceValue = db;
-        }
-
-        SerializedProperty pFull = so.FindProperty("unitsPerFull");
-        if (pFull != null)
-        {
-            if (pFull.propertyType == SerializedPropertyType.Integer && pFull.intValue <= 0) pFull.intValue = 10;
-            else if (pFull.propertyType == SerializedPropertyType.Float && pFull.floatValue <= 0f) pFull.floatValue = 10f;
-        }
-
-        CleanOldLiquid(beaker);
-        CreateFlaskLiquid(beaker, so);
-        so.ApplyModifiedProperties();
-
-        if (beaker.GetComponentInChildren<Collider>() == null)
-            AddFittedBoxCollider(beaker.gameObject, 0f, 0.02f, 0f);
-    }
-
-    // Removes liquid parts from an older build.
-    private static void CleanOldLiquid(Beaker beaker)
-    {
-        string[] oldNames = { "LiquidRoot", "FlaskLiquid", "BeakerVisualDummy" };
-        foreach (string n in oldNames)
-        {
-            Transform t = beaker.transform.Find(n);
-            if (t != null) Object.DestroyImmediate(t.gameObject);
-        }
-    }
-
-    // Creates the tapered FlaskLiquid mesh inside the flask, plus a hidden
-    // dummy renderer for the Beaker component's own visual updater.
-    private static void CreateFlaskLiquid(Beaker beaker, SerializedObject so)
-    {
-        Transform flask = beaker.transform;
-        Bounds b = GetBounds(flask.gameObject);
-        if (b.size.y <= 0.0001f) return;
-
-        float minW = Mathf.Min(b.size.x, b.size.z);
-        float baseR = minW * 0.38f;
-        float neckR = Mathf.Max(minW * 0.09f, baseR * 0.22f);
-        float bodyH = b.size.y * 0.62f;
-        float innerBottom = b.min.y + b.size.y * 0.03f;
-
-        GameObject go = new GameObject("FlaskLiquid");
-        go.transform.SetParent(flask, false);
-
-        Vector3 ls = flask.lossyScale;
-        if (ls.x != 0f && ls.y != 0f && ls.z != 0f)
-            go.transform.localScale = new Vector3(1f / ls.x, 1f / ls.y, 1f / ls.z);
-        go.transform.position = new Vector3(b.center.x, innerBottom, b.center.z);
-
-        go.AddComponent<MeshFilter>();
-        MeshRenderer mr = go.AddComponent<MeshRenderer>();
-        mr.sharedMaterial = GetSharedMaterial("LabLiquid.mat",
-            new Color(0.55f, 0.75f, 0.95f), new Color(0.05f, 0.08f, 0.11f));
-        mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        mr.receiveShadows = false;
-
-        FlaskLiquid fl = go.AddComponent<FlaskLiquid>();
-        fl.baseRadius = baseR;
-        fl.neckRadius = neckR;
-        fl.bodyHeight = bodyH;
-        fl.maxLiquidHeight = bodyH * 1.45f;
-        fl.unitsPerFull = 10f;
-        fl.RebuildMesh();
-
-        // Hidden dummy so the Beaker's own liquid updater has a valid target
-        // without touching the FlaskLiquid mesh.
-        GameObject dummy = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        Object.DestroyImmediate(dummy.GetComponent<Collider>());
-        dummy.name = "BeakerVisualDummy";
-        dummy.transform.SetParent(flask, false);
-        dummy.transform.localPosition = Vector3.zero;
-        dummy.transform.localScale = Vector3.one * 0.001f;
-        dummy.GetComponent<Renderer>().enabled = false;
-
-        AssignObjectRef(so, "liquidRenderer", dummy.GetComponent<Renderer>());
-        AssignObjectRef(so, "liquidSurface", dummy.GetComponent<Renderer>());
-    }
-
-    // Assigns the value even if the serialized field expects a Renderer,
-    // a GameObject or a Transform.
-    private static void AssignObjectRef(SerializedObject so, string propName, Object value)
-    {
-        SerializedProperty p = so.FindProperty(propName);
-        if (p == null || value == null) return;
-
-        try { p.objectReferenceValue = value; } catch { }
-        if (p.objectReferenceValue != null) return;
-
-        Component comp = value as Component;
-        if (comp == null) return;
-        try { p.objectReferenceValue = comp.gameObject; } catch { }
-        if (p.objectReferenceValue != null) return;
-
-        try { p.objectReferenceValue = comp.transform; } catch { }
-    }
-
-    // ------------------------------------------------------------------ items, rod, lamp, flame
-
-    private static LabItem CreateItem(SubstanceData s, Transform parent, Vector3 pos)
-    {
-        GameObject go = InstantiateModel(TubeModel, 0.14f);
-        if (go == null)
-        {
-            go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            go.transform.localScale = new Vector3(0.030f, 0.070f, 0.030f);
-        }
-        go.name = "Item_" + s.name;
-        go.transform.SetParent(parent, true);
-        PlaceOn(go, pos.y, pos.x, pos.z);
-
-        if (go.GetComponent<Collider>() == null)
-            AddFittedBoxCollider(go, 0.015f, 0.01f, 0.015f);
-
-        // Colored band that identifies the substance.
-        Color col = s.isColorless ? new Color(0.80f, 0.88f, 0.96f) : s.DisplayColor;
-        Material bandMat = GetSharedMaterial("LabItem_" + s.name + ".mat", col, Color.black);
-
-        Bounds b = GetBounds(go);
-        if (b.size.y > 0.0001f)
-        {
-            GameObject band = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            Object.DestroyImmediate(band.GetComponent<Collider>());
-            band.name = "ColorBand";
-            band.transform.SetParent(go.transform, false);
-            band.transform.localPosition = Vector3.zero;
-            Vector3 ls = go.transform.lossyScale;
-            float bw = Mathf.Max(b.size.x, b.size.z) * 1.15f;
-            if (ls.x != 0f && ls.y != 0f && ls.z != 0f)
-                band.transform.localScale = new Vector3(bw / ls.x, b.size.y * 0.30f / ls.y, bw / ls.z);
-            band.GetComponent<Renderer>().sharedMaterial = bandMat;
-        }
-
-        // Text label above the item.
-        TextMesh tm = null;
-        Font font = GetFont();
-        if (font != null)
-        {
-            GameObject labelGO = new GameObject("Label");
-            labelGO.transform.SetParent(go.transform, true);
-            tm = labelGO.AddComponent<TextMesh>();
-            tm.font = font;
-            tm.text = s.DisplayName;
-            tm.fontSize = 44;
-            tm.characterSize = 0.0085f;
-            tm.anchor = TextAnchor.LowerCenter;
-            tm.alignment = TextAlignment.Center;
-            tm.color = Color.white;
-            MeshRenderer mr = labelGO.GetComponent<MeshRenderer>();
-            if (mr == null) mr = labelGO.AddComponent<MeshRenderer>();
-            mr.sharedMaterial = font.material;
-            Bounds bb = GetBounds(go);
-            labelGO.transform.position = new Vector3(bb.center.x, bb.max.y + 0.03f, bb.center.z);
-            // Hidden by default: LabItem shows the name on hover / while dragged.
-            labelGO.SetActive(false);
-        }
-
-        // Hover ring.
-        GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        Object.DestroyImmediate(ring.GetComponent<Collider>());
-        ring.name = "HoverRing";
-        ring.transform.SetParent(go.transform, true);
-        Bounds b2 = GetBounds(go);
-        ring.transform.position = new Vector3(b2.center.x, b2.min.y + 0.004f, b2.center.z);
-        float rw = Mathf.Max(b2.size.x, b2.size.z) * 1.5f;
-        Vector3 ls2 = go.transform.lossyScale;
-        if (ls2.x != 0f && ls2.y != 0f && ls2.z != 0f)
-            ring.transform.localScale = new Vector3(rw / ls2.x, 0.0015f / ls2.y, rw / ls2.z);
-        ring.GetComponent<Renderer>().sharedMaterial =
-            GetSharedMaterial("LabHoverRing.mat", new Color(0.2f, 1f, 0.4f), new Color(0.1f, 0.9f, 0.3f) * 0.6f);
-        ring.SetActive(false);
-
-        LabItem item = go.AddComponent<LabItem>();
-        item.substance = s;
-        item.unitsPerPour = 2;
-        item.label = tm;
-        item.hoverRing = ring;
-        return item;
-    }
-
-    private static GameObject CreateRod(Vector3 pos)
-    {
-        GameObject rod = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        rod.name = RodName;
-        Object.DestroyImmediate(rod.GetComponent<Collider>());
-        rod.transform.localScale = new Vector3(0.007f, 0.085f, 0.007f);
-        rod.transform.rotation = Quaternion.Euler(14f, 25f, 0f);
-        PlaceOn(rod, pos.y, pos.x, pos.z);
-
-        BoxCollider bc = rod.AddComponent<BoxCollider>();
-        Vector3 ls = rod.transform.lossyScale;
-        bc.size = new Vector3(0.06f / ls.x, 0.19f / ls.y, 0.06f / ls.z);
-        return rod;
-    }
-
-    private static GameObject CreateLamp(Vector3 pos)
-    {
-        GameObject lamp = InstantiateModel(LampModel, 0.12f);
-        if (lamp == null)
-        {
-            lamp = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            lamp.transform.localScale = new Vector3(0.045f, 0.050f, 0.045f);
-        }
-        lamp.name = LampName;
-        PlaceOn(lamp, pos.y, pos.x, pos.z);
-
-        if (lamp.GetComponent<Collider>() == null)
-            AddFittedBoxCollider(lamp, 0.03f, 0.03f, 0.03f);
-        return lamp;
-    }
-
-    // A real particle fire in the gap between the lamp and the flask
-    // bottom: two small flame particle systems plus a soft flickering
-    // light. No glowing spheres anymore.
-    private static GameObject CreateFlame(Vector3 pos)
-    {
-        GameObject flame = new GameObject("Flame");
-        flame.transform.position = pos;
-
-        Material fireMat = GetParticleMaterial("LabFlameFireAdditive.mat");
-        Material coreMat = GetParticleMaterial("LabFlameCoreAdditive.mat");
-
-        ParticleSystem fire = BuildFlamePS(flame.transform, "Fire", fireMat,
-            0.020f, 0.30f, 0.10f, 80f);
-        ParticleSystem core = BuildFlamePS(flame.transform, "Core", coreMat,
-            0.011f, 0.22f, 0.07f, 55f);
-
-        Light light = flame.AddComponent<Light>();
-        light.type = LightType.Point;
-        light.color = new Color(1f, 0.62f, 0.28f);
-        light.range = 0.9f;
-        light.intensity = 0.7f;
-
-        LabFlame lf = flame.AddComponent<LabFlame>();
-        lf.fire = fire;
-        lf.core = core;
-        lf.flameLight = light;
-
-        flame.SetActive(false);
-        return flame;
-    }
-
-    // One flame particle system: a tiny cone shooting soft round particles
-    // upward that grow and fade out, like a wick flame.
-    private static ParticleSystem BuildFlamePS(Transform parent, string name, Material mat,
-        float startSize, float startLife, float startSpeed, float rate)
-    {
-        GameObject go = new GameObject(name);
-        go.transform.SetParent(parent, false);
-
-        ParticleSystem ps = go.AddComponent<ParticleSystem>();
-
-        var main = ps.main;
-        main.loop = true;
-        main.playOnAwake = true;
-        main.startLifetime = startLife;
-        main.startSpeed = startSpeed;
-        main.startSize = startSize;
-        main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
-        main.gravityModifier = -0.05f;
-        main.simulationSpace = ParticleSystemSimulationSpace.Local;
-        main.scalingMode = ParticleSystemScalingMode.Local;
-        main.maxParticles = 400;
-
-        var em = ps.emission;
-        em.rateOverTime = rate;
-
-        var shape = ps.shape;
-        shape.shapeType = ParticleSystemShapeType.Cone;
-        shape.radius = 0.004f;
-        shape.angle = 7f;
-        shape.rotation = new Vector3(-90f, 0f, 0f);
-
-        var sizeOverLifetime = ps.sizeOverLifetime;
-        sizeOverLifetime.enabled = true;
-        sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
-            new Keyframe(0f, 0.25f),
-            new Keyframe(0.25f, 1f),
-            new Keyframe(1f, 0f)));
-
-        var colorOverLifetime = ps.colorOverLifetime;
-        colorOverLifetime.enabled = true;
-        Gradient grad = new Gradient();
-        grad.SetKeys(
-            new GradientColorKey[]
-            {
-                new GradientColorKey(new Color(1f, 0.92f, 0.62f), 0f),
-                new GradientColorKey(new Color(1f, 0.55f, 0.18f), 1f)
-            },
-            new GradientAlphaKey[]
-            {
-                new GradientAlphaKey(0f, 0f),
-                new GradientAlphaKey(1f, 0.18f),
-                new GradientAlphaKey(0.85f, 0.55f),
-                new GradientAlphaKey(0f, 1f)
-            });
-        colorOverLifetime.color = new ParticleSystem.MinMaxGradient(grad);
-
-        ParticleSystemRenderer ren = go.GetComponent<ParticleSystemRenderer>();
-        ren.renderMode = ParticleSystemRenderMode.Billboard;
-        ren.sharedMaterial = mat;
-        ren.sortingFudge = -10f;
-
-        return ps;
-    }
-
-    // Additive particle material with a soft round texture. The texture is
-    // generated once and saved next to the material.
-    private static Material GetParticleMaterial(string assetName)
-    {
-        string folder = "Assets/Materials";
-        if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets", "Materials");
-        string matPath = folder + "/" + assetName;
-        string texPath = folder + "/LabSoftParticle.png";
-
-        Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
-        if (tex == null)
-        {
-            const int size = 64;
-            Texture2D t = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
+                GameObject go = all[i];
+                if (go == null || go.transform.parent != null) continue;
+                if (go.name.ToLowerInvariant().Contains("player"))
                 {
-                    float dx = (x + 0.5f) / size - 0.5f;
-                    float dy = (y + 0.5f) / size - 0.5f;
-                    float d = Mathf.Sqrt(dx * dx + dy * dy) * 2f;
-                    float a = Mathf.Clamp01(1f - d);
-                    a = a * a * (3f - 2f * a);
-                    t.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                    player = go;
+                    how = "player name";
+                    break;
                 }
             }
-            t.Apply();
-            File.WriteAllBytes(texPath, t.EncodeToPNG());
-            AssetDatabase.ImportAsset(texPath);
-            Object.DestroyImmediate(t);
-            tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
         }
 
-        Material m = AssetDatabase.LoadAssetAtPath<Material>(matPath);
-        if (m == null)
+        if (player == null)
         {
-            m = new Material(FindParticleShader());
-            AssetDatabase.CreateAsset(m, matPath);
+            Camera mc = Camera.main;
+            if (mc != null) { player = mc.transform.root.gameObject; how = "main camera root"; }
         }
 
-        // Additive blending: bright where particles are, never a solid blob.
-        m.SetOverrideTag("RenderType", "Transparent");
-        m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);
-        m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.One);
-        m.SetInt("_ZWrite", 0);
-        m.DisableKeyword("_ALPHATEST_ON");
-        m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-        m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
-        if (m.shader != null && m.shader.name.Contains("Universal"))
-            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-        if (tex != null)
-        {
-            if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", tex);
-            if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
-        }
-        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white);
-        if (m.HasProperty("_Color")) m.SetColor("_Color", Color.white);
-        EditorUtility.SetDirty(m);
-        return m;
+        if (player == null) return false;
+
+        Debug.Log("[DragDropLabStation] Player found via " + how + ": '" + player.name +
+            "'. Tag it Player or add PlayerLabBridge if this is the wrong object.");
+        return true;
     }
 
-    private static Shader FindParticleShader()
+    // The transform that actually travels through the scene: the body the
+    // physics lives on (CharacterController / Rigidbody / collider) rather
+    // than a rig root that some setups leave sitting at the spawn point.
+    private Transform PlayerBody()
     {
-        Shader s = Shader.Find("Universal Render Pipeline/Particles/Unlit");
-        if (s == null) s = Shader.Find("Legacy Shaders/Particles/Additive");
-        if (s == null) s = Shader.Find("Mobile/Particles/Additive");
-        if (s == null) s = Shader.Find("Sprites/Default");
-        if (s == null) s = Shader.Find("Standard");
-        return s;
+        if (playerBody != null) return playerBody;
+
+        CharacterController cc = player != null ? player.GetComponentInChildren<CharacterController>() : null;
+        if (cc != null) { playerBody = cc.transform; return playerBody; }
+
+        Rigidbody rb = player != null ? player.GetComponentInChildren<Rigidbody>() : null;
+        if (rb != null) { playerBody = rb.transform; return playerBody; }
+
+        Collider col = player != null ? player.GetComponentInChildren<Collider>() : null;
+        if (col != null) { playerBody = col.transform; return playerBody; }
+
+        playerBody = player != null ? player.transform : transform;
+        return playerBody;
     }
 
-    // ------------------------------------------------------------------ substance picking
-
-    // Collects reactants from all ReactionData assets: up to (max - 2) from
-    // normal reactions plus up to 2 extra from heat reactions, so the lamp
-    // has a purpose. Electricity-only reactions are skipped.
-    private static List<SubstanceData> PickSubstances(int maxItems)
+    // Walk-up check. HORIZONTAL distance only: the height of the player
+    // pivot (feet vs. mid-body) and of the table never eats into the range,
+    // so standing right next to the table always counts as in range.
+    private bool PlayerInRange(out float dist)
     {
-        Dictionary<SubstanceData, int> cool = new Dictionary<SubstanceData, int>();
-        Dictionary<SubstanceData, int> hot = new Dictionary<SubstanceData, int>();
+        dist = -1f;
+        if (player == null) return false;
 
-        foreach (string guid in AssetDatabase.FindAssets("t:ReactionData"))
+        Vector3 p = PlayerBody().position;
+        Vector3 c = rangeCenter != null ? rangeCenter.position : transform.position;
+        float dx = p.x - c.x;
+        float dz = p.z - c.z;
+        dist = Mathf.Sqrt(dx * dx + dz * dz);
+        return dist <= interactionRange;
+    }
+
+    private Camera FindPlayerCam()
+    {
+        if (bridge != null && bridge.playerCamera != null) return bridge.playerCamera;
+        if (player != null)
         {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            ReactionData r = AssetDatabase.LoadAssetAtPath<ReactionData>(path);
-            if (r == null || r.reactants == null) continue;
+            Camera c = player.GetComponentInChildren<Camera>(true);
+            if (c != null) return c;
+        }
+        return Camera.main;
+    }
 
-            bool electric = (r.conditions & ReactionCondition.Electricity) != 0;
-            bool heat = (r.conditions & ReactionCondition.Heat) != 0;
-            if (electric) continue;
+    private void Start()
+    {
+        AcquirePlayer();
+    }
 
-            Dictionary<SubstanceData, int> target = heat ? hot : cool;
-            foreach (var a in r.reactants)
+    private void Update()
+    {
+        if (mode == Mode.Idle) UpdateIdle();
+        else UpdateLab();
+    }
+
+    private void UpdateIdle()
+    {
+        if (!AcquirePlayer()) return;
+        if (playerCam == null) playerCam = FindPlayerCam();
+
+        BillboardLabels();
+        EnsureUI();
+
+        lastInRange = PlayerInRange(out lastPlayerDist);
+        SetPromptVisible(lastInRange);
+
+        if (lastInRange && Input.GetKeyDown(enterKey)) EnterLab();
+    }
+
+    private void UpdateLab()
+    {
+        if (Input.GetKeyDown(exitKey) || Input.GetKeyDown(enterKey)) { ExitLab(); return; }
+
+        Camera cam = ActiveCam;
+        if (cam == null) { ExitLab(); return; }
+
+        BillboardLabels();
+        RefreshActionButtons();
+
+        if (stirring) return;
+
+        if (Input.GetKeyDown(heatKey)) ToggleHeat();
+        if (Input.GetKeyDown(stirKey)) { TryStir(); return; }
+        if (Input.GetKeyDown(rinseKey) && held == null) RinseFlask();
+
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+        if (held != null)
+        {
+            // While the pointer is over the flask, the item is gently pulled
+            // to the flask mouth and bends over it, ready to pour. Everywhere
+            // else it stays upright and simply follows the pointer ray - but
+            // never through the table, the floor or other geometry.
+            overFlask = CursorOverFlask(ray);
+
+            Vector3 target = overFlask ? MouthHoverPoint() : ray.GetPoint(grabDepth);
+            target = ClampHoldPosition(target, ray);
+            float k = overFlask ? Mathf.Clamp01(Time.deltaTime * 10f) : 1f;
+            held.transform.position = Vector3.Lerp(held.transform.position, target, k);
+
+            if (overFlask)
             {
-                if (a == null || a.substance == null) continue;
-                if (!target.ContainsKey(a.substance)) target[a.substance] = 0;
-                target[a.substance] = target[a.substance] + 1;
+                Quaternion pourTilt = PourTilt(held);
+                held.transform.rotation = Quaternion.Slerp(held.transform.rotation, pourTilt, Time.deltaTime * 9f);
+            }
+            else
+            {
+                held.transform.rotation = Quaternion.Slerp(held.transform.rotation, held.homeRotation, Time.deltaTime * 9f);
+            }
+
+            if (Input.GetMouseButtonUp(0)) DropHeldItem();
+            return;
+        }
+
+        // Not holding anything: hover and click/tap. The rod and the lamp
+        // are deliberately NOT clickable anymore - stirring and heating are
+        // the STIR / FIRE buttons (plus the S / H key shortcuts).
+        GameObject obj = RaycastFirst(ray);
+        LabItem item = obj != null ? obj.GetComponentInParent<LabItem>() : null;
+
+        if (hovered != item)
+        {
+            if (hovered != null) hovered.SetHighlight(false);
+            hovered = item;
+            if (hovered != null) hovered.SetHighlight(true);
+        }
+
+        // Ignore the pointer while it is over UI (buttons) and ignore the
+        // same click/tap that opened the lab view.
+        if (Input.GetMouseButtonDown(0) && Time.time - labStartTime > 0.25f && !PointerOverUI())
+        {
+            if (item != null)
+            {
+                held = item;
+                if (hovered != null) hovered.SetHighlight(false);
+                hovered = null;
+                held.SetHeld(true);
+                grabDepth = Mathf.Clamp(
+                    Vector3.Distance(cam.transform.position, held.transform.position),
+                    minGrabDistance, maxGrabDistance);
             }
         }
+    }
 
-        List<SubstanceData> result = new List<SubstanceData>();
-        AddTop(result, cool, Mathf.Max(1, maxItems - 2));
-        AddTop(result, hot, maxItems);
-        if (result.Count == 0)
+    // ------------------------------------------------------------------ raycasts
+
+    private GameObject RaycastFirst(Ray ray)
+    {
+        RaycastHit best = default(RaycastHit);
+        float bestDist = float.MaxValue;
+        foreach (RaycastHit h in Physics.RaycastAll(ray, 4f, ~0, QueryTriggerInteraction.Ignore))
         {
-            foreach (string guid in AssetDatabase.FindAssets("t:ElementData"))
-            {
-                if (result.Count >= 6) break;
-                ElementData e = AssetDatabase.LoadAssetAtPath<ElementData>(AssetDatabase.GUIDToAssetPath(guid));
-                if (e != null) result.Add(e);
-            }
+            if (held != null && h.transform != null && h.transform.IsChildOf(held.transform)) continue;
+            if (h.distance < bestDist) { bestDist = h.distance; best = h; }
         }
-        return result;
+        return bestDist < float.MaxValue && best.collider != null ? best.collider.gameObject : null;
     }
 
-    private static void AddTop(List<SubstanceData> result, Dictionary<SubstanceData, int> source, int limit)
+    // True while the pointer ray hits the flask itself. While an item is
+    // held, this is what pulls the item to the flask mouth.
+    private bool CursorOverFlask(Ray ray)
     {
-        List<SubstanceData> keys = new List<SubstanceData>(source.Keys);
-        keys.Sort((x, y) => source[y].CompareTo(source[x]));
-        foreach (SubstanceData k in keys)
-        {
-            if (result.Count >= limit) break;
-            if (result.Contains(k)) continue;
-            result.Add(k);
-        }
+        if (flask == null) return false;
+
+        GameObject obj = RaycastFirst(ray);
+        if (obj == null) return false;
+        Transform t = obj.transform;
+        return t == flask.transform || t.IsChildOf(flask.transform);
     }
 
-    // ------------------------------------------------------------------ generic helpers
-
-    private static Beaker FindBeaker()
+    // World height of the flask mouth (top of the glass).
+    private float FlaskMouthY()
     {
-#if UNITY_2023_1_OR_NEWER
-        return Object.FindFirstObjectByType<Beaker>();
-#else
-        return Object.FindObjectOfType<Beaker>();
-#endif
-    }
+        if (flask == null) return transform.position.y + 0.15f;
 
-    private static DragDropLabStation FindStation()
-    {
-#if UNITY_2023_1_OR_NEWER
-        return Object.FindFirstObjectByType<DragDropLabStation>();
-#else
-        return Object.FindObjectOfType<DragDropLabStation>();
-#endif
-    }
-
-    private static void CreateBench()
-    {
-        GameObject bench = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        bench.name = "LabBench";
-        bench.transform.position = new Vector3(0f, 0.2f, 0f);
-        bench.transform.localScale = new Vector3(4.2f, 0.4f, 2.6f);
-    }
-
-    // Highest surface below (x, z). Returns NaN when nothing is hit.
-    private static float FindSurfaceY(float x, float z, Transform ignore)
-    {
-        float originY = 1.0f + (ignore != null ? ignore.position.y : 0f);
-        Vector3 origin = new Vector3(x, originY, z);
-        float best = float.NegativeInfinity;
-        foreach (RaycastHit h in Physics.RaycastAll(origin, Vector3.down, 30f, ~0, QueryTriggerInteraction.Ignore))
-        {
-            if (ignore != null && h.transform != null && h.transform.IsChildOf(ignore)) continue;
-            if (h.point.y > best) best = h.point.y;
-        }
-        return float.IsNegativeInfinity(best) ? float.NaN : best;
-    }
-
-    private static GameObject InstantiateModel(string modelName, float targetHeight)
-    {
-        GameObject asset = FindModelAsset(modelName);
-        if (asset == null) return null;
-        GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(asset);
-        if (go == null) go = (GameObject)Object.Instantiate(asset);
-        NormalizeHeight(go, targetHeight);
-        return go;
-    }
-
-    private static GameObject FindModelAsset(string name)
-    {
-        string lower = name.ToLowerInvariant();
-        foreach (string guid in AssetDatabase.FindAssets(name))
-        {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-            if (!path.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase) &&
-                !path.EndsWith(".prefab", System.StringComparison.OrdinalIgnoreCase)) continue;
-            if (!Path.GetFileNameWithoutExtension(path).ToLowerInvariant().StartsWith(lower)) continue;
-            GameObject g = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (g != null) return g;
-        }
-        return null;
-    }
-
-    private static void NormalizeHeight(GameObject go, float targetHeight)
-    {
-        Bounds b = GetBounds(go);
-        if (b.size.y <= 0.0001f) return;
-        float s = targetHeight / b.size.y;
-        go.transform.localScale = Vector3.Scale(go.transform.localScale, new Vector3(s, s, s));
-    }
-
-    // Moves the object so its bounds bottom sits on surfaceY.
-    private static void PlaceOn(GameObject go, float surfaceY, float x, float z)
-    {
-        Bounds b = GetBounds(go);
-        Vector3 p = go.transform.position;
-        p.x = x;
-        p.z = z;
-        if (b.size.y > 0.0001f) p.y = p.y + (surfaceY - b.min.y);
-        else p.y = surfaceY;
-        go.transform.position = p;
-    }
-
-    private static void AddFittedBoxCollider(GameObject go, float padX, float padY, float padZ)
-    {
-        Bounds b = GetBounds(go);
-        BoxCollider bc = go.AddComponent<BoxCollider>();
-        Vector3 ls = go.transform.lossyScale;
-        if (ls.x != 0f && ls.y != 0f && ls.z != 0f)
-            bc.size = new Vector3((b.size.x + padX) / ls.x, (b.size.y + padY) / ls.y, (b.size.z + padZ) / ls.z);
-        bc.center = go.transform.InverseTransformPoint(b.center);
-    }
-
-    private static Bounds GetBounds(GameObject go)
-    {
         Bounds b = new Bounds();
         bool any = false;
-        foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
+        foreach (Renderer r in flask.GetComponentsInChildren<Renderer>(true))
         {
-            if (r == null || IsHelperRenderer(r)) continue;
+            if (r == null || r.GetComponent<FlaskLiquid>() != null ||
+                r.GetComponent<TextMesh>() != null || r.name == "BeakerVisualDummy") continue;
             if (!any) { b = r.bounds; any = true; }
             else b.Encapsulate(r.bounds);
         }
-        return b;
+        return any ? b.max.y - 0.015f : flask.transform.position.y + 0.15f;
     }
 
-    private static bool IsHelperRenderer(Renderer r)
+    // Spot where a held item hovers while the pointer is over the flask:
+    // a little above the mouth, slightly on the camera side.
+    private Vector3 MouthHoverPoint()
     {
-        if (r.GetComponent<TextMesh>() != null) return true;
-        if (r.GetComponent<FlaskLiquid>() != null) return true;
-        if (r.GetComponent<ParticleSystem>() != null) return true;
-        return r.name == "ColorBand" || r.name == "HoverRing" ||
-               r.name == "FlameCore" || r.name == "FlameOuter" ||
-               r.name == "BeakerVisualDummy";
+        Vector3 c = flask != null ? flask.transform.position : transform.position;
+        Camera cam = ActiveCam;
+        Vector3 off = Vector3.back * 0.055f;
+        if (cam != null)
+        {
+            Vector3 toCam = cam.transform.position - c;
+            toCam.y = 0f;
+            if (toCam.sqrMagnitude > 0.0001f) off = toCam.normalized * 0.055f;
+        }
+        return new Vector3(c.x + off.x, FlaskMouthY() + 0.035f, c.z + off.z);
     }
 
-    private static Font GetFont()
+    // The held item bends over toward the flask, like a tube being emptied
+    // into the mouth. Everywhere else it keeps its home orientation.
+    private Quaternion PourTilt(LabItem item)
+    {
+        Vector3 dir = item.transform.position - flask.transform.position;
+        dir.y = 0f;
+        Vector3 axis;
+        if (dir.sqrMagnitude > 0.00001f)
+        {
+            axis = Vector3.Cross(dir.normalized, Vector3.up);
+        }
+        else
+        {
+            Camera cam = ActiveCam;
+            axis = cam != null ? cam.transform.right : Vector3.right;
+            axis.y = 0f;
+            if (axis.sqrMagnitude < 0.0001f) axis = Vector3.right;
+            axis.Normalize();
+        }
+        return Quaternion.AngleAxis(72f, axis) * item.homeRotation;
+    }
+
+    // Keeps a dragged item from phasing through the bench, the floor or other
+    // objects: it stops at the first collider between the camera and the
+    // desired spot (the flask is excluded so items can still reach over its
+    // mouth), and never sinks below the surface the item came from.
+    private Vector3 ClampHoldPosition(Vector3 target, Ray ray)
+    {
+        if (held == null) return target;
+
+        RaycastHit block;
+        if (Physics.Linecast(ray.origin, target, out block, ~0, QueryTriggerInteraction.Ignore))
+        {
+            Transform bt = block.transform;
+            bool isHeld = bt != null && bt.IsChildOf(held.transform);
+            bool isFlask = flask != null && bt != null &&
+                (bt == flask.transform || bt.IsChildOf(flask.transform));
+            if (!isHeld && !isFlask && !block.collider.isTrigger)
+                target = block.point - ray.direction * 0.02f;
+        }
+
+        if (target.y < held.homePosition.y - 0.002f)
+            target.y = held.homePosition.y - 0.002f;
+
+        return target;
+    }
+
+    // ------------------------------------------------------------------ actions
+
+    private void DropHeldItem()
+    {
+        LabItem item = held;
+        held = null;
+
+        if (item == null) return;
+        item.SetHighlight(false);
+        item.SetHeld(false);
+
+        if (overFlask && item.substance != null && flask != null)
+        {
+            // Pouring only ADDS the substance - no reaction and no color
+            // blending. The player has to stir for that.
+            bool wasEmpty = TotalUnits() <= 0f;
+            Color poured = item.substance.isColorless
+                ? new Color(0.80f, 0.88f, 0.96f)
+                : item.substance.DisplayColor;
+
+            bool added = flask.Pour(item.substance, item.unitsPerPour);
+
+            if (added)
+            {
+                if (Liquid() != null) Liquid().NotifyPoured(poured, wasEmpty);
+                if (!wasEmpty) unstirred = true;
+
+                ShowToast("Poured " + item.unitsPerPour + " x " + item.substance.DisplayName +
+                    (wasEmpty ? "" : " - stir to mix"));
+            }
+            else
+            {
+                ShowToast("The flask is full - rinse it first");
+            }
+        }
+        StartCoroutine(ReturnItem(item));
+    }
+
+    private IEnumerator ReturnItem(LabItem item)
+    {
+        if (item == null) yield break;
+        Vector3 start = item.transform.position;
+        Quaternion startRot = item.transform.rotation;
+        float t = 0f;
+        while (t < 1f && item != null)
+        {
+            t += Time.deltaTime / Mathf.Max(0.05f, returnDuration);
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
+            item.transform.position = Vector3.Lerp(start, item.homePosition, k);
+            item.transform.rotation = Quaternion.Slerp(startRot, item.homeRotation, k);
+            yield return null;
+        }
+    }
+
+    // Total units currently in the flask.
+    private float TotalUnits()
+    {
+        return flask != null ? flask.TotalUnits() : 0f;
+    }
+
+    // How many different substances are in the flask right now.
+    private int PresentKinds()
+    {
+        return flask != null ? flask.KindCount() : 0;
+    }
+
+    // The tapered liquid visual inside the flask, if there is one.
+    private FlaskLiquid Liquid()
+    {
+        if (flaskLiquid == null && flask != null)
+            flaskLiquid = flask.GetComponentInChildren<FlaskLiquid>(true);
+        return flaskLiquid;
+    }
+
+    // One stir entry point for the STIR button and the S key. Guards: not
+    // while already stirring, not while carrying an item (the carried item
+    // would freeze mid-air), and stirring an empty flask is pointless.
+    private void TryStir()
+    {
+        if (mode != Mode.Lab || stirring || flask == null) return;
+
+        if (held != null)
+        {
+            ShowToast("Put the item down first");
+            return;
+        }
+
+        if (TotalUnits() <= 0f)
+        {
+            ShowToast("The flask is empty");
+            return;
+        }
+
+        StartCoroutine(StirRoutine());
+    }
+
+    private IEnumerator StirRoutine()
+    {
+        if (flask == null) yield break;
+        stirring = true;
+        ShowToast("Stirring...");
+
+        Transform rod = stirRod != null ? stirRod.transform : null;
+        Vector3 rodHome = rod != null ? rod.position : Vector3.zero;
+
+        Vector3 c = flask.transform.position;
+        float mouthY = c.y + 0.10f;
+        float r = 0.045f;
+
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / 1.3f;
+            float a = t * Mathf.PI * 4f;
+            if (rod != null)
+                rod.position = new Vector3(c.x + Mathf.Cos(a) * r, mouthY, c.z + Mathf.Sin(a) * r);
+            yield return null;
+        }
+
+        if (rod != null) rod.position = rodHome;
+
+        // Stirring is the moment everything reacts (never on pour) and the
+        // colors blend together. The bridge matches the contents against the
+        // team's ReactionDatabase and returns what fired, if anything.
+        ReactionData fired = flask.TryReact();
+
+        if (Liquid() != null) Liquid().NotifyStirred();
+        unstirred = false;
+
+        if (fired != null)
+            ShowToast(string.IsNullOrEmpty(fired.description)
+                ? "Something changed in the flask!"
+                : fired.description);
+        else
+            ShowToast("Nothing new happened.");
+
+        stirring = false;
+    }
+
+    // One heat entry point for the FIRE button and the H key.
+    private void ToggleHeat()
+    {
+        heating = !heating;
+        if (flask != null) flask.SetHeat(heating);
+        if (flameObject != null) flameObject.SetActive(heating);
+        ShowToast(heating ? "Fire lit - the flask is being heated" : "Fire out");
+        RefreshActionButtons();
+    }
+
+    private void RinseFlask()
+    {
+        if (flask == null) return;
+        flask.Clear();
+        if (Liquid() != null) Liquid().NotifyRinsed();
+        unstirred = false;
+        ShowToast("Flask rinsed");
+    }
+
+    // ------------------------------------------------------------------ enter / exit
+
+    private void EnterLab()
+    {
+        if (mode == Mode.Lab) return;
+        if (flask == null)
+        {
+            Debug.LogWarning("[DragDropLabStation] No flask assigned.");
+            return;
+        }
+        if (playerCam == null) playerCam = FindPlayerCam();
+        if (playerCam == null && labCamera == null)
+        {
+            Debug.LogWarning("[DragDropLabStation] No camera found for the lab view.");
+            return;
+        }
+
+        // Commit to Lab mode BEFORE starting coroutines: AimCamera checks
+        // this flag, and a coroutine runs its first lines immediately.
+        mode = Mode.Lab;
+
+        EnsureUI();
+        ParkPlayer();
+
+        if (playerCam != null) camStartLocalRot = playerCam.transform.localRotation;
+
+        cursorStartLock = Cursor.lockState;
+        cursorStartVisible = Cursor.visible;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        playerCamWasEnabled = playerCam == null || playerCam.enabled;
+
+        if (labCamera != null)
+        {
+            // Switch to the dedicated lab camera. SetActive handles the case
+            // where the whole LabCamera object was disabled in the scene.
+            labCameraObjectWasActive = labCamera.gameObject.activeSelf;
+            labCamera.gameObject.SetActive(true);
+            labCamera.enabled = true;
+            if (playerCam != null) playerCam.enabled = false;
+
+            // Avoid the "two audio listeners" warning.
+            AudioListener playerListener = playerCam != null ? playerCam.GetComponent<AudioListener>() : null;
+            labAudioListener = labCamera.GetComponent<AudioListener>();
+            if (labAudioListener != null && playerListener != null && playerListener.enabled)
+            {
+                labListenerWasEnabled = labAudioListener.enabled;
+                labAudioListener.enabled = false;
+            }
+            else
+            {
+                labAudioListener = null;
+            }
+        }
+        else if (playerCam != null)
+        {
+            StartCoroutine(AimCamera());
+        }
+
+        // Hide the crosshair.
+        if (crosshair == null && bridge != null) crosshair = bridge.crosshair;
+        if (crosshair == null) crosshair = GameObject.Find("Crosshair");
+        crosshairHandled = crosshair != null;
+        if (crosshairHandled)
+        {
+            crosshairWasActive = crosshair.activeSelf;
+            crosshair.SetActive(false);
+        }
+
+        // Prompt off, action buttons on.
+        promptAlpha = 0f;
+        if (promptGroup != null)
+        {
+            promptGroup.alpha = 0f;
+            promptGroup.interactable = false;
+            promptGroup.blocksRaycasts = false;
+        }
+        if (leaveButtonGO != null) leaveButtonGO.SetActive(true);
+        if (rinseButtonGO != null) rinseButtonGO.SetActive(true);
+        if (stirButton != null) stirButton.gameObject.SetActive(true);
+        if (fireButton != null) fireButton.gameObject.SetActive(true);
+        RefreshActionButtons();
+
+        labStartTime = Time.time;
+        ShowToast(IsTouchDevice ? "Tap an item, then drag it over the flask" : "Click an item, then drop it over the flask");
+        if (onLabOpened != null) onLabOpened.Invoke();
+    }
+
+    private IEnumerator AimCamera()
+    {
+        Transform ct = playerCam.transform;
+        Quaternion startLocal = ct.localRotation;
+        Vector3 lookAt = flask.transform.position + Vector3.up * 0.10f;
+        Quaternion targetWorld = Quaternion.LookRotation(lookAt - ct.position);
+        Transform parent = ct.parent;
+        Quaternion targetLocal = parent != null ? Quaternion.Inverse(parent.rotation) * targetWorld : targetWorld;
+
+        float t = 0f;
+        while (t < 1f && mode == Mode.Lab)
+        {
+            t += Time.deltaTime / 0.3f;
+            ct.localRotation = Quaternion.Slerp(startLocal, targetLocal, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t)));
+            yield return null;
+        }
+
+        // Snap to the exact aim while still in the lab view.
+        if (mode == Mode.Lab) ct.localRotation = targetLocal;
+    }
+
+    private void ExitLab()
+    {
+        if (mode != Mode.Lab) return;
+
+        if (held != null)
+        {
+            LabItem item = held;
+            held = null;
+            item.SetHighlight(false);
+            item.SetHeld(false);
+            StartCoroutine(ReturnItem(item));
+        }
+        if (hovered != null) { hovered.SetHighlight(false); hovered = null; }
+
+        // Dedicated lab camera back to the player camera.
+        if (labCamera != null && labCamera.enabled)
+        {
+            labCamera.enabled = false;
+            labCamera.gameObject.SetActive(labCameraObjectWasActive);
+            if (playerCam != null) playerCam.enabled = playerCamWasEnabled;
+            if (labAudioListener != null)
+            {
+                labAudioListener.enabled = labListenerWasEnabled;
+                labAudioListener = null;
+            }
+        }
+
+        RestorePlayer();
+
+        // Crosshair back.
+        if (crosshairHandled && crosshair != null) crosshair.SetActive(crosshairWasActive);
+        crosshairHandled = false;
+
+        if (leaveButtonGO != null) leaveButtonGO.SetActive(false);
+        if (rinseButtonGO != null) rinseButtonGO.SetActive(false);
+        if (stirButton != null) stirButton.gameObject.SetActive(false);
+        if (fireButton != null) fireButton.gameObject.SetActive(false);
+
+        if (onLabClosed != null) onLabClosed.Invoke();
+        mode = Mode.Idle;
+    }
+
+    // Parks ANY player controller: every Behaviour under the player root is
+    // disabled (except Camera, AudioListener and the UI EventSystem),
+    // CharacterController and Rigidbody are frozen, and team systems outside
+    // the player hierarchy are paused via the bridge.
+    // Everything is restored exactly on exit.
+    private void ParkPlayer()
+    {
+        parked.Clear();
+        if (player == null) return;
+
+        foreach (Behaviour b in player.GetComponentsInChildren<Behaviour>(true))
+        {
+            if (b == null || b is Camera || b is AudioListener) continue;
+            // Keep the UI alive: asset-pack rigs often parent the
+            // UI_EventSystem to the player. Disabling it would kill every
+            // button (including this station's) while the lab view is open.
+            if (b is EventSystem || b is BaseInputModule) continue;
+
+            parked.Add(new Parked { behaviour = b, wasEnabled = b.enabled });
+            b.enabled = false;
+        }
+
+        CharacterController cc = player.GetComponentInChildren<CharacterController>();
+        ccWasEnabled = cc != null && cc.enabled;
+        if (cc != null) cc.enabled = false;
+
+        Rigidbody rb = player.GetComponentInChildren<Rigidbody>();
+        rbWasKinematic = rb == null || rb.isKinematic;
+        if (rb != null) rb.isKinematic = true;
+
+        if (bridge != null) bridge.ParkForLab();
+    }
+
+    private void RestorePlayer()
+    {
+        if (bridge != null) bridge.RestoreFromLab();
+
+        foreach (Parked p in parked)
+            if (p.behaviour != null) p.behaviour.enabled = p.wasEnabled;
+        parked.Clear();
+
+        if (player != null)
+        {
+            CharacterController cc = player.GetComponentInChildren<CharacterController>();
+            if (cc != null) cc.enabled = ccWasEnabled;
+
+            Rigidbody rb = player.GetComponentInChildren<Rigidbody>();
+            if (rb != null) rb.isKinematic = rbWasKinematic;
+        }
+
+        if (playerCam != null) playerCam.transform.localRotation = camStartLocalRot;
+
+        Cursor.lockState = cursorStartLock;
+        Cursor.visible = cursorStartVisible;
+    }
+
+    // ------------------------------------------------------------------ ui build
+
+    // Builds the whole UI at runtime: an "E" prompt button, LEAVE / RINSE
+    // buttons for touch screens, and the STIR / FIRE action buttons.
+    // No prefab or scene setup needed.
+    private void EnsureUI()
+    {
+        if (uiCanvas == null) BuildUI();
+    }
+
+    private void BuildUI()
+    {
+        if (uiCanvas != null) return;
+
+        uiFont = GetUiFont();
+        if (uiFont == null)
+            Debug.LogWarning("[DragDropLabStation] No builtin font found, prompt text will be missing.");
+
+        GameObject canvasGO = new GameObject("DragDropLabUI");
+        uiCanvas = canvasGO.AddComponent<Canvas>();
+        uiCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        uiCanvas.sortingOrder = 400;
+
+        CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280f, 720f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        canvasGO.AddComponent<GraphicRaycaster>();
+
+        // Buttons need an EventSystem. Only create one if the scene has none
+        // (your own UI system is reused automatically).
+        if (EventSystem.current == null)
+        {
+            GameObject esGO = new GameObject("EventSystem");
+            esGO.AddComponent<EventSystem>();
+            esGO.AddComponent<StandaloneInputModule>();
+        }
+
+        BuildPrompt(canvasGO.transform);
+        leaveButtonGO = CreateTopButton("LeaveButton", "LEAVE", 0, ExitLab).gameObject;
+        rinseButtonGO = CreateTopButton("RinseButton", "RINSE", 1, RinseFlask).gameObject;
+
+        stirButton = CreateActionButton("StirButton", "STIR", 0, TryStir);
+        stirLabel = stirButton.GetComponentInChildren<Text>();
+        fireButton = CreateActionButton("FireButton", "LIGHT FIRE", 1, ToggleHeat);
+        fireImage = fireButton.GetComponent<Image>();
+        fireLabel = fireButton.GetComponentInChildren<Text>();
+    }
+
+    private void BuildPrompt(Transform parent)
+    {
+        GameObject promptGO = new GameObject("InteractPrompt");
+        promptGO.transform.SetParent(parent, false);
+
+        RectTransform rect = promptGO.AddComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+        rect.pivot = new Vector2(0.5f, 0f);
+        rect.anchoredPosition = new Vector2(0f, 96f);
+        rect.sizeDelta = new Vector2(330f, 64f);
+
+        promptGroup = promptGO.AddComponent<CanvasGroup>();
+        promptGroup.alpha = 0f;
+        promptGroup.interactable = false;
+        promptGroup.blocksRaycasts = false;
+
+        Image strip = CreateStretchImage(promptGO.transform, "StripBg", new Color(0f, 0f, 0f, 0.45f), true);
+
+        // The "E" keycap.
+        GameObject cap = new GameObject("KeyCap");
+        cap.transform.SetParent(promptGO.transform, false);
+        RectTransform capRect = cap.AddComponent<RectTransform>();
+        capRect.anchorMin = capRect.anchorMax = new Vector2(0f, 0.5f);
+        capRect.pivot = new Vector2(0f, 0.5f);
+        capRect.anchoredPosition = new Vector2(4f, 0f);
+        capRect.sizeDelta = new Vector2(56f, 56f);
+        Image capImg = cap.AddComponent<Image>();
+        capImg.sprite = RoundedSprite();
+        capImg.type = Image.Type.Sliced;
+        capImg.color = new Color(0.97f, 0.97f, 0.97f, 0.96f);
+        capImg.raycastTarget = true;
+        MakeText(cap.transform, "E", 30, new Color(0.10f, 0.10f, 0.12f), TextAnchor.MiddleCenter, false);
+
+        // The label next to the keycap.
+        if (uiFont != null)
+        {
+            GameObject labelGO = new GameObject("Label");
+            labelGO.transform.SetParent(promptGO.transform, false);
+            RectTransform labelRect = labelGO.AddComponent<RectTransform>();
+            labelRect.anchorMin = new Vector2(0f, 0f);
+            labelRect.anchorMax = new Vector2(1f, 1f);
+            labelRect.offsetMin = new Vector2(72f, 0f);
+            labelRect.offsetMax = new Vector2(-8f, 0f);
+
+            Text label = labelGO.AddComponent<Text>();
+            label.font = uiFont;
+            label.text = IsTouchDevice ? "TAP TO USE TABLE" : "USE TABLE";
+            label.fontSize = 22;
+            label.fontStyle = FontStyle.Bold;
+            label.alignment = TextAnchor.MiddleLeft;
+            label.color = Color.white;
+            label.raycastTarget = false;
+
+            Outline o = labelGO.AddComponent<Outline>();
+            o.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            o.effectDistance = new Vector2(1.2f, -1.2f);
+        }
+
+        promptButton = promptGO.AddComponent<Button>();
+        promptButton.targetGraphic = strip;
+        promptButton.transition = Selectable.Transition.ColorTint;
+        promptButton.onClick.AddListener(EnterLab);
+    }
+
+    private Button CreateTopButton(string name, string label, int row, UnityAction handler)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(uiCanvas.transform, false);
+
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
+        rt.pivot = new Vector2(1f, 1f);
+        rt.anchoredPosition = new Vector2(-24f, -24f - row * 54f);
+        rt.sizeDelta = new Vector2(160f, 46f);
+
+        Image img = go.AddComponent<Image>();
+        img.sprite = RoundedSprite();
+        img.type = Image.Type.Sliced;
+        img.color = new Color(0.07f, 0.07f, 0.09f, 0.78f);
+        img.raycastTarget = true;
+
+        MakeText(go.transform, label, 20, Color.white, TextAnchor.MiddleCenter, false);
+
+        Button btn = go.AddComponent<Button>();
+        btn.targetGraphic = img;
+        btn.transition = Selectable.Transition.ColorTint;
+        btn.onClick.AddListener(handler);
+
+        go.SetActive(false);
+        return btn;
+    }
+
+    // Big primary action buttons (STIR / FIRE) in the bottom-right corner.
+    private Button CreateActionButton(string name, string label, int row, UnityAction handler)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(uiCanvas.transform, false);
+
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 0f);
+        rt.pivot = new Vector2(1f, 0f);
+        rt.anchoredPosition = new Vector2(-24f, 24f + row * 74f);
+        rt.sizeDelta = new Vector2(216f, 58f);
+
+        Image img = go.AddComponent<Image>();
+        img.sprite = RoundedSprite();
+        img.type = Image.Type.Sliced;
+        img.color = new Color(0.07f, 0.07f, 0.09f, 0.82f);
+        img.raycastTarget = true;
+
+        MakeText(go.transform, label, 24, Color.white, TextAnchor.MiddleCenter, false);
+
+        Button btn = go.AddComponent<Button>();
+        btn.targetGraphic = img;
+        btn.transition = Selectable.Transition.ColorTint;
+        btn.onClick.AddListener(handler);
+
+        go.SetActive(false);
+        return btn;
+    }
+
+    // Keeps the STIR / FIRE buttons in sync with the current state.
+    private void RefreshActionButtons()
+    {
+        if (stirButton == null || fireButton == null) return;
+
+        if (stirLabel != null)
+            stirLabel.text = stirring ? "STIRRING..." : "STIR";
+        stirButton.interactable = !stirring;
+
+        if (fireLabel != null)
+            fireLabel.text = heating ? "PUT OUT" : "LIGHT FIRE";
+        if (fireImage != null)
+            fireImage.color = heating
+                ? new Color(0.82f, 0.33f, 0.06f, 0.92f)
+                : new Color(0.07f, 0.07f, 0.09f, 0.82f);
+    }
+
+    private static Image CreateStretchImage(Transform parent, string name, Color color, bool raycastTarget)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        Image img = go.AddComponent<Image>();
+        img.sprite = RoundedSprite();
+        img.type = Image.Type.Sliced;
+        img.color = color;
+        img.raycastTarget = raycastTarget;
+        return img;
+    }
+
+    private void MakeText(Transform parent, string text, int size, Color color, TextAnchor anchor, bool outline)
+    {
+        if (uiFont == null) return;
+        GameObject go = new GameObject("Text");
+        go.transform.SetParent(parent, false);
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        Text t = go.AddComponent<Text>();
+        t.font = uiFont;
+        t.text = text;
+        t.fontSize = size;
+        t.fontStyle = FontStyle.Bold;
+        t.alignment = anchor;
+        t.color = color;
+        t.raycastTarget = false;
+        if (outline)
+        {
+            Outline ol = go.AddComponent<Outline>();
+            ol.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            ol.effectDistance = new Vector2(1.2f, -1.2f);
+        }
+    }
+
+    // Generates a small rounded-rectangle sprite once, reused by all UI parts.
+    private static Sprite roundedSprite;
+    private static Sprite RoundedSprite()
+    {
+        if (roundedSprite != null) return roundedSprite;
+
+        const int size = 64;
+        const int r = 14;
+        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        Color fill = Color.white;
+        Color empty = new Color(1f, 1f, 1f, 0f);
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                int nx = Mathf.Min(x, size - 1 - x);
+                int ny = Mathf.Min(y, size - 1 - y);
+                bool inside;
+                if (nx >= r || ny >= r) inside = true;
+                else
+                {
+                    int dx = r - nx;
+                    int dy = r - ny;
+                    inside = dx * dx + dy * dy <= r * r;
+                }
+                tex.SetPixel(x, y, inside ? fill : empty);
+            }
+        }
+        tex.Apply();
+
+        roundedSprite = Sprite.Create(tex, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f),
+            100f, 0u, SpriteMeshType.FullRect, new Vector4(r, r, r, r));
+        return roundedSprite;
+    }
+
+    private static Font GetUiFont()
     {
         Font f = null;
         try { f = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); } catch { }
@@ -731,32 +1108,204 @@ public static class DragDropLabBuilder
         return f;
     }
 
-    private static Material GetSharedMaterial(string assetName, Color mainColor, Color emissionColor)
+    // True while the pointer / any finger is over UI. Prevents dragging lab
+    // items when the player is actually pressing a button.
+    private static bool PointerOverUI()
     {
-        string folder = "Assets/Materials";
-        if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets", "Materials");
-        string path = folder + "/" + assetName;
-
-        Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (m == null)
+        if (EventSystem.current == null) return false;
+        if (EventSystem.current.IsPointerOverGameObject()) return true;
+        for (int i = 0; i < Input.touchCount; i++)
         {
-            m = new Material(FindShader());
-            AssetDatabase.CreateAsset(m, path);
+            if (EventSystem.current.IsPointerOverGameObject(Input.GetTouch(i).fingerId)) return true;
         }
-        if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", mainColor);
-        if (m.HasProperty("_Color")) m.SetColor("_Color", mainColor);
-        m.EnableKeyword("_EMISSION");
-        if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", emissionColor);
-        EditorUtility.SetDirty(m);
-        return m;
+        return false;
     }
 
-    private static Shader FindShader()
+    private void SetPromptVisible(bool show)
     {
-        Shader s = Shader.Find("Universal Render Pipeline/Lit");
-        if (s == null) s = Shader.Find("HDRP/Lit");
-        if (s == null) s = Shader.Find("Standard");
-        if (s == null) s = Shader.Find("Legacy Shaders/Diffuse");
-        return s;
+        if (promptGroup == null) return;
+        float target = show ? 1f : 0f;
+        promptAlpha = Mathf.MoveTowards(promptAlpha, target, Time.deltaTime * 6f);
+        bool on = promptAlpha > 0.5f;
+        promptGroup.alpha = promptAlpha;
+        promptGroup.interactable = on;
+        promptGroup.blocksRaycasts = on;
+    }
+
+    // ------------------------------------------------------------------ ui helpers
+
+    private void BillboardLabels()
+    {
+        Camera cam = ActiveCam != null ? ActiveCam : Camera.main;
+        if (cam == null) return;
+        for (int i = 0; i < items.Count; i++)
+        {
+            LabItem it = items[i];
+            if (it == null || it.label == null) continue;
+            Vector3 dir = it.label.transform.position - cam.transform.position;
+            if (dir.sqrMagnitude > 0.0001f) it.label.transform.rotation = Quaternion.LookRotation(dir);
+        }
+    }
+
+    private void ShowToast(string message)
+    {
+        toast = message;
+        toastTimer = 2.4f;
+    }
+
+    private void OnGUI()
+    {
+        EnsureStyles();
+
+        if (mode == Mode.Idle)
+        {
+            if (showProximityDebug) DrawProximityDebug();
+
+            // Fallback text only when the UI canvas could not be built.
+            if (promptGroup == null && player != null && lastInRange)
+            {
+                Rect r = new Rect(Screen.width * 0.5f - 180f, Screen.height - 96f, 360f, 30f);
+                ShadowLabel(r, "Press " + enterKey + " to use the mixing table", hintStyle);
+            }
+            return;
+        }
+
+        // Flask contents panel.
+        Rect panel = new Rect(14f, 14f, 330f, 160f);
+        GUI.Box(panel, "FLASK CONTENTS", panelStyle);
+
+        string contents = "(empty)";
+        Color mix = new Color(0.75f, 0.75f, 0.75f);
+        if (flask != null)
+        {
+            string d = flask.Describe();
+            if (!string.IsNullOrEmpty(d)) contents = d;
+            mix = Liquid() != null ? Liquid().CurrentColor : flask.MixedColor();
+        }
+
+        Rect textRect = new Rect(panel.x + 10f, panel.y + 26f, panel.width - 20f, panel.height - 76f);
+        ShadowLabel(textRect, contents, wrapStyle);
+
+        Rect swatch = new Rect(panel.x + 10f, panel.yMax - 40f, 46f, 28f);
+        Color old = GUI.color;
+        GUI.color = mix;
+        GUI.Box(swatch, GUIContent.none);
+        GUI.color = old;
+
+        if (heating)
+        {
+            Rect heatRect = new Rect(panel.xMax - 84f, panel.yMax - 38f, 74f, 24f);
+            ShadowLabel(heatRect, "HEATING", hintStyle);
+        }
+
+        if (unstirred && PresentKinds() >= 2)
+        {
+            Rect mixRect = new Rect(panel.xMax - 178f, panel.yMax - 38f, 88f, 24f);
+            ShadowLabel(mixRect, "UNSTIRRED", chipStyle);
+        }
+
+        // Bottom hint line.
+        string pickSuffix = IsTouchDevice ? " - tap and hold to pick up" : " - click and hold to pick up";
+        string hint;
+        if (stirring) hint = "Stirring...";
+        else if (held != null) hint = overFlask ? "Release to pour into the flask" : "Move over the flask and release to pour";
+        else if (hovered != null && hovered.substance != null) hint = hovered.substance.DisplayName + pickSuffix;
+        else hint = IsTouchDevice
+            ? "Drag items into the flask  |  STIR and FIRE buttons, bottom right"
+            : "Drag items into the flask  |  " + stirKey + ": stir  |  " + heatKey +
+              ": fire  |  " + rinseKey + ": rinse  |  " + exitKey + ": leave";
+
+        Rect hintRect = new Rect(Screen.width * 0.5f - 340f, Screen.height - 80f, 680f, 30f);
+        ShadowLabel(hintRect, hint, hintStyle);
+
+        // Toast message.
+        if (toastTimer > 0f)
+        {
+            toastTimer -= Time.deltaTime;
+            Rect tr = new Rect(Screen.width * 0.5f - 220f, Screen.height * 0.30f, 440f, 30f);
+            ShadowLabel(tr, toast, toastStyle);
+        }
+    }
+
+    // Small live readout while walking around: shows the exact distance the
+    // station sees, or why it cannot see any player at all. Turn it off with
+    // showProximityDebug once the range works.
+    private void DrawProximityDebug()
+    {
+        string line;
+        if (player == null)
+        {
+            line = "MIXING TABLE: no player found yet. Add PlayerLabBridge to the " +
+                "player root, or tag it 'Player'.";
+        }
+        else
+        {
+            line = "MIXING TABLE: player '" + player.name + "' at " +
+                lastPlayerDist.ToString("F1") + "m / range " + interactionRange.ToString("F1") + "m - " +
+                (lastInRange ? "IN RANGE" : "out of range");
+        }
+        Rect r = new Rect(12f, 8f, 640f, 22f);
+        ShadowLabel(r, line, debugStyle);
+    }
+
+    private void EnsureStyles()
+    {
+        if (hintStyle != null) return;
+
+        hintStyle = new GUIStyle();
+        hintStyle.fontSize = 16;
+        hintStyle.fontStyle = FontStyle.Bold;
+        hintStyle.normal.textColor = Color.white;
+        hintStyle.alignment = TextAnchor.MiddleCenter;
+        hintStyle.wordWrap = false;
+
+        toastStyle = new GUIStyle(hintStyle);
+        toastStyle.fontSize = 18;
+
+        panelStyle = new GUIStyle(GUI.skin.box);
+        panelStyle.fontSize = 13;
+        panelStyle.fontStyle = FontStyle.Bold;
+        panelStyle.alignment = TextAnchor.UpperLeft;
+
+        wrapStyle = new GUIStyle(GUI.skin.label);
+        wrapStyle.wordWrap = true;
+        wrapStyle.fontSize = 13;
+
+        chipStyle = new GUIStyle(hintStyle);
+        chipStyle.normal.textColor = new Color(1f, 0.72f, 0.25f);
+
+        debugStyle = new GUIStyle(hintStyle);
+        debugStyle.fontSize = 14;
+        debugStyle.alignment = TextAnchor.UpperLeft;
+        debugStyle.normal.textColor = new Color(1f, 0.62f, 0.55f);
+    }
+
+    private void ShadowLabel(Rect r, string text, GUIStyle style)
+    {
+        GUIStyle shadow = new GUIStyle(style);
+        shadow.normal.textColor = new Color(0f, 0f, 0f, 0.85f);
+        Rect r2 = new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height);
+        GUI.Label(r2, text, shadow);
+        GUI.Label(r, text, style);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Transform c = rangeCenter != null ? rangeCenter : transform;
+
+        // The real footprint: a flat circle, because the check is horizontal.
+        Gizmos.color = new Color(0.2f, 0.8f, 0.9f, 0.9f);
+        Vector3 p = c.position;
+        for (int i = 0; i < 36; i++)
+        {
+            float a0 = i / 36f * Mathf.PI * 2f;
+            float a1 = (i + 1) / 36f * Mathf.PI * 2f;
+            Gizmos.DrawLine(
+                p + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * interactionRange,
+                p + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * interactionRange);
+        }
+
+        Gizmos.color = new Color(0.2f, 0.8f, 0.9f, 0.35f);
+        Gizmos.DrawWireSphere(c.position, interactionRange);
     }
 }
