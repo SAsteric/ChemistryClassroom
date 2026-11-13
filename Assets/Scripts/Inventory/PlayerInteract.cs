@@ -63,8 +63,4 @@ public class PlayerInteract : MonoBehaviour
             }
         }
     }
-    public void DebugChu()
-    {
-        Debug.Log("da nhan nut");
-    }
 }
