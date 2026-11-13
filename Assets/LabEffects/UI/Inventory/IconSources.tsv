@@ -1,0 +1,10 @@
+Icon	Source model/prefab
+Assets/LabEffects/UI/Inventory/Icon_Bottle_1000ml.png	Assets/LabEffects/Prefabs/PF_Bottle_1000ml.prefab
+Assets/LabEffects/UI/Inventory/Icon_Beaker_Liquid.png	Assets/LabEffects/Prefabs/PF_Beaker_Liquid_Demo.prefab
+Assets/LabEffects/UI/Inventory/Icon_Beaker.png	Assets/ModelsLab/3D Laboratory Environment with Appratus/Prefabs/Beaker.prefab
+Assets/LabEffects/UI/Inventory/Icon_Erlenmeyer_Flask.png	Assets/ModelsLab/3D Laboratory Environment with Appratus/Prefabs/Erlenmeyer_flask.prefab
+Assets/LabEffects/UI/Inventory/Icon_Florence_Flask.png	Assets/ModelsLab/3D Laboratory Environment with Appratus/Prefabs/florence_flask.prefab
+Assets/LabEffects/UI/Inventory/Icon_Graduated_Cylinder.png	Assets/ModelsLab/3D Laboratory Environment with Appratus/Prefabs/Graduated_Cylinder.prefab
+Assets/LabEffects/UI/Inventory/Icon_Test_Tube.png	Assets/ModelsLab/3D Laboratory Environment with Appratus/Prefabs/Glass_Lab_test_tube.prefab
+Assets/LabEffects/UI/Inventory/Icon_Dropper.png	Assets/LabEffects/Prefabs/Glass_medical_dropper.prefab
+Assets/LabEffects/UI/Inventory/Icon_Spirit_Lamp.png	Assets/ModelsLab/3D Laboratory Environment with Appratus/Prefabs/Spirit_Lamp with water.prefab
