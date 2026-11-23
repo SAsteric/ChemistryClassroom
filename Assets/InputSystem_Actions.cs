@@ -191,6 +191,36 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""OnScreenRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""2bc35a85-72c3-4b36-8cbe-e87c6e5eef02"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""OnScreenLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""01ee4bd9-4e01-4296-b95b-c1bbe6cbbbb6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""GetLiquid"",
+                    ""type"": ""Button"",
+                    ""id"": ""69ad0194-9089-4c36-b9a0-7baaabb040e7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -499,6 +529,39 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Slot3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""06e5270d-75fe-4fe3-bdc6-46df24d28f26"",
+                    ""path"": ""<Keyboard>/rightArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnScreenRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3d7c2ca2-7fab-4bbf-9e6c-e53300d58444"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnScreenLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e8b3f125-fbc2-4014-a73d-356b50c22acc"",
+                    ""path"": """",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GetLiquid"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1106,6 +1169,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Slot1 = m_Player.FindAction("Slot1", throwIfNotFound: true);
         m_Player_Slot2 = m_Player.FindAction("Slot2", throwIfNotFound: true);
         m_Player_Slot3 = m_Player.FindAction("Slot3", throwIfNotFound: true);
+        m_Player_OnScreenRight = m_Player.FindAction("OnScreenRight", throwIfNotFound: true);
+        m_Player_OnScreenLeft = m_Player.FindAction("OnScreenLeft", throwIfNotFound: true);
+        m_Player_GetLiquid = m_Player.FindAction("GetLiquid", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1209,6 +1275,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Slot1;
     private readonly InputAction m_Player_Slot2;
     private readonly InputAction m_Player_Slot3;
+    private readonly InputAction m_Player_OnScreenRight;
+    private readonly InputAction m_Player_OnScreenLeft;
+    private readonly InputAction m_Player_GetLiquid;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1260,6 +1329,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Slot3".
         /// </summary>
         public InputAction @Slot3 => m_Wrapper.m_Player_Slot3;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnScreenRight".
+        /// </summary>
+        public InputAction @OnScreenRight => m_Wrapper.m_Player_OnScreenRight;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnScreenLeft".
+        /// </summary>
+        public InputAction @OnScreenLeft => m_Wrapper.m_Player_OnScreenLeft;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/GetLiquid".
+        /// </summary>
+        public InputAction @GetLiquid => m_Wrapper.m_Player_GetLiquid;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1316,6 +1397,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Slot3.started += instance.OnSlot3;
             @Slot3.performed += instance.OnSlot3;
             @Slot3.canceled += instance.OnSlot3;
+            @OnScreenRight.started += instance.OnOnScreenRight;
+            @OnScreenRight.performed += instance.OnOnScreenRight;
+            @OnScreenRight.canceled += instance.OnOnScreenRight;
+            @OnScreenLeft.started += instance.OnOnScreenLeft;
+            @OnScreenLeft.performed += instance.OnOnScreenLeft;
+            @OnScreenLeft.canceled += instance.OnOnScreenLeft;
+            @GetLiquid.started += instance.OnGetLiquid;
+            @GetLiquid.performed += instance.OnGetLiquid;
+            @GetLiquid.canceled += instance.OnGetLiquid;
         }
 
         /// <summary>
@@ -1357,6 +1447,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Slot3.started -= instance.OnSlot3;
             @Slot3.performed -= instance.OnSlot3;
             @Slot3.canceled -= instance.OnSlot3;
+            @OnScreenRight.started -= instance.OnOnScreenRight;
+            @OnScreenRight.performed -= instance.OnOnScreenRight;
+            @OnScreenRight.canceled -= instance.OnOnScreenRight;
+            @OnScreenLeft.started -= instance.OnOnScreenLeft;
+            @OnScreenLeft.performed -= instance.OnOnScreenLeft;
+            @OnScreenLeft.canceled -= instance.OnOnScreenLeft;
+            @GetLiquid.started -= instance.OnGetLiquid;
+            @GetLiquid.performed -= instance.OnGetLiquid;
+            @GetLiquid.canceled -= instance.OnGetLiquid;
         }
 
         /// <summary>
@@ -1727,6 +1826,27 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSlot3(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnScreenRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnScreenRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnScreenLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnScreenLeft(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "GetLiquid" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnGetLiquid(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

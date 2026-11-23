@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour
     public Vector3 displayPosition;
     public Vector3 displayRotation;
     public bool isOnTable = false;
+    public bool isOnDisplayRackSide = false;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -217,15 +219,19 @@ public class PlayerController : MonoBehaviour
     {
         this.gameObject.transform.localPosition = tablePosition1;
         cam.transform.eulerAngles = tableRotation1;
+        isOnDisplayRackSide = false;
     }
     public void SwitchToCamTable2()
     {
         this.gameObject.transform.localPosition = tablePosition2;
         cam.gameObject.transform.eulerAngles = tableRotation2;
+        isOnDisplayRackSide = false;
     }
     public void SwitchToCamDisplayStand()
     {
         this.gameObject.transform.localPosition = displayPosition;
         cam.gameObject.transform.eulerAngles = displayRotation;
+
+        isOnDisplayRackSide = true;
     }
 }

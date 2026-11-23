@@ -10,6 +10,7 @@ public class SelectBottle : MonoBehaviour
     private PipetController pipetController;
     private BeakerController beakerController;
     private PlayerController player;
+    private InventoryManager inventory;
     private Camera cam;
     private InputSystem_Actions input;
 
@@ -31,15 +32,18 @@ public class SelectBottle : MonoBehaviour
         beakerController = FindAnyObjectByType<BeakerController>();
         player = FindAnyObjectByType<PlayerController>();
         input = new InputSystem_Actions();
+        inventory = FindAnyObjectByType<InventoryManager>();
     }
     private void OnEnable()
     {
         input.Enable();
         input.Player.Attack.performed += OnSelectBottle;
+        input.Player.Take.performed += OnGetLiquid;
     }
     private void OnDisable()
     {
-        input.Player.Attack.performed -= OnSelectBottle;
+        input.Player.Attack.performed += OnSelectBottle;
+        input.Player.Take.performed -= OnGetLiquid;
         input.Disable();
     }
     private void OnSelectBottle(InputAction.CallbackContext context)
@@ -47,7 +51,11 @@ public class SelectBottle : MonoBehaviour
         if (player.isOnTable)
             SelectInfront();
     }
-
+    private void OnGetLiquid(InputAction.CallbackContext context)
+    {
+        if (player.isOnTable && bottleController != null)
+            PickUp();
+    }
     public void OnSuckButtonClicked()
     {
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
@@ -112,6 +120,9 @@ public class SelectBottle : MonoBehaviour
 
         amountInputField.text = "";
     }
+    /// <summary>
+    /// Chọn bottle theo hướng chuột
+    /// </summary>
     private void SelectInfront()
     {
         if (Mouse.current == null) return;
@@ -128,8 +139,23 @@ public class SelectBottle : MonoBehaviour
             if (bottle != null)
             {
                 bottleController = bottle;
-                Debug.Log($"Da chon bottle {bottle.name}");
+                Debug.Log($"Đã chọn bottle {bottle.name}");
             }
         }
+    }
+    private void ResetSelectBottle()
+    {
+        bottleController = null;
+    }
+    public void PickUp() 
+    {
+        PickupItem itemToPick = bottleController.GetComponent<PickupItem>();
+        if (itemToPick != null) 
+        { 
+            inventory.AddItem(itemToPick);
+            ResetSelectBottle();
+            return;
+        }
+        Debug.Log("Chưa chọn vật phẩm cần lấy!");
     }
 }
