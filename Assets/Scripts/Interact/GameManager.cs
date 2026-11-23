@@ -1,5 +1,5 @@
-using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -9,13 +9,15 @@ public class GameManager : MonoBehaviour
     public GameObject SuckFromBottleUI;
     public GameObject DispenseFromPipetUI;
     public GameObject ControlUI;
+
     [Header("UI Button Menu")]
     public GameObject SettingUI;
     public GameObject EnterLabBtn;
     public GameObject ExitLabBtn;
+    public GameObject SettingBtn;
 
     [Header("UI Setting")]
-    public Slider mouseSensitiveSlider;// chua co ham de apply sens
+    public Slider mouseSensitiveSlider;
 
     [Header("UI Player Interact")]
     public GameObject InteractUI;
@@ -24,64 +26,57 @@ public class GameManager : MonoBehaviour
     public GameObject MobileUI;
     public GameObject PcUI;
 
-    [SerializeField] private AudioManager audio;
+    [SerializeField] private AudioManager audioManager; // Đổi tên tránh trùng thuộc tính 'audio' cũ của Component
 
-    void Start()
+    private void Start()
     {
-        audio = FindAnyObjectByType<AudioManager>();
+        if (audioManager == null) audioManager = FindAnyObjectByType<AudioManager>();
 
-        audio.PlayMusic();
-        if (SettingUI != null)
+        if (audioManager != null)
         {
-            SettingUI.gameObject.SetActive(false);
+            audioManager.PlayMusic();
         }
+
+        if (SettingUI != null) SettingUI.SetActive(false);
+        if (EnterLabBtn != null) EnterLabBtn.SetActive(true);
+        if (ExitLabBtn != null) ExitLabBtn.SetActive(true);
+        if (SettingBtn != null) SettingBtn.SetActive(true);
     }
+
     public void OpenSettingUI()
     {
-        if(audio != null)
-        {
-            audio.ButtonClick();
-        }
-        if (SettingUI != null)
-        {
-            SettingUI.gameObject.SetActive(true);
-        }
-        EnterLabBtn.SetActive(false);
-        ExitLabBtn.SetActive(false);
-
+        if (audioManager != null) audioManager.ButtonClick();
+        if (SettingUI != null) SettingUI.SetActive(true);
+        if (EnterLabBtn != null) EnterLabBtn.SetActive(false);
+        if (ExitLabBtn != null) ExitLabBtn.SetActive(false);
+        if (SettingBtn != null) SettingBtn.SetActive(false);
     }
+
     public void CloseSettingUI()
     {
-        if (audio != null)
-        {
-            audio.ButtonClick();
-        }
-        if (SettingUI != null)
-        {
-            SettingUI.gameObject.SetActive(false);
-        }
-        EnterLabBtn.SetActive(true);
-        ExitLabBtn.SetActive(true);
+        if (audioManager != null) audioManager.ButtonClick();
+        if (SettingUI != null) SettingUI.SetActive(false);
+        if (EnterLabBtn != null) EnterLabBtn.SetActive(true);
+        if (ExitLabBtn != null) ExitLabBtn.SetActive(true);
+        if (SettingBtn != null) SettingBtn.SetActive(true);
     }
+
     public void EnterLab()
     {
-        if (audio != null)
-        {
-            audio.ButtonClick();
-        }
+        if (audioManager != null) audioManager.ButtonClick();
         Time.timeScale = 1.0f;
-        SceneManager.LoadScene("");
+        SceneManager.LoadScene("Map");
     }
+
     public void ExitLab()
     {
-        if (audio != null)
-        {
-            audio.ButtonClick();
-        }
+        if (audioManager != null) audioManager.ButtonClick();
         Application.Quit();
 
-        #if UNITY_EDITOR
-                UnityEditor.EditorApplication.isPlaying = false;
-        #endif
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
+
+   
 }

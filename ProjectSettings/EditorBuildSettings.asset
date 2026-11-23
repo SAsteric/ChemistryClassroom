@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/ModelsLab/3D Laboratory Environment with Appratus/Scenes/Laboratory Scene.unity
-    guid: 9fc0d4010bbf28b4594072e72b8655ab
+    path: Assets/Scenes/MainMenu.unity
+    guid: 0f6c42762096d2943b4e47f33ea980eb
+  - enabled: 1
+    path: Assets/Scenes/Map.unity
+    guid: 909e57490ae34ff42b7c30b82723c4d2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

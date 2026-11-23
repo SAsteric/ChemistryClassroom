@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: "S\u1EAFt(III) hidroxit (Fe(OH)3)"
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: ferric hydroxide
+  vietnameseName: "S\u1EAFt(III) hidroxit"
+  isColorless: 0
+  isLiquid: 0
+  molarMass: 107
+  color: {r: 0.81886786, g: 0.27427372, b: 0.19621924, a: 1}
+  formula: Fe(OH)3
+  description: "L\xE0 ch\u1EA5t r\u1EAFn m\xE0u n\xE2u \u0111\u1ECF, kh\xF4ng tan trong n\u01B0\u1EDBc, th\u01B0\u1EDDng xu\u1EA5t hi\u1EC7n d\u01B0\u1EDBi d\u1EA1ng k\u1EBFt t\u1EE7a khi tr\u1ED9n dung d\u1ECBch mu\u1ED1i s\u1EAFt(III) v\u1EDBi baz\u01A1."
+  composedOf: []

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,16 +14,25 @@ public class PlayerController : MonoBehaviour
 
     [Header("References")]
     public InventoryManager inventory;
-
     private float xRotation = 0f;
     private InputSystem_Actions input;
     private Rigidbody rb;
+    public GameObject blockDisplay;
 
+    [Header("Table Cam Setting")]
+    public Vector3 tablePosition1;
+    public Vector3 tableRotation1;
+    public Vector3 tablePosition2;
+    public Vector3 tableRotation2;
+    public Vector3 displayPosition;
+    public Vector3 displayRotation;
+    public bool isOnTable = false;
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         input = new InputSystem_Actions();
         inventory = FindAnyObjectByType<InventoryManager>();
+        blockDisplay = GameObject.FindGameObjectWithTag("BlockDisplay");
 
         if (rb != null)
         {
@@ -42,6 +52,8 @@ public class PlayerController : MonoBehaviour
             cam.transform.SetParent(this.transform);
             cam.transform.localRotation = Quaternion.identity;
         }
+
+        blockDisplay.SetActive(true);
     }
     private void Start()
     {
@@ -54,25 +66,33 @@ public class PlayerController : MonoBehaviour
     private void OnEnable()
     {
         input.Enable();
+        input.Player.Interact.performed += OnInteract;
+        input.Player.Exit.performed += OnExitTable;
     }
 
     private void OnDisable()
     {
+        input.Player.Exit.performed -= OnExitTable;
+        input.Player.Interact.performed -= OnInteract;
         input.Disable();
     }
 
     private void Update()
     {
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
-        ProcessLook(lookInput);
-
+        
+        if (!isOnTable) { ProcessLook(lookInput); }
         WhatItemSee();
     }
 
     private void FixedUpdate()
     {
-        Vector2 moveInput = input.Player.Move.ReadValue<Vector2>();
-        PlayerMove(moveInput);
+        Vector2 moveInput;
+        if (!isOnTable)
+        {
+            moveInput = input.Player.Move.ReadValue<Vector2>();
+            PlayerMove(moveInput);
+        }
     }
 
     private void PlayerMove(Vector2 movement)
@@ -84,15 +104,15 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector3(moveDirection.x * speed, currentVelocity.y, moveDirection.z * speed);
     }
 
-    public void ProcessLook(Vector2 inputLook)
+    private void ProcessLook(Vector2 inputLook)
     {
         if (cam == null) return;
 
         float mouseX = inputLook.x * xSensitivity * 0.1f;
         float mouseY = inputLook.y * ySensitivity * 0.1f;
 
-        xRotation -= mouseY; // Trừ mouseY để không bị đảo ngược hướng nhìn
-        xRotation = Mathf.Clamp(xRotation, -80f, 80f); // Giới hạn góc nhìn
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
         cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
@@ -108,8 +128,7 @@ public class PlayerController : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, 3f))
         {
-            PickupItem itemToPick = hit.collider.GetComponentInParent<PickupItem>();
-
+            PickupItem itemToPick = hit.collider.GetComponent<PickupItem>();
             if (itemToPick != null)
             {
                 if (inventory != null && inventory.itemNameText != null)
@@ -127,12 +146,86 @@ public class PlayerController : MonoBehaviour
             ClearItemName();
         }
     }
+    private void OnInteract(InputAction.CallbackContext context)
+    {
+        if (!isOnTable) 
+        {
+            inventory.UnequipCurrent();
+            InteractWith();
+        }
+    }
+    private void OnExitTable(InputAction.CallbackContext context)
+    {
+        ExitTableMode();
+    }
+    private void InteractWith()
+    {
+        if (cam == null)
+            return;
 
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, 3f))
+        {
+            if (hit.collider.gameObject.CompareTag("TableSide1"))
+            {
+                EnterTableMode();
+                SwitchToCamTable1();
+            }
+            else if (hit.collider.gameObject.CompareTag("TableSide2"))
+            {
+                EnterTableMode();
+                SwitchToCamTable2();
+            }
+            else
+            {
+                Debug.Log("Da ban nhung ko dinh table");
+            }
+        }
+    }
     private void ClearItemName()
     {
         if (inventory != null && inventory.itemNameText != null)
         {
             inventory.itemNameText.text = "";
         }
+    }
+    private void EnterTableMode()
+    {
+        isOnTable = true;
+        rb.isKinematic = true;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        blockDisplay.SetActive(false);
+
+        Debug.Log("Đã vào bàn pha chế!");
+    }
+    private void ExitTableMode()
+    {
+        isOnTable = false;
+        rb.isKinematic = false;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        blockDisplay.SetActive(true);
+
+        Debug.Log("Đã rời bàn pha chế!");
+    }
+    public void SwitchToCamTable1()
+    {
+        this.gameObject.transform.localPosition = tablePosition1;
+        cam.transform.eulerAngles = tableRotation1;
+    }
+    public void SwitchToCamTable2()
+    {
+        this.gameObject.transform.localPosition = tablePosition2;
+        cam.gameObject.transform.eulerAngles = tableRotation2;
+    }
+    public void SwitchToCamDisplayStand()
+    {
+        this.gameObject.transform.localPosition = displayPosition;
+        cam.gameObject.transform.eulerAngles = displayRotation;
     }
 }

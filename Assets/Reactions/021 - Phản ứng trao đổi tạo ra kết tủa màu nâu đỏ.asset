@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "021 - Ph\u1EA3n \u1EE9ng trao \u0111\u1ED5i t\u1EA1o ra k\u1EBFt t\u1EE7a m\xE0u n\xE2u \u0111\u1ECF"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
+    count: 3
+  - substance: {fileID: 11400000, guid: eba314f83d22e20448402b0e5925f266, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 3a54b1da950870943bc7202692cd2aec, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: a45e0af9f7bc416479174cbf5a47475f, type: 2}
+    count: 3
+  conditions: 0
+  description: 

@@ -7,6 +7,7 @@ public class PlayerInteract : MonoBehaviour
     public float interactRange = 3f; // Khoảng cách với tới
     public InventoryManager inventoryManager; // Kéo object InventorySystem vào đây
 
+    private PlayerController player;
     private InputSystem_Actions input;
     private Camera cam;
 
@@ -21,12 +22,12 @@ public class PlayerInteract : MonoBehaviour
     }
     private void Start()
     {
+        player = FindAnyObjectByType<PlayerController>();
         if (inventoryManager == null)
         {
             inventoryManager = FindAnyObjectByType<InventoryManager>();
         }
     }
-   
     void OnEnable()
     {
         input.Enable();
@@ -40,7 +41,8 @@ public class PlayerInteract : MonoBehaviour
     }
     private void OnAttackPerformed(InputAction.CallbackContext context)
     {
-        PickItem();
+        if(!player.isOnTable)
+            PickItem();
     }
     public void PickItem()
     {

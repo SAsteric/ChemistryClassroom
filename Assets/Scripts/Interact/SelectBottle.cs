@@ -1,36 +1,68 @@
 using TMPro;
-using UnityEngine.UI;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class SelectBottle : MonoBehaviour
-{
+{   
     private BottleController bottleController;
-
     private PipetController pipetController;
-
     private BeakerController beakerController;
+    private PlayerController player;
+    private Camera cam;
+    private InputSystem_Actions input;
+
+    [Header("Cấu hình Tầm hiển thị của bottle đặt trước mặt player")]
+    public Vector3 inFrontTranform;
+
+    [Header("Định lượng dung dịch và nút")]
 
     [SerializeField] private InputField amountInputField;
     [SerializeField] private Button suckButton;
 
     private void Awake()
     {
-        bottleController = GetComponent<BottleController>();
+        if (cam == null)
+        {
+            cam = Camera.main;
+        }
         pipetController = FindAnyObjectByType<PipetController>();
         beakerController = FindAnyObjectByType<BeakerController>();
+        player = FindAnyObjectByType<PlayerController>();
+        input = new InputSystem_Actions();
     }
+    private void OnEnable()
+    {
+        input.Enable();
+        input.Player.Attack.performed += OnSelectBottle;
+    }
+    private void OnDisable()
+    {
+        input.Player.Attack.performed -= OnSelectBottle;
+        input.Disable();
+    }
+    private void OnSelectBottle(InputAction.CallbackContext context)
+    {
+        if (player.isOnTable)
+            SelectInfront();
+    }
+
     public void OnSuckButtonClicked()
     {
-        string inputText = amountInputField.text.Trim();
-        if (float.TryParse(inputText, out float amount))
+        string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
+
+        // Nếu người chơi để trống ô nhập -> dùng giá trị mặc định
+        if (string.IsNullOrEmpty(inputText))
         {
+            ExecuteSuckFromBottle(bottleController, pipetController.defaultSuckAmount);
+        }
+        if (inputText != null)
+        {
+            float.TryParse(inputText, out float amount);
             if (amount > 0)
             {
                 ExecuteSuckFromBottle(bottleController, amount);
-            }
-            else if (amount == 0)
-            {
-                ExecuteSuckFromBottle(bottleController, pipetController.defaultSuckAmount);
             }
         }
         else
@@ -79,5 +111,25 @@ public class SelectBottle : MonoBehaviour
         Debug.Log($"Đã bơm {amount}ml từ ống bơm vào bình pha chế.");
 
         amountInputField.text = "";
+    }
+    private void SelectInfront()
+    {
+        if (Mouse.current == null) return;
+
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+
+        Ray ray = cam.ScreenPointToRay(mousePosition);
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit))
+        {
+            BottleController bottle = hit.collider.GetComponent<BottleController>();
+
+            if (bottle != null)
+            {
+                bottleController = bottle;
+                Debug.Log($"Da chon bottle {bottle.name}");
+            }
+        }
     }
 }

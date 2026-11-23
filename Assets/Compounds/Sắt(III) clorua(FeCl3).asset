@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: "S\u1EAFt(III) clorua(FeCl3)"
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Ferric chloride
+  vietnameseName: "S\u1EAFt(III) clorua"
+  isColorless: 0
+  isLiquid: 0
+  molarMass: 162.5
+  color: {r: 0.2754717, g: 0.2531221, b: 0.2531221, a: 1}
+  formula: FeCl3
+  description: "D\u1EA1ng tinh th\u1EC3 m\xE0u n\xE2u \u0111en ho\u1EB7c phi\u1EBFn l\u1EE5c (khan), r\u1EA5t d\u1EC5 h\xFAt \u1EA9m t\u1EEB kh\xF4ng kh\xED."
+  composedOf: []

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -15,11 +16,19 @@ public class InventoryManager : MonoBehaviour
 
     private PickupItem[] inventory = new PickupItem[3]; // Chứa 3 vật phẩm
     private PickupItem currentEquippedItem = null;
-    private int currentEquippedIndex = -1; // Lưu vị trí ô đang cầm
+    public int currentEquippedIndex = -1; // Lưu vị trí ô đang cầm
 
+    [Header("References")]
+    private PlayerController player;
+    private InputSystem_Actions input;
 
+    private void Awake()
+    {
+        input = new InputSystem_Actions();
+    }
     void Start()
     {
+        player = FindAnyObjectByType<PlayerController>();
         if(playerHand == null)
         {
             GameObject temp = GameObject.Find("CanhTay");
@@ -36,21 +45,39 @@ public class InventoryManager : MonoBehaviour
             mainCam = Camera.main;
         }
     }
-
-    void Update()
+    private void OnEnable()
     {
-        // 1. Bấm số 1, 2, 3 để cầm vật phẩm ra tay
-        if (Input.GetKeyDown(KeyCode.Alpha1)) EquipItem(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) EquipItem(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) EquipItem(2);
-
-        // 2. Bấm phím Q (hoặc chuột phải) để đặt vật phẩm xuống trước mặt
-        if (Input.GetKeyDown(KeyCode.Q) && currentEquippedItem != null)
-        {
-            DropCurrentItem();
-        }
+        input.Enable();
+        input.Player.Drop.performed += OnDropItem;
+        input.Player.Slot1.performed += OnEquipItem1;
+        input.Player.Slot2.performed += OnEquipItem2;
+        input.Player.Slot3.performed += OnEquipItem3;
+    }
+    private void OnDisable()
+    {
+        input.Player.Drop.performed -= OnDropItem;
+        input.Player.Slot1.performed -= OnEquipItem1;
+        input.Player.Slot2.performed -= OnEquipItem2;
+        input.Player.Slot3.performed -= OnEquipItem3;
+        input.Disable();
     }
 
+    private void OnDropItem(InputAction.CallbackContext context) 
+    {
+        DropCurrentItem();
+    }
+    private void OnEquipItem1(InputAction.CallbackContext context)
+    {
+        EquipItem(0);
+    }
+    private void OnEquipItem2(InputAction.CallbackContext context)
+    {
+        EquipItem(1);
+    }
+    private void OnEquipItem3(InputAction.CallbackContext context)
+    {
+        EquipItem(2);
+    }
     public void AddItem(PickupItem item)
     {
         for (int i = 0; i < inventory.Length; i++)
@@ -96,8 +123,10 @@ public class InventoryManager : MonoBehaviour
             currentEquippedItem.gameObject.SetActive(false);
             currentEquippedItem.transform.SetParent(this.transform);
         }
-
-        playerHand.gameObject.SetActive(true);
+        if (!player.isOnTable)
+        {
+            playerHand.gameObject.SetActive(true);
+        }
         currentEquippedItem = inventory[slotIndex];
         currentEquippedIndex = slotIndex;
 
@@ -114,10 +143,12 @@ public class InventoryManager : MonoBehaviour
         if (itemRb != null) itemRb.isKinematic = true; // isKinematic = true nghĩa là vô hiệu hóa lực kéo vật lý
 
         if (itemNameText != null) itemNameText.text = currentEquippedItem.itemName;
+
+        Debug.Log("Da cam item tren tay");
     }
 
     // Hàm cất đồ khi bấm lại phím số
-    void UnequipCurrent()
+    public void UnequipCurrent()
     {
         if (currentEquippedItem != null)
         {
@@ -133,22 +164,25 @@ public class InventoryManager : MonoBehaviour
     public void DropCurrentItem()
     {
         if (currentEquippedItem == null) return;
+        Vector3 dropPosition = mainCam.transform.position + mainCam.transform.forward * dropForwardDistance;
+        DropCurrentItem(dropPosition);
+    }
+
+    public void DropCurrentItem(Vector3 placePos)
+    {
+        if (currentEquippedItem == null) return;
 
         playerHand.gameObject.SetActive(false);
-
         currentEquippedItem.transform.SetParent(null);
 
-        // Vị trí rớt sẽ lùi ra trước mặt một chút (như ném nhẹ ra mặt bàn)
-        Vector3 dropPosition = mainCam.transform.position + mainCam.transform.forward * dropForwardDistance;
-        currentEquippedItem.transform.position = dropPosition;
+        currentEquippedItem.transform.position = placePos;
         currentEquippedItem.transform.rotation = Quaternion.identity;
 
-        // --- CẬP NHẬT: Bật lại Collider và Bật Vật lý để nó rơi xuống ---
         Collider itemCollider = currentEquippedItem.GetComponent<Collider>();
         if (itemCollider != null) itemCollider.enabled = true;
 
         Rigidbody itemRb = currentEquippedItem.GetComponent<Rigidbody>();
-        if (itemRb != null) itemRb.isKinematic = false; // Bật lại vật lý để rớt xuống
+        if (itemRb != null) itemRb.isKinematic = false;
 
         currentEquippedItem.gameObject.SetActive(true);
 
