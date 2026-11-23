@@ -221,6 +221,36 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""DispenseLiquid"",
+                    ""type"": ""Button"",
+                    ""id"": ""8604b7fe-e12f-4329-a0d1-f87514486c5c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ResetPippet"",
+                    ""type"": ""Button"",
+                    ""id"": ""17bc29fd-dbaa-4cad-8c34-bbb6f4e309d4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""LightOn"",
+                    ""type"": ""Button"",
+                    ""id"": ""a5adeb5e-9dcb-4be1-90a9-9a6fba325dc1"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -557,11 +587,44 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""e8b3f125-fbc2-4014-a73d-356b50c22acc"",
-                    ""path"": """",
-                    ""interactions"": """",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": ""Hold"",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""GetLiquid"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e2911a85-3b0a-494f-b3a8-9e4a338fcab6"",
+                    ""path"": ""<Keyboard>/t"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""DispenseLiquid"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3bd859d2-e5a9-47fa-abaf-95ec1f189a86"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ResetPippet"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""62550503-0dd2-4afb-b8d4-4d948700db2b"",
+                    ""path"": ""<Keyboard>/l"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""LightOn"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1172,6 +1235,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_OnScreenRight = m_Player.FindAction("OnScreenRight", throwIfNotFound: true);
         m_Player_OnScreenLeft = m_Player.FindAction("OnScreenLeft", throwIfNotFound: true);
         m_Player_GetLiquid = m_Player.FindAction("GetLiquid", throwIfNotFound: true);
+        m_Player_DispenseLiquid = m_Player.FindAction("DispenseLiquid", throwIfNotFound: true);
+        m_Player_ResetPippet = m_Player.FindAction("ResetPippet", throwIfNotFound: true);
+        m_Player_LightOn = m_Player.FindAction("LightOn", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1278,6 +1344,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_OnScreenRight;
     private readonly InputAction m_Player_OnScreenLeft;
     private readonly InputAction m_Player_GetLiquid;
+    private readonly InputAction m_Player_DispenseLiquid;
+    private readonly InputAction m_Player_ResetPippet;
+    private readonly InputAction m_Player_LightOn;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1341,6 +1410,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/GetLiquid".
         /// </summary>
         public InputAction @GetLiquid => m_Wrapper.m_Player_GetLiquid;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/DispenseLiquid".
+        /// </summary>
+        public InputAction @DispenseLiquid => m_Wrapper.m_Player_DispenseLiquid;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ResetPippet".
+        /// </summary>
+        public InputAction @ResetPippet => m_Wrapper.m_Player_ResetPippet;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/LightOn".
+        /// </summary>
+        public InputAction @LightOn => m_Wrapper.m_Player_LightOn;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1406,6 +1487,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @GetLiquid.started += instance.OnGetLiquid;
             @GetLiquid.performed += instance.OnGetLiquid;
             @GetLiquid.canceled += instance.OnGetLiquid;
+            @DispenseLiquid.started += instance.OnDispenseLiquid;
+            @DispenseLiquid.performed += instance.OnDispenseLiquid;
+            @DispenseLiquid.canceled += instance.OnDispenseLiquid;
+            @ResetPippet.started += instance.OnResetPippet;
+            @ResetPippet.performed += instance.OnResetPippet;
+            @ResetPippet.canceled += instance.OnResetPippet;
+            @LightOn.started += instance.OnLightOn;
+            @LightOn.performed += instance.OnLightOn;
+            @LightOn.canceled += instance.OnLightOn;
         }
 
         /// <summary>
@@ -1456,6 +1546,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @GetLiquid.started -= instance.OnGetLiquid;
             @GetLiquid.performed -= instance.OnGetLiquid;
             @GetLiquid.canceled -= instance.OnGetLiquid;
+            @DispenseLiquid.started -= instance.OnDispenseLiquid;
+            @DispenseLiquid.performed -= instance.OnDispenseLiquid;
+            @DispenseLiquid.canceled -= instance.OnDispenseLiquid;
+            @ResetPippet.started -= instance.OnResetPippet;
+            @ResetPippet.performed -= instance.OnResetPippet;
+            @ResetPippet.canceled -= instance.OnResetPippet;
+            @LightOn.started -= instance.OnLightOn;
+            @LightOn.performed -= instance.OnLightOn;
+            @LightOn.canceled -= instance.OnLightOn;
         }
 
         /// <summary>
@@ -1847,6 +1946,27 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnGetLiquid(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "DispenseLiquid" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDispenseLiquid(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ResetPippet" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnResetPippet(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "LightOn" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLightOn(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

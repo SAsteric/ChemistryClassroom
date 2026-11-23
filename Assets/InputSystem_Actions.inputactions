@@ -135,6 +135,36 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "DispenseLiquid",
+                    "type": "Button",
+                    "id": "8604b7fe-e12f-4329-a0d1-f87514486c5c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "ResetPippet",
+                    "type": "Button",
+                    "id": "17bc29fd-dbaa-4cad-8c34-bbb6f4e309d4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "LightOn",
+                    "type": "Button",
+                    "id": "a5adeb5e-9dcb-4be1-90a9-9a6fba325dc1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -471,11 +501,44 @@
                 {
                     "name": "",
                     "id": "e8b3f125-fbc2-4014-a73d-356b50c22acc",
-                    "path": "",
-                    "interactions": "",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "Hold",
                     "processors": "",
                     "groups": "",
                     "action": "GetLiquid",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e2911a85-3b0a-494f-b3a8-9e4a338fcab6",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DispenseLiquid",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3bd859d2-e5a9-47fa-abaf-95ec1f189a86",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ResetPippet",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "62550503-0dd2-4afb-b8d4-4d948700db2b",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "LightOn",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

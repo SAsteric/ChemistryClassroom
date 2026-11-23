@@ -29,6 +29,10 @@ public class PlayerController : MonoBehaviour
     public bool isOnTable = false;
     public bool isOnDisplayRackSide = false;
 
+    //Lưu trạng thái camera
+    private bool onCam1 = false;
+    private bool onCam2 = false;
+    private bool onDisplay = false;
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -70,12 +74,16 @@ public class PlayerController : MonoBehaviour
         input.Enable();
         input.Player.Interact.performed += OnInteract;
         input.Player.Exit.performed += OnExitTable;
+        input.Player.OnScreenLeft.performed += OnSwitchSideLeft;
+        input.Player.OnScreenRight.performed += OnSwitchSideRight;
     }
 
     private void OnDisable()
     {
         input.Player.Exit.performed -= OnExitTable;
         input.Player.Interact.performed -= OnInteract;
+        input.Player.OnScreenLeft.performed -= OnSwitchSideLeft;
+        input.Player.OnScreenRight.performed -= OnSwitchSideRight;
         input.Disable();
     }
 
@@ -160,6 +168,20 @@ public class PlayerController : MonoBehaviour
     {
         ExitTableMode();
     }
+    private void OnSwitchSideLeft(InputAction.CallbackContext context)
+    {
+        if (onCam1)
+            SwitchToCamDisplayStand();
+        else if (onCam2)
+            SwitchToCamTable1();
+    }
+    private void OnSwitchSideRight(InputAction.CallbackContext context)
+    {
+        if (onCam1)
+            SwitchToCamTable2();
+        else if (onDisplay)
+            SwitchToCamTable1();
+    }
     private void InteractWith()
     {
         if (cam == null)
@@ -220,12 +242,16 @@ public class PlayerController : MonoBehaviour
         this.gameObject.transform.localPosition = tablePosition1;
         cam.transform.eulerAngles = tableRotation1;
         isOnDisplayRackSide = false;
+        ResetStateCamera();
+        onCam1 = true;
     }
     public void SwitchToCamTable2()
     {
         this.gameObject.transform.localPosition = tablePosition2;
         cam.gameObject.transform.eulerAngles = tableRotation2;
         isOnDisplayRackSide = false;
+        ResetStateCamera();
+        onCam2 = true;
     }
     public void SwitchToCamDisplayStand()
     {
@@ -233,5 +259,11 @@ public class PlayerController : MonoBehaviour
         cam.gameObject.transform.eulerAngles = displayRotation;
 
         isOnDisplayRackSide = true;
+        ResetStateCamera();
+        onDisplay = true;
+    }
+    private void ResetStateCamera()
+    {
+        onCam1 = false; onCam2 = false; onDisplay = false;
     }
 }

@@ -19,8 +19,7 @@ public class SelectBottle : MonoBehaviour
 
     [Header("Định lượng dung dịch và nút")]
 
-    [SerializeField] private InputField amountInputField;
-    [SerializeField] private Button suckButton;
+    [SerializeField] private TMP_InputField amountInputField;
 
     private void Awake()
     {
@@ -38,12 +37,12 @@ public class SelectBottle : MonoBehaviour
     {
         input.Enable();
         input.Player.Attack.performed += OnSelectBottle;
-        input.Player.Take.performed += OnGetLiquid;
+        input.Player.Take.performed += OnGetBottle;
     }
     private void OnDisable()
     {
         input.Player.Attack.performed += OnSelectBottle;
-        input.Player.Take.performed -= OnGetLiquid;
+        input.Player.Take.performed -= OnGetBottle;
         input.Disable();
     }
     private void OnSelectBottle(InputAction.CallbackContext context)
@@ -51,7 +50,7 @@ public class SelectBottle : MonoBehaviour
         if (player.isOnTable)
             SelectInfront();
     }
-    private void OnGetLiquid(InputAction.CallbackContext context)
+    private void OnGetBottle(InputAction.CallbackContext context)
     {
         if (player.isOnTable && bottleController != null)
             PickUp();
@@ -147,6 +146,9 @@ public class SelectBottle : MonoBehaviour
     {
         bottleController = null;
     }
+    /// <summary>
+    /// Nhặt bottle đã chọn
+    /// </summary>
     public void PickUp() 
     {
         PickupItem itemToPick = bottleController.GetComponent<PickupItem>();

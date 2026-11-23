@@ -4,10 +4,10 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - CinemachineTarget
   - Table
   - TableSide1
   - TableSide2
+  - BlockDisplay
   layers:
   - Default
   - TransparentFX

@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 1448736617523675753}
   - component: {fileID: 1722352588209254142}
   - component: {fileID: 4929795325915917819}
-  - component: {fileID: 4997625568615377827}
   m_Layer: 0
   m_Name: Liquid
   m_TagString: Untagged
@@ -130,19 +129,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VesselLiquidLevel
   fullLiquid: {fileID: 8648097273072157912, guid: 3f44b2fca30385c4db28c6a6d6b5bcbe, type: 3}
   heightPercent: 100
---- !u!114 &4997625568615377827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1972352599573890166}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 651b06bfa55e7f942b7e9146f00be9bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LiquidTint
-  liquidColor: {r: 0.30196065, g: 0.68235296, b: 0.8509804, a: 0.47058824}
 --- !u!1 &8644284845318963540
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,7 +141,6 @@ GameObject:
   - component: {fileID: 8172854016853437749}
   - component: {fileID: 5372254584748179817}
   - component: {fileID: 8781645987585438644}
-  - component: {fileID: 2488214411868083202}
   - component: {fileID: 6479372083592915123}
   - component: {fileID: 3456449309604352045}
   m_Layer: 0
@@ -260,23 +245,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4370586879743159886, guid: 44fed6aff454809469effaac1a0b86ed, type: 3}
---- !u!114 &2488214411868083202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8644284845318963540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5982db938bc92414396477bcd671c6f6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BottleController
-  substanceData: {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
-  maxCapacityMl: 1000
-  currentVolumeMl: 1000
-  liquidRenderer: {fileID: 1448736617523675753}
-  liquidTransform: {fileID: 5321677995280736620}
 --- !u!114 &6479372083592915123
 MonoBehaviour:
   m_ObjectHideFlags: 0
