@@ -172,6 +172,8 @@ public class InventoryManager : MonoBehaviour
     {
         if (currentEquippedItem == null) return;
 
+        BottleController bottle = currentEquippedItem.GetComponent<BottleController>();
+
         playerHand.gameObject.SetActive(false);
         currentEquippedItem.transform.SetParent(null);
 
@@ -198,6 +200,8 @@ public class InventoryManager : MonoBehaviour
         currentEquippedItem = null;
         currentEquippedIndex = -1;
         if (itemNameText != null) itemNameText.text = "";
+
+        bottle.UpdateVisuals();
 
         Debug.Log("Đã thả vật phẩm xuống!");
     }

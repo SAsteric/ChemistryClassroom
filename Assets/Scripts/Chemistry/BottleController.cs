@@ -47,7 +47,7 @@ public class BottleController : MonoBehaviour
         UpdateVisuals();
     }
 
-    private void UpdateVisuals()
+    public void UpdateVisuals()
     {
         // 1. Scale chiều cao mực nước theo tỷ lệ còn lại
         if (liquidTransform != null)

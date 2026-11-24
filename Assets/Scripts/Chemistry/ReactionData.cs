@@ -8,7 +8,9 @@ public enum ReactionCondition
 {
     None        = 0,   // chỉ cần trộn / mixing is enough
     Heat        = 1,   // đun nóng
-    Electricity = 2    // điện phân
+    Electricity = 2,   // điện phân
+    Stir = 4           // Khuấy
+    
     // Extend later: Catalyst = 4, Pressure = 8, ...
 }
 
