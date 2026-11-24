@@ -271,7 +271,7 @@ public class PlayerController : MonoBehaviour
         StartMoveCamera(displayPosition, displayRotation);
     }
 
-    private void StartMoveCamera(Vector3 targetLocalPos, Vector3 targetEulerRot)
+    public void StartMoveCamera(Vector3 targetLocalPos, Vector3 targetEulerRot)
     {
         if (moveCamCoroutine != null)
         {

@@ -12,10 +12,8 @@ public class SelectBottle : MonoBehaviour
     private PlayerController player;
     private InventoryManager inventory;
     private Camera cam;
-    private InputSystem_Actions input;
 
-    [Header("Cấu hình Tầm hiển thị của bottle đặt trước mặt player")]
-    public Vector3 inFrontTranform;
+    private InputSystem_Actions input;
 
     [Header("Định lượng dung dịch và nút")]
 
@@ -127,13 +125,12 @@ public class SelectBottle : MonoBehaviour
         if (Mouse.current == null) return;
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
-
         Ray ray = cam.ScreenPointToRay(mousePosition);
         RaycastHit hit;
 
         if (Physics.Raycast(ray, out hit))
         {
-            BottleController bottle = hit.collider.GetComponent<BottleController>();
+            BottleController bottle = hit.collider.GetComponentInParent<BottleController>();
 
             if (bottle != null)
             {
