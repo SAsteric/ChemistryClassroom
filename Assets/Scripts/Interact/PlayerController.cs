@@ -33,6 +33,11 @@ public class PlayerController : MonoBehaviour
     private bool onCam1 = false;
     private bool onCam2 = false;
     private bool onDisplay = false;
+
+    [Header("Cấu hình chuyển Camera")]
+    public float camMoveDuration = 0.5f;
+    private Coroutine moveCamCoroutine;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -226,6 +231,7 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log("Đã vào bàn pha chế!");
     }
+
     private void ExitTableMode()
     {
         isOnTable = false;
@@ -237,30 +243,66 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log("Đã rời bàn pha chế!");
     }
+
     public void SwitchToCamTable1()
     {
-        this.gameObject.transform.localPosition = tablePosition1;
-        cam.transform.eulerAngles = tableRotation1;
         isOnDisplayRackSide = false;
         ResetStateCamera();
         onCam1 = true;
+
+        StartMoveCamera(tablePosition1, tableRotation1);
     }
+
     public void SwitchToCamTable2()
     {
-        this.gameObject.transform.localPosition = tablePosition2;
-        cam.gameObject.transform.eulerAngles = tableRotation2;
         isOnDisplayRackSide = false;
         ResetStateCamera();
         onCam2 = true;
+
+        StartMoveCamera(tablePosition2, tableRotation2);
     }
+
     public void SwitchToCamDisplayStand()
     {
-        this.gameObject.transform.localPosition = displayPosition;
-        cam.gameObject.transform.eulerAngles = displayRotation;
-
         isOnDisplayRackSide = true;
         ResetStateCamera();
         onDisplay = true;
+
+        StartMoveCamera(displayPosition, displayRotation);
+    }
+
+    private void StartMoveCamera(Vector3 targetLocalPos, Vector3 targetEulerRot)
+    {
+        if (moveCamCoroutine != null)
+        {
+            StopCoroutine(moveCamCoroutine);
+        }
+        moveCamCoroutine = StartCoroutine(MoveCameraRoutine(targetLocalPos, Quaternion.Euler(targetEulerRot)));
+    }
+
+    private System.Collections.IEnumerator MoveCameraRoutine(Vector3 targetLocalPos, Quaternion targetRot)
+    {
+        Vector3 startLocalPos = this.gameObject.transform.localPosition;
+        Quaternion startRot = cam.transform.rotation;
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < camMoveDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            float t = elapsedTime / camMoveDuration;
+
+            t = t * t * (3f - 2f * t);
+
+            this.gameObject.transform.localPosition = Vector3.Lerp(startLocalPos, targetLocalPos, t);
+            cam.transform.rotation = Quaternion.Slerp(startRot, targetRot, t);
+
+            yield return null;
+        }
+
+        this.gameObject.transform.localPosition = targetLocalPos;
+        cam.transform.rotation = targetRot;
+        moveCamCoroutine = null;
     }
     private void ResetStateCamera()
     {
