@@ -435,22 +435,11 @@ private void Start()
         // display rack (bottom-left corner, opposite the extract widget)
         UpdateConditionPanel(onTable && !dormant);
 
-// standing up from ANY seat: kill the selection outline AND the
-// crosshair hover outline the same frame
-if (player != null && !player.isOnTable && !player.isOnDisplayRackSide)
-{
-hudSelection = null;
-if (outlinedBottle != null)
-{
-SetItemOutline(outlinedBottle, false);
-outlinedBottle = null;
-}
-if (hoverOutlined != null)
-{
-SetItemOutline(hoverOutlined, false);
-hoverOutlined = null;
-}
-}
+        if (player != null && !player.isOnTable && !player.isOnDisplayRackSide)
+        {
+            hudSelection = null;
+            OutlineBottle(outlinedBottle, false);
+        }
 
         UpdateToast();   // ticks even in table mode: reactions happen there
 
@@ -1437,7 +1426,7 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
         if (PointerIsOverAnyUi(screenPos)) return;
         if (PickupPopupIsOpen) ClosePickupPopup();
         TryTapPickupItem(screenPos);
-        if (TablePanelIsOpen) TryTapSelectBottle(screenPos);
+        if (TablePanelIsOpen && !outlinedBottle) TryTapSelectBottle(screenPos);
     }
 
     // The scene needs an EventSystem for ANY Button (ours or the team's) to
@@ -2048,9 +2037,10 @@ private void OutlineBottle(BottleController bottle, bool on)
     if (bottle == null) return;
     if (on && bottle == outlinedBottle) return;    // already on
     if (!on && bottle != outlinedBottle) return;   // not the outlined one
-    if (outlinedBottle != null && outlinedBottle != bottle)
+    if (on && outlinedBottle != null && !SharesOutlineTarget(outlinedBottle, hoverOutlined))
         SetItemOutline(outlinedBottle, false);
-    SetItemOutline(bottle, on);
+    if (!SharesOutlineTarget(bottle, hoverOutlined))
+        SetItemOutline(bottle, on);
     outlinedBottle = on ? bottle : null;
 }
 
@@ -2060,13 +2050,20 @@ private void OutlineBottle(BottleController bottle, bool on)
 // removes shells that the selection still needs.
 private void UpdateHoverOutline(Component c)
 {
-    if (c == hoverOutlined) return;
-    if (hoverOutlined != null && hoverOutlined != outlinedBottle)
-        SetItemOutline(hoverOutlined, false);
+    Component previous = hoverOutlined;
     hoverOutlined = c;
-    if (hoverOutlined != null)
-        SetItemOutline(hoverOutlined, true);
+    if (previous == c || SharesOutlineTarget(previous, c)) return;
+
+    if (!SharesOutlineTarget(previous, outlinedBottle))
+        SetItemOutline(previous, false);
+    if (!SharesOutlineTarget(c, outlinedBottle))
+        SetItemOutline(c, true);
 }
+
+    private static bool SharesOutlineTarget(Component first, Component second)
+    {
+        return first != null && second != null && first.gameObject == second.gameObject;
+    }
 
     // The item to outline for a BottleController is the whole bottle object;
     // for the popup's pending PickupItem it is the item's own object.
