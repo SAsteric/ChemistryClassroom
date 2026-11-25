@@ -18316,7 +18316,6 @@ GameObject:
   m_Component:
   - component: {fileID: 264817111}
   - component: {fileID: 264817114}
-  - component: {fileID: 264817113}
   - component: {fileID: 264817112}
   m_Layer: 0
   m_Name: Collision
@@ -18389,27 +18388,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &264817113
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 264817110}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &264817114
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -21023,8 +21001,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.81531, y: 1.1843188, z: 0.74912643}
+  m_Center: {x: 4.1100016, y: 0.5921593, z: 3.5681963}
 --- !u!1001 &304442887
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41351,8 +41329,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.81531, y: 1.1843188, z: 0.74912643}
+  m_Center: {x: 4.1100006, y: 0.5921593, z: 3.5681963}
 --- !u!1 &619421762
 GameObject:
   m_ObjectHideFlags: 0
@@ -57769,8 +57747,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9821427, y: 0.9999999, z: 1.0476195}
+  m_Center: {x: 1.7357146, y: 0.0052630603, z: -0.00000047683716}
 --- !u!33 &912435996
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -88841,7 +88819,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1367921285}
   - component: {fileID: 1367921288}
-  - component: {fileID: 1367921287}
   - component: {fileID: 1367921286}
   m_Layer: 0
   m_Name: Base_Collision
@@ -88914,27 +88891,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1367921287
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1367921284}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &1367921288
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -103246,8 +103202,32 @@ PrefabInstance:
     m_TransformParent: {fileID: 1918916293}
     m_Modifications:
     - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
+      propertyPath: m_Size.x
+      value: 0.3310896
+      objectReference: {fileID: 0}
+    - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
+      propertyPath: m_Size.y
+      value: 0.48995942
+      objectReference: {fileID: 0}
+    - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
+      propertyPath: m_Size.z
+      value: 0.4455263
+      objectReference: {fileID: 0}
+    - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
+      propertyPath: m_Center.x
+      value: 0.00000028312206
+      objectReference: {fileID: 0}
+    - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
+      propertyPath: m_Center.y
+      value: 0.24497971
+      objectReference: {fileID: 0}
+    - target: {fileID: -8048419266854936181, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
+      propertyPath: m_Center.z
+      value: 0.0000013262033
       objectReference: {fileID: 0}
     - target: {fileID: 4020634139681235621, guid: 828ad3f10ce3c7444b8f53141cc495e6, type: 3}
       propertyPath: m_LocalScale.x
