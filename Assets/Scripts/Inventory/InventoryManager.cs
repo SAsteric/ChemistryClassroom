@@ -131,6 +131,7 @@ public class InventoryManager : MonoBehaviour
         currentEquippedIndex = slotIndex;
 
         currentEquippedItem.transform.SetParent(playerHand);
+        currentEquippedItem.transform.localScale = currentEquippedItem.originalScale;
         currentEquippedItem.transform.localPosition = currentEquippedItem.holdPosition;
         currentEquippedItem.transform.localEulerAngles = currentEquippedItem.holdRotation;
         currentEquippedItem.gameObject.SetActive(true);
@@ -144,7 +145,7 @@ public class InventoryManager : MonoBehaviour
 
         if (itemNameText != null) itemNameText.text = currentEquippedItem.itemName;
 
-        Debug.Log("Da cam item tren tay");
+        Debug.Log("Đã cầm vật phẩm trên tay");
     }
 
     // Hàm cất đồ khi bấm lại phím số
@@ -176,7 +177,7 @@ public class InventoryManager : MonoBehaviour
 
         playerHand.gameObject.SetActive(false);
         currentEquippedItem.transform.SetParent(null);
-
+        currentEquippedItem.transform.localScale = currentEquippedItem.originalScale;
         currentEquippedItem.transform.position = placePos;
         currentEquippedItem.transform.rotation = Quaternion.identity;
 
@@ -201,7 +202,11 @@ public class InventoryManager : MonoBehaviour
         currentEquippedIndex = -1;
         if (itemNameText != null) itemNameText.text = "";
 
-        bottle.UpdateVisuals();
+        if (bottle != null)
+        {
+            Debug.Log("Đã cập nhật màu cho bình sau khi đặt xuống");
+            bottle.UpdateVisuals();
+        }
 
         Debug.Log("Đã thả vật phẩm xuống!");
     }

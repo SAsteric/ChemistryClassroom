@@ -49,10 +49,9 @@ public class BottleController : MonoBehaviour
 
     public void UpdateVisuals()
     {
-        // 1. Scale chiều cao mực nước theo tỷ lệ còn lại
         if (liquidTransform != null)
         {
-            float fillBottle = currentVolumeMl / maxCapacityMl;
+            float fillBottle = maxCapacityMl > 0f ? currentVolumeMl / maxCapacityMl : 0f;
             liquidTransform.gameObject.SetActive(fillBottle > 0f);
 
             Vector3 scale = liquidTransform.localScale;
@@ -60,12 +59,22 @@ public class BottleController : MonoBehaviour
             liquidTransform.localScale = scale;
         }
 
-        // 2. Gán màu cho chất lỏng theo SubstanceData
         if (liquidRenderer != null && substanceData != null)
         {
-            Color liquidColor = substanceData.isColorless? new Color(0.9f, 0.95f, 1f, 0.3f): substanceData.color;
+            Color liquidColor = substanceData.isColorless
+                ? new Color(0.9f, 0.95f, 1f, 0.3f)
+                : substanceData.color;
 
-            liquidRenderer.material.color = liquidColor;
+            Material mat = liquidRenderer.material;
+            if (mat.HasProperty("_BaseColor"))
+            {
+                mat.SetColor("_BaseColor", liquidColor);
+            }
+            if (mat.HasProperty("_Color"))
+            {
+                mat.color = liquidColor;
+            }
+            Debug.Log($"Màu hiện tại là "+liquidColor+" Material hien tai la"+mat);
         }
     }
 
