@@ -1,9 +1,24 @@
 fileFormatVersion: 2
-guid: 6ee6f30c9d053df45b867cda78b03f97
+guid: 01047b9bcd224995901733d96453fc9a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass_Clear
+    second: {fileID: 2100000, guid: 82827077a22a7bd48803d6f228b3adc7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: 4da967f956dade94181c8b9c956206bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: 4da967f956dade94181c8b9c956206bd, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
