@@ -82,11 +82,13 @@ public class SelectBottle : MonoBehaviour
         {
             if (amount > 0)
             {
-                ExecuteDispenseToBeaker(beakerController, amount);
+                if (amountInputField != null)
+                    ExecuteDispenseToBeaker(beakerController, amount);
             }
             else if (amount == 0)
             {
-                ExecuteDispenseToBeaker(beakerController, pipetController.defaultSuckAmount);
+                if (amountInputField != null)
+                    ExecuteDispenseToBeaker(beakerController, pipetController.defaultSuckAmount);
             }
         }
         else
@@ -103,8 +105,8 @@ public class SelectBottle : MonoBehaviour
         pipetController.SuckFromBottle(bottle, amount);
 
         Debug.Log($"Đã hút {amount}ml từ bình vào ống bơm.");
-
-        amountInputField.text = "";
+        if (amountInputField != null)
+            amountInputField.text = "";
     }
     /// <summary>
     /// Hàm điều phối bơm dung dịch từ Pipet truyền sang Beaker
