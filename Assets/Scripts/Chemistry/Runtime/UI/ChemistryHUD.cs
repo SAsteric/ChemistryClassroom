@@ -2591,8 +2591,59 @@ private static void WireChildButton(RectTransform parent, string childName,
         if (uiFont != null)
             foreach (Text txt in canvas.GetComponentsInChildren<Text>(true))
                 if (txt != null && txt.font == null) txt.font = uiFont;
+        RefreshExtraPanelSprites();
+    }
+    private void RefreshExtraPanelSprites()
+    {
+        // 1. Nền 2 nút mũi tên SideSwitch
+        RestoreRounded(arrowLeftRect, 24);
+        RestoreRounded(arrowRightRect, 24);
+
+        // 2. TablePanel (AmountInput, HÚT, BƠM)
+        if (amountInput != null) RestoreRounded(amountInput.transform, 10);
+        if (suckButtonImage != null) { suckButtonImage.sprite = RoundedSprite(12); suckButtonImage.type = Image.Type.Sliced; }
+        if (pourButtonImage != null) { pourButtonImage.sprite = RoundedSprite(12); pourButtonImage.type = Image.Type.Sliced; }
+
+        // 3. PickupPopup (nền card + 2 nút)
+        RestoreRounded(pickupPopupRect, 14);
+        RestoreRounded(pickupConfirmRect, 12);
+        RestoreRounded(pickupCancelRect, 12);
+
+        // 4. ConditionPanel (nền + icon 3 nút)
+        if (conditionPanelRect != null)
+        {
+            RefreshConditionButton("BtnHeat", heatSprite);
+            RefreshConditionButton("BtnElectrolysis", electrolysisSprite);
+            RefreshConditionButton("BtnStir", stirSprite);
+        }
     }
 
+    private void RestoreRounded(Transform target, int radius)
+    {
+        if (target == null) return;
+        Image img = target.GetComponent<Image>();
+        if (img != null)
+        {
+            img.sprite = RoundedSprite(radius);
+            img.type = Image.Type.Sliced;
+        }
+    }
+
+    private void RefreshConditionButton(string btnName, Sprite customIcon)
+    {
+        Transform btn = conditionPanelRect.Find(btnName);
+        if (btn == null) return;
+        RestoreRounded(btn, 12);
+
+        // Tìm GameObject con chứa icon (đổi "Icon" nếu trong BuildConditionButton bạn đặt tên khác)
+        Transform iconTf = btn.Find("Icon");
+        if (iconTf != null)
+        {
+            Image iconImg = iconTf.GetComponent<Image>();
+            if (iconImg != null)
+                iconImg.sprite = customIcon != null ? customIcon : ConditionIconSprite(btnName);
+        }
+    }
     // Right-click the component header > Reset Layout To Defaults: puts
     // every part back at its shipped position. In the editor the new
     // positions save with the scene; in Play mode it is a preview only.
@@ -3021,7 +3072,8 @@ private static void WireChildButton(RectTransform parent, string childName,
         RectTransform iconRt = icon.AddComponent<RectTransform>();
         iconRt.SetParent(go.transform, false);
         iconRt.anchorMin = iconRt.anchorMax = new Vector2(0.5f, 0.5f);
-        iconRt.sizeDelta = new Vector2(size * 0.55f, size * 0.55f);
+        iconRt.sizeDelta = new Vector2(size * 0.46f, size * 0.46f);
+        iconRt.anchoredPosition = new Vector2(0f, size * 0.14f);
         Image iconImg = icon.AddComponent<Image>();
         iconImg.sprite = custom != null ? custom : ConditionIconSprite(name);
         iconImg.color = Color.white;
@@ -3050,14 +3102,14 @@ private static void WireChildButton(RectTransform parent, string childName,
     // ---- their new condition scripts, called by REFLECTION so this HUD
     // compiles with or without them (their StirStick has a NUnit using
     // that may not even compile in their project - reflection never cares).
-private void OnConditionHeatClicked()
-{
-    PlaySound(audio.ButtonClick, "condition");
-    HeatLamp lamp = FindAnyObjectByType<HeatLamp>();
-    if (lamp != null) lamp.TurnLight();
-    else CallTheirMethod("ConditionController", "SetConditionHeat");
-    ShowTextToast("Đã bật/tắt đèn nhiệt");
-}
+    private void OnConditionHeatClicked()
+    {
+        PlaySound(audio.ButtonClick, "condition");
+        HeatLamp lamp = FindAnyObjectByType<HeatLamp>();
+        if (lamp != null) lamp.TurnLight();
+        else CallTheirMethod("ConditionController", "SetConditionHeat");
+        ShowTextToast("Đã bật/tắt đèn nhiệt");
+    }
 
     private void OnConditionElectrolysisClicked()
     {
@@ -3095,44 +3147,64 @@ private void OnConditionHeatClicked()
         m.Invoke(found, null);
         return true;
     }
-// Same as CallTheirMethod's lookup, but ALSO finds inactive objects
-// (a lamp that starts switched off is inactive in the scene).
-private static UnityEngine.Object FindSceneObject(string className)
-{
-    Type t = Type.GetType(className + ", Assembly-CSharp");
-    if (t == null) return null;
-    return FindAnyObjectByType(t, FindObjectsInactive.Include);
-}
+    // Same as CallTheirMethod's lookup, but ALSO finds inactive objects
+    // (a lamp that starts switched off is inactive in the scene).
+    private static readonly Dictionary<string, Type> typeCache = new Dictionary<string, Type>();
 
-// Their HeatLamp caches the Light in Start(). If the lamp object was
-// inactive at scene load, Start never ran and TurnLight lit nothing.
-// Force the real Light to match their isLight flag ourselves.
-private void ForceLampLight(UnityEngine.Object lamp)
-{
-    Component comp = lamp as Component;
-    if (comp == null) return;
-    Type t = lamp.GetType();
-    FieldInfo fIs = t.GetField("isLight", BindingFlags.Instance | BindingFlags.NonPublic);
-    bool on = fIs == null || (bool)fIs.GetValue(lamp);
-
-    // bring the lamp object back so their Start/wiring runs from now on
-    if (on && !comp.gameObject.activeSelf) comp.gameObject.SetActive(true);
-
-    Light l = comp.GetComponentInChildren<Light>(true);
-    if (l != null)
+    private static Type FindTypeByName(string className)
     {
-        // if the Light sits on the SAME object as the script, only
-        // disable the component - never deactivate the script object
-        if (l.gameObject != comp.gameObject) l.gameObject.SetActive(on);
-        l.enabled = on;
+        Type cached;
+        if (typeCache.TryGetValue(className, out cached)) return cached;
+
+        Type t = Type.GetType(className + ", Assembly-CSharp");
+        if (t == null)
+        {
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                t = asm.GetType(className);
+                if (t != null) break;
+            }
+        }
+        typeCache[className] = t;
+        return t;
     }
 
-    // their TurnLight only forwards to ConditionController when its
-    // Start ran; if it did not, toggle the condition here instead
-    FieldInfo fCond = t.GetField("condition", BindingFlags.Instance | BindingFlags.NonPublic);
-    if (fCond != null && fCond.GetValue(lamp) == null)
-        CallTheirMethod("ConditionController", "SetConditionHeat");
-}
+    private static UnityEngine.Object FindSceneObject(string className)
+    {
+        Type t = FindTypeByName(className);
+        if (t == null) return null;
+        return FindAnyObjectByType(t, FindObjectsInactive.Include);
+    }
+
+    // Their HeatLamp caches the Light in Start(). If the lamp object was
+    // inactive at scene load, Start never ran and TurnLight lit nothing.
+    // Force the real Light to match their isLight flag ourselves.
+    private void ForceLampLight(UnityEngine.Object lamp)
+    {
+        Component comp = lamp as Component;
+        if (comp == null) return;
+        Type t = lamp.GetType();
+        FieldInfo fIs = t.GetField("isLight", BindingFlags.Instance | BindingFlags.NonPublic);
+        bool on = fIs == null || (bool)fIs.GetValue(lamp);
+
+        // bring the lamp object back so their Start/wiring runs from now on
+        if (on && !comp.gameObject.activeSelf) comp.gameObject.SetActive(true);
+
+        Light l = comp.GetComponentInChildren<Light>(true);
+        if (l != null)
+        {
+            // if the Light sits on the SAME object as the script, only
+            // disable the component - never deactivate the script object
+            if (l.gameObject != comp.gameObject) l.gameObject.SetActive(on);
+            l.enabled = on;
+        }
+
+        // their TurnLight only forwards to ConditionController when its
+        // Start ran; if it did not, toggle the condition here instead
+        FieldInfo fCond = t.GetField("condition", BindingFlags.Instance | BindingFlags.NonPublic);
+        if (fCond != null && fCond.GetValue(lamp) == null)
+            CallTheirMethod("ConditionController", "SetConditionHeat");
+    }
     // ---- visibility: condition buttons show ONLY at the beaker table ----
     private void UpdateConditionPanel(bool shown)
     {
@@ -3240,10 +3312,15 @@ private void ForceLampLight(UnityEngine.Object lamp)
         float barH = Mathf.Max(28f, inputBarHeight);
         float btn = Mathf.Clamp(actionButtonSize, 40f, 160f);
         float gap = Mathf.Max(6f, actionButtonGap);
-        rt.sizeDelta = new Vector2(barW, barH + 14f + btn);
+        float pairW = btn * 2f + gap;
+        float panelW = Mathf.Max(barW, pairW);
+
+        rt.sizeDelta = new Vector2(panelW, barH + 14f + btn);
         tablePanelRect = rt;
         tableGroup = host.AddComponent<CanvasGroup>();
         tableGroup.alpha = 0f;
+        tableGroup.interactable = false;
+        tableGroup.blocksRaycasts = false;
 
         // THE ml INPUT BAR - full width, on top. The player TYPES the
         // number; both HÚT and BƠM read it. Empty shows their default
@@ -3315,8 +3392,7 @@ private void ForceLampLight(UnityEngine.Object lamp)
 
         // HÚT + BƠM: two SMALL square buttons side by side under the bar.
         // The pair spans the bar's width: 2*btn + gap <= barW centers them.
-        float pairW = btn * 2f + gap;
-        float leftX = (barW - pairW) * 0.5f;
+        float leftX = (panelW - pairW) * 0.5f;
         suckRect = BuildSquareActionButton(rt, "BtnSuck", "HÚT", leftX, btn);
         pourRect = BuildSquareActionButton(rt, "BtnPour", "BƠM", leftX + btn + gap, btn);
     }
@@ -3435,9 +3511,9 @@ private void ForceLampLight(UnityEngine.Object lamp)
 
         // two buttons, 92 wide each, one 10px gutter, 12 side margins (fits 220)
         GameObject confirm = BuildPanelButton(rt, "BtnPickupConfirm", "NHẶT",
-            new Vector2(-56f, -26f), 92f, 38f);
+            new Vector2(-51f, -57f), 92f, 38f);
         GameObject cancel = BuildPanelButton(rt, "BtnPickupCancel", "BỎ QUA",
-            new Vector2(56f, -26f), 92f, 38f);
+            new Vector2(51f, -57f), 92f, 38f);
         pickupConfirmRect = confirm != null ? confirm.GetComponent<RectTransform>() : null;
         pickupCancelRect = cancel != null ? cancel.GetComponent<RectTransform>() : null;
 
@@ -3521,15 +3597,24 @@ private void ForceLampLight(UnityEngine.Object lamp)
     // Fallback icons for the condition buttons when no custom sprite is
     // set: a flame (HEAT), a bolt (ELECTROLYSIS), a swirl (STIR) - drawn
     // into a texture like every other generated fallback in this HUD.
+    private static readonly Dictionary<string, Sprite> conditionIconCache = new Dictionary<string, Sprite>();
+
     private static Sprite ConditionIconSprite(string name)
     {
+        Sprite cached;
+        if (conditionIconCache.TryGetValue(name, out cached) && cached != null)
+            return cached;
+
         int s = 64;
         Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+
         Color clear = new Color(0, 0, 0, 0);
-        Color hot = new Color(1f, 0.55f, 0.15f);      // flame orange
-        Color bolt = new Color(0.55f, 0.8f, 1f);     // electric blue
-        Color swirl = new Color(0.6f, 0.9f, 0.7f);    // stir green
-        Color c = name == "BtnHeat" ? hot : name == "BtnElectrolysis" ? bolt : swirl;
+        Color hot = new Color(1f, 0.55f, 0.15f);
+        Color bolt = new Color(0.55f, 0.8f, 1f);
+        Color swirl = new Color(0.6f, 0.9f, 0.7f);
+
         for (int y = 0; y < s; y++)
         {
             for (int x = 0; x < s; x++)
@@ -3537,16 +3622,15 @@ private void ForceLampLight(UnityEngine.Object lamp)
                 Color col = clear;
                 if (name == "BtnHeat")
                 {
-                    // simple flame: triangle widening downward with a notch
+                    // yy = 0 ở đỉnh, yy = 1 ở đáy để ngọn lửa nhọn lên trên
                     float cx = s * 0.5f;
                     float w = Mathf.Abs(x - cx) / (float)s;
-                    float yy = y / (float)s;
-                    if (yy > 0.15f && w < (yy - 0.1f) * 0.42f) col = hot;
-                    if (yy > 0.15f && w < (yy - 0.35f) * 0.12f) col = new Color(1f, 0.85f, 0.4f);
+                    float yy = 1f - y / (float)s;
+                    if (yy > 0.12f && yy < 0.90f && w < (yy - 0.1f) * 0.42f) col = hot;
+                    if (yy > 0.35f && yy < 0.88f && w < (yy - 0.35f) * 0.18f) col = new Color(1f, 0.85f, 0.4f);
                 }
                 else if (name == "BtnElectrolysis")
                 {
-                    // bolt: two offset zigzag bands
                     float cx = s * 0.5f;
                     bool inBolt = (x > cx - 6 && x < cx + 6 && y > s * 0.75f)
                                || (x > cx + 4 && x < cx + 16 && y > s * 0.45f && y < s * 0.75f)
@@ -3556,7 +3640,6 @@ private void ForceLampLight(UnityEngine.Object lamp)
                 }
                 else
                 {
-                    // stir: spiral of dots
                     float dx = x - s * 0.5f, dy = y - s * 0.5f;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
                     float a = Mathf.Atan2(dy, dx);
@@ -3568,7 +3651,10 @@ private void ForceLampLight(UnityEngine.Object lamp)
         }
         tex.Apply();
         tex.name = "ChemistryHUD_" + name + "_icon";
-        return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+
+        Sprite sp = Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+        conditionIconCache[name] = sp;
+        return sp;
     }
 
     private static Sprite RoundedSprite(int radius)

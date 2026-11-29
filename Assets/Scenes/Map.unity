@@ -7636,9 +7636,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1262486178}
+      - m_Target: {fileID: 2090981209}
         m_TargetAssemblyTypeName: HeatLamp, Assembly-CSharp
-        m_MethodName: TurnLight
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -21313,6 +21313,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6479372083592915123, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
+      propertyPath: itemName
+      value: Beaker
+      objectReference: {fileID: 0}
+    - target: {fileID: 6479372083592915123, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
       propertyPath: holdPosition.x
       value: -0.147
       objectReference: {fileID: 0}
@@ -22087,6 +22091,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
   m_PrefabInstance: {fileID: 394021718}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &395106995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.1797299
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 13.04607
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      propertyPath: m_Name
+      value: Electrolysis_Apparatus
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 879883085}
+  m_SourcePrefab: {fileID: 100100000, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
 --- !u!213 &400783347
 Sprite:
   serializedVersion: 2
@@ -31597,7 +31661,7 @@ Transform:
   m_GameObject: {fileID: 578971501}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1186, z: 0}
+  m_LocalPosition: {x: 0, y: 0.0453, z: 0}
   m_LocalScale: {x: 0.01, y: 0.1, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46605,6 +46669,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aab47d642ec9fd94ab69459ad6deedb1, type: 3}
+--- !u!1 &879883083 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
+  m_PrefabInstance: {fileID: 395106995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &879883085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 879883083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a65960f38dd18a04db88d0ff1c56eefb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &882199889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50651,7 +50732,7 @@ GameObject:
   - component: {fileID: 976877241}
   - component: {fileID: 976877240}
   m_Layer: 5
-  m_Name: Tmpe
+  m_Name: CrossHair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65344,11 +65425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eed0ae107b46c84b91751e4fa130953, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  lampLight: {fileID: 0}
-  flameVfx: {fileID: 0}
-  flameColor: {r: 1, g: 0.55, b: 0.2, a: 1}
-  lightRange: 4
-  lightIntensity: 2.5
+  flameLightObject: {fileID: 1644912714}
 --- !u!1 &1263311768
 GameObject:
   m_ObjectHideFlags: 0
@@ -87881,6 +87958,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1640237918}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1644912714 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3627183004152670337, guid: 65b7886d25779e8408fc257d76ae3be2, type: 3}
+  m_PrefabInstance: {fileID: 6796533105519615311}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1646584214
 GameObject:
   m_ObjectHideFlags: 0
@@ -88866,7 +88948,7 @@ Transform:
   m_GameObject: {fileID: 1661577474}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.49806, y: 1.27902, z: 9.74432}
+  m_LocalPosition: {x: -3.49806, y: 1.4333, z: 9.74432}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -114984,7 +115066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1751583523150634590, guid: 65b7886d25779e8408fc257d76ae3be2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.542
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 1751583523150634590, guid: 65b7886d25779e8408fc257d76ae3be2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -114992,7 +115074,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1751583523150634590, guid: 65b7886d25779e8408fc257d76ae3be2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.113
+      value: 11.6
       objectReference: {fileID: 0}
     - target: {fileID: 1751583523150634590, guid: 65b7886d25779e8408fc257d76ae3be2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -116914,7 +116996,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.771
+      value: -4.696
       objectReference: {fileID: 0}
     - target: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_LocalPosition.y
@@ -117079,3 +117161,4 @@ SceneRoots:
   - {fileID: 1661577475}
   - {fileID: 2090981211}
   - {fileID: 976877243}
+  - {fileID: 395106995}
