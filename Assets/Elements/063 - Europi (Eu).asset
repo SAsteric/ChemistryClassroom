@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Europium
   vietnameseName: Europi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 152
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 63
   symbol: Eu
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Eu2O3 + 2La \u2192 2Eu + La2O3"

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Vanadium
   vietnameseName: "Vana\u0111i"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 51
   color: {r: 0.6509804, g: 0.68235296, b: 0.7019608, a: 1}
   atomicNumber: 23
   symbol: V
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "V2O5 + 5Ca \u2192 2V + 5CaO"

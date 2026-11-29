@@ -15,9 +15,13 @@ MonoBehaviour:
   englishName: Water
   vietnameseName: "N\u01B0\u1EDBc"
   isColorless: 1
-  isLiquid: 0
+  isLiquid: 1
   molarMass: 18
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: H2O
   description: "Ch\u1EA5t l\u1ECFng kh\xF4ng m\xE0u, kh\xF4ng m\xF9i"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1

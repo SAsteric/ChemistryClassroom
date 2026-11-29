@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.23921569, g: 0.22745098, b: 0.2, a: 1}
   formula: FeS
   description: "Ch\u1EA5t r\u1EAFn m\xE0u \u0111en"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1

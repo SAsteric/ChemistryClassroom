@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Dysprosium
   vietnameseName: "\u0110ispromi"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 162.5
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 66
   symbol: Dy
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2DyF3 + 3Ca \u2192 2Dy + 3CaF2"

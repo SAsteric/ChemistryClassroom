@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Samarium
   vietnameseName: Samari
   isColorless: 0
+  isLiquid: 0
+  molarMass: 150.4
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 62
   symbol: Sm
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Sm2O3 + 2La \u2192 2Sm + La2O3"

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Gallium
   vietnameseName: Gali
   isColorless: 0
+  isLiquid: 0
+  molarMass: 69.7
   color: {r: 0.74509805, g: 0.77254903, b: 0.8156863, a: 1}
   atomicNumber: 31
   symbol: Ga
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "\u0110i\u1EC7n ph\xE2n dung d\u1ECBch NaGaO2 t\u1EEB qu\xE1 tr\xECnh tinh luy\u1EC7n b\xF4xit"

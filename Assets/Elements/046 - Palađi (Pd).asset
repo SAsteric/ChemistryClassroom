@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Palladium
   vietnameseName: "Pala\u0111i"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 106.4
   color: {r: 0.7882353, g: 0.8, b: 0.80784315, a: 1}
   atomicNumber: 46
   symbol: Pd
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Thu t\u1EEB b\xF9n anot trong qu\xE1 tr\xECnh tinh luy\u1EC7n qu\u1EB7ng \u0111\u1ED3ng-niken"

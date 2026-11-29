@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: CH4
   description: "Kh\xED kh\xF4ng m\xE0u, th\xE0nh ph\u1EA7n ch\xEDnh c\u1EE7a kh\xED t\u1EF1 nhi\xEAn"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 6ea1c02f2114f9e4080b2759b7ad3d2f, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 4

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Radium
   vietnameseName: "Ra\u0111i"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 226
   color: {r: 0.7647059, g: 0.78039217, b: 0.79607844, a: 1}
   atomicNumber: 88
   symbol: Ra
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "RaCl2 \u2192 Ra + Cl2 (\u0111i\u1EC7n ph\xE2n n\xF3ng ch\u1EA3y)"

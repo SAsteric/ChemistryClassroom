@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Gadolinium
   vietnameseName: "Ga\u0111olini"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 157.3
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 64
   symbol: Gd
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2GdF3 + 3Ca \u2192 2Gd + 3CaF2"

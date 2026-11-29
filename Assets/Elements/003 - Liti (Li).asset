@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Lithium
   vietnameseName: Liti
   isColorless: 0
+  isLiquid: 0
+  molarMass: 7
   color: {r: 0.7882353, g: 0.80784315, b: 0.83137256, a: 1}
   atomicNumber: 3
   symbol: Li
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2LiCl \u2192 2Li + Cl2 (\u0111i\u1EC7n ph\xE2n n\xF3ng ch\u1EA3y)"

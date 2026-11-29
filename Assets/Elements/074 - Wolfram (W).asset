@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Tungsten
   vietnameseName: Wolfram
   isColorless: 0
+  isLiquid: 0
+  molarMass: 183.8
   color: {r: 0.5803922, g: 0.5882353, b: 0.6, a: 1}
   atomicNumber: 74
   symbol: W

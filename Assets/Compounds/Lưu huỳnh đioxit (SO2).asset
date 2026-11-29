@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: SO2
   description: "Kh\xED kh\xF4ng m\xE0u, m\xF9i h\u1EAFc"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 2

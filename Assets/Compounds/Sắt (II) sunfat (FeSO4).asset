@@ -20,4 +20,10 @@ MonoBehaviour:
   color: {r: 0.49803922, g: 0.65882355, b: 0.41960785, a: 1}
   formula: FeSO4
   description: "Dung d\u1ECBch xanh l\u1EE5c nh\u1EA1t"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 4

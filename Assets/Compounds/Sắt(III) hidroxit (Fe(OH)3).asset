@@ -20,4 +20,10 @@ MonoBehaviour:
   color: {r: 0.81886786, g: 0.27427372, b: 0.19621924, a: 1}
   formula: Fe(OH)3
   description: "L\xE0 ch\u1EA5t r\u1EAFn m\xE0u n\xE2u \u0111\u1ECF, kh\xF4ng tan trong n\u01B0\u1EDBc, th\u01B0\u1EDDng xu\u1EA5t hi\u1EC7n d\u01B0\u1EDBi d\u1EA1ng k\u1EBFt t\u1EE7a khi tr\u1ED9n dung d\u1ECBch mu\u1ED1i s\u1EAFt(III) v\u1EDBi baz\u01A1."
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 3
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 3

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Neon
   vietnameseName: Neon
   isColorless: 1
+  isLiquid: 0
+  molarMass: 20.2
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 10
   symbol: Ne
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ch\u01B0ng c\u1EA5t ph\xE2n \u0111o\u1EA1n kh\xF4ng kh\xED l\u1ECFng"

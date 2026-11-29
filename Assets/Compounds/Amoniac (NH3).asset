@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: NH3
   description: "Kh\xED kh\xF4ng m\xE0u, m\xF9i khai n\u1ED3ng"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 3

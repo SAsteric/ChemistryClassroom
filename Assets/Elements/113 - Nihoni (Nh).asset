@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Nihonium
   vietnameseName: Nihoni
   isColorless: 0
+  isLiquid: 0
+  molarMass: 286
   color: {r: 0.7529412, g: 0.76862746, b: 0.78431374, a: 1}
   atomicNumber: 113
   symbol: Nh
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\u1ED5ng h\u1EE3p nh\xE2n t\u1EA1o b\u1EB1ng ph\u1EA3n \u1EE9ng h\u1EA1t nh\xE2n trong l\xF2 ph\u1EA3n \u1EE9ng ho\u1EB7c m\xE1y gia t\u1ED1c"

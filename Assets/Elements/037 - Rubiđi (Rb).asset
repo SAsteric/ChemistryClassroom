@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Rubidium
   vietnameseName: "Rubi\u0111i"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 85.5
   color: {r: 0.76862746, g: 0.78431374, b: 0.8039216, a: 1}
   atomicNumber: 37
   symbol: Rb
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2RbCl + Ca \u2192 CaCl2 + 2Rb"

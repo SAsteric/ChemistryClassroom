@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Yttrium
   vietnameseName: Yttri
   isColorless: 0
+  isLiquid: 0
+  molarMass: 88.9
   color: {r: 0.7647059, g: 0.78039217, b: 0.79607844, a: 1}
   atomicNumber: 39
   symbol: Y
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2YF3 + 3Ca \u2192 2Y + 3CaF2"

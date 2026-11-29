@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Uranium
   vietnameseName: Urani
   isColorless: 0
+  isLiquid: 0
+  molarMass: 238
   color: {r: 0.5568628, g: 0.5764706, b: 0.59607846, a: 1}
   atomicNumber: 92
   symbol: U

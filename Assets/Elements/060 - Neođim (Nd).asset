@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Neodymium
   vietnameseName: "Neo\u0111im"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 144.2
   color: {r: 0.77254903, g: 0.7882353, b: 0.8039216, a: 1}
   atomicNumber: 60
   symbol: Nd
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2NdF3 + 3Ca \u2192 2Nd + 3CaF2"

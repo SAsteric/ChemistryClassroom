@@ -16,9 +16,9 @@ MonoBehaviour:
   vietnameseName: Heli
   isColorless: 1
   isLiquid: 0
-  molarMass: 2
+  molarMass: 4
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 2
   symbol: He
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\xE1ch t\u1EEB kh\xED thi\xEAn nhi\xEAn b\u1EB1ng ph\u01B0\u01A1ng ph\xE1p l\xE0m l\u1EA1nh s\xE2u"

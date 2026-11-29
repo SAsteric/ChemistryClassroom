@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}
   formula: MgO
   description: "B\u1ED9t tr\u1EAFng, s\u1EA3n ph\u1EA9m \u0111\u1ED1t magie"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1

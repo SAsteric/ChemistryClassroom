@@ -20,4 +20,10 @@ MonoBehaviour:
   color: {r: 0.13800637, g: 0.47089005, b: 0.8037735, a: 1}
   formula: CuSO4
   description: "Dung d\u1ECBch m\xE0u xanh"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 4

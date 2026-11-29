@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.12941177, g: 0.12941177, b: 0.12941177, a: 1}
   formula: CuO
   description: "B\u1ED9t \u0111en"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1

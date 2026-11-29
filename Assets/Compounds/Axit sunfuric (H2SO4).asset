@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: Axit sunfuric (H2SO4)
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Sulfuric acid
+  vietnameseName: Axit sunfuric
+  isColorless: 1
+  isLiquid: 1
+  molarMass: 98
+  color: {r: 1, g: 1, b: 1, a: 1}
+  formula: H2SO4
+  description: "Axit m\u1EA1nh, kh\xF4ng m\xE0u, s\xE1nh nh\u01B0 d\u1EA7u"
+  composedOf:
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 4

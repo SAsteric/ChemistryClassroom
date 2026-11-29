@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Argon
   vietnameseName: Agon
   isColorless: 1
+  isLiquid: 0
+  molarMass: 40
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 18
   symbol: Ar
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ch\u01B0ng c\u1EA5t ph\xE2n \u0111o\u1EA1n kh\xF4ng kh\xED l\u1ECFng"

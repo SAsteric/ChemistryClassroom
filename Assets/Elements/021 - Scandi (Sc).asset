@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Scandium
   vietnameseName: Scandi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 45
   color: {r: 0.7607843, g: 0.7764706, b: 0.7921569, a: 1}
   atomicNumber: 21
   symbol: Sc
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2ScF3 + 3Ca \u2192 2Sc + 3CaF2"

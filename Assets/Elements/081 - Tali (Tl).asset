@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Thallium
   vietnameseName: Tali
   isColorless: 0
+  isLiquid: 0
+  molarMass: 204.4
   color: {r: 0.7137255, g: 0.7294118, b: 0.7529412, a: 1}
   atomicNumber: 81
   symbol: Tl
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "\u0110i\u1EC7n ph\xE2n dung d\u1ECBch mu\u1ED1i Tl2SO4"

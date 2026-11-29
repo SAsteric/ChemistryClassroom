@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Bismuth
   vietnameseName: Bitmut
   isColorless: 0
+  isLiquid: 0
+  molarMass: 209
   color: {r: 0.7058824, g: 0.6862745, b: 0.7294118, a: 1}
   atomicNumber: 83
   symbol: Bi
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Bi2O3 + 3C \u2192 2Bi + 3CO"

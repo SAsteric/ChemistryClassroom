@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Tellurium
   vietnameseName: Telu
   isColorless: 0
+  isLiquid: 0
+  molarMass: 127.6
   color: {r: 0.75686276, g: 0.77254903, b: 0.78431374, a: 1}
   atomicNumber: 52
   symbol: Te
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Thu t\u1EEB b\xF9n anot trong qu\xE1 tr\xECnh tinh luy\u1EC7n \u0111\u1ED3ng b\u1EB1ng \u0111i\u1EC7n ph\xE2n"

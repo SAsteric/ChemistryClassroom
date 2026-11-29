@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Niobium
   vietnameseName: Niobi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 92.9
   color: {r: 0.654902, g: 0.67058825, b: 0.6901961, a: 1}
   atomicNumber: 41
   symbol: Nb
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Nb2O5 + 5Ca \u2192 2Nb + 5CaO"

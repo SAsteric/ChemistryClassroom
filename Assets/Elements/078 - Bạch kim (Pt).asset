@@ -16,9 +16,9 @@ MonoBehaviour:
   vietnameseName: "B\u1EA1ch kim"
   isColorless: 0
   isLiquid: 0
-  molarMass: 159
+  molarMass: 195
   color: {r: 0.8392157, g: 0.8509804, b: 0.8627451, a: 1}
   atomicNumber: 78
   symbol: Pt
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Khai th\xE1c t\u1EEB qu\u1EB7ng platin t\u1EF1 nhi\xEAn v\xE0 t\xE1ch b\u1EB1ng ph\u01B0\u01A1ng ph\xE1p xianua/tinh luy\u1EC7n"

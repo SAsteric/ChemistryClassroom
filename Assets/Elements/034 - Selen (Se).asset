@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Selenium
   vietnameseName: Selen
   isColorless: 0
+  isLiquid: 0
+  molarMass: 79
   color: {r: 0.42745098, g: 0.4392157, b: 0.45882353, a: 1}
   atomicNumber: 34
   symbol: Se
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "H2SeO3 + 2SO2 + H2O \u2192 Se + 2H2SO4"

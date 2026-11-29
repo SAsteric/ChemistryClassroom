@@ -747,6 +747,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Kali (K)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -807,6 +811,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -860,6 +868,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Clo (Cl2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -920,6 +932,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -2737,6 +2753,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1727488181}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Kali hi\u0111roxit (KOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -2797,6 +2817,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: c52daefb10124cf58640038f3eab7385, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -4928,6 +4952,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit cacbonic (H2CO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -4988,6 +5016,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0919a155c9f34eafbdf9f5542de2f2af, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -5379,6 +5411,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (III) oxit (Fe2O3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -5439,6 +5475,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: dbebf716cffe701418c03e16f6574745, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -6047,6 +6087,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Amoniac (NH3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -6107,6 +6151,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -7932,6 +7980,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (II) oxit (CuO)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -7992,6 +8044,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -9255,6 +9311,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Clo (Cl2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -9315,6 +9375,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -10193,6 +10257,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Dung d\u1ECBch amoniac (NH3(aq))"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -10253,6 +10321,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -11471,6 +11543,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Mangan \u0111ioxit (MnO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -11531,6 +11607,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 26418279dcd24c7391685a735a0ee7f4, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -12184,6 +12264,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (II) sunfat (CuSO4)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -12244,6 +12328,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.65
@@ -14263,6 +14351,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Kali (K)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -14323,6 +14415,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -14376,6 +14472,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Amoniac (NH3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -14436,6 +14536,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -14833,6 +14937,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 945760181}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Dung d\u1ECBch amoniac (NH3(aq))"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -14893,6 +15001,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -16340,6 +16452,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Cacbon \u0111ioxit (CO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -16400,6 +16516,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9cc6ae34bf0e1e2438497c52ec89e464, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -18113,6 +18233,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (III) oxit (Fe2O3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -18173,6 +18297,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: dbebf716cffe701418c03e16f6574745, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -18338,6 +18466,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "B\u1EA1c nitrat (AgNO3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -18398,6 +18530,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 4a1e236d3f7d4f278d9efe2367569817, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -18521,6 +18657,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri (Na)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -18581,6 +18721,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -19198,6 +19342,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 951306036}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Dung d\u1ECBch amoniac (NH3(aq))"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -19258,6 +19406,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -20217,6 +20369,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (Cu)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -20277,6 +20433,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -21906,6 +22066,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Natri hi\u0111roxit (NaOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -21966,6 +22130,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -24815,6 +24983,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 897518561}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit axetic (CH3COOH)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -24875,6 +25047,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a541c23e726d4ba7aa9ef461d9c45225, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -25223,6 +25399,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit citric (C6H8O7)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -25283,6 +25463,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: d29b243935244ac5b73277b3aeae2e78, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -27279,6 +27463,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi oxit (CaO)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -27339,6 +27527,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: cb041c1516be4244e871ea95a5713888, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -27392,6 +27584,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "N\u01B0\u1EDBc (H2O)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -27452,6 +27648,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -28417,6 +28617,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1466831827}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Magie hi\u0111roxit (Mg(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -28477,6 +28681,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -30680,6 +30888,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2017028702}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Hi\u0111ro peoxit (H2O2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -30740,6 +30952,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3e143dd6c67a41b68b77c5a71290c7b0, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -31415,6 +31631,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (II) oxit (CuO)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -31475,6 +31695,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -32429,6 +32653,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (III) oxit (Fe2O3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -32489,6 +32717,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: dbebf716cffe701418c03e16f6574745, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -32838,6 +33070,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (II) sunfat (CuSO4)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -32898,6 +33134,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.65
@@ -32936,6 +33176,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Hi\u0111ro (H2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -32996,6 +33240,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -34131,6 +34379,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Magie hi\u0111roxit (Mg(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -34191,6 +34443,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -34778,6 +35034,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 327355953}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Qu\u1EF3 t\xEDm"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -34838,6 +35098,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: f959e073c5a24fb28c71cc8c42dd3acc, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -36018,6 +36282,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 552661510}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi cacbonat (CaCO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -36078,6 +36346,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 89f33bf6a6b17394aa34125775116e42, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -36304,6 +36576,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (II) oxit (CuO)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -36364,6 +36640,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -36802,6 +37082,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (Fe)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -36862,6 +37146,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -36911,6 +37199,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1817824979}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit nitric (HNO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -36971,6 +37263,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 6b96db1c81ee444296be30227e2b9bae, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -37990,6 +38286,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "K\u1EBDm (Zn)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -38050,6 +38350,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -39240,6 +39544,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi oxit (CaO)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -39300,6 +39608,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: cb041c1516be4244e871ea95a5713888, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -39353,6 +39665,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit axetic (CH3COOH)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -39413,6 +39729,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a541c23e726d4ba7aa9ef461d9c45225, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -39698,6 +40018,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1421137711}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi cacbonat (CaCO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -39758,6 +40082,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 89f33bf6a6b17394aa34125775116e42, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -43950,6 +44278,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Metyl da cam (C14H14N3NaO3S)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -44010,6 +44342,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 05d77c2792e54eca8c8455d5e0f794dd, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -45258,6 +45594,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi oxit (CaO)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -45318,6 +45658,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: cb041c1516be4244e871ea95a5713888, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -50766,6 +51110,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Magie (Mg)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -50826,6 +51174,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -51311,6 +51663,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1940044707}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri clorua (NaCl)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -51371,6 +51727,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a45e0af9f7bc416479174cbf5a47475f, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -51409,6 +51769,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri sunfat (Na2SO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -51469,6 +51833,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 50d8ae5d895f4261ac569cd3c329b116, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -51683,6 +52051,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Cacbon \u0111ioxit (CO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -51743,6 +52115,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9cc6ae34bf0e1e2438497c52ec89e464, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -53952,6 +54328,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "B\u1EA1c nitrat (AgNO3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -54012,6 +54392,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 4a1e236d3f7d4f278d9efe2367569817, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -54278,6 +54662,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "N\u01B0\u1EDBc (H2O)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -54338,6 +54726,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -54372,6 +54764,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 732028809}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Metyl da cam (C14H14N3NaO3S)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -54432,6 +54828,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 05d77c2792e54eca8c8455d5e0f794dd, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -55351,6 +55751,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Mangan \u0111ioxit (MnO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -55411,6 +55815,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 26418279dcd24c7391685a735a0ee7f4, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -55511,6 +55919,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "K\u1EBDm (Zn)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -55571,6 +55983,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -55718,6 +56134,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Oxi (O2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -55778,6 +56198,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -56462,6 +56886,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Kali nitrat (KNO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -56522,6 +56950,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 396d92f900e645cc9b1b3a2420725d46, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -57003,6 +57435,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (III) oxit (Fe2O3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -57063,6 +57499,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: dbebf716cffe701418c03e16f6574745, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -57116,6 +57556,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Kali hi\u0111roxit (KOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -57176,6 +57620,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: c52daefb10124cf58640038f3eab7385, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -58602,6 +59050,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 899483530}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt(III) clorua (FeCl3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -58662,6 +59114,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: eba314f83d22e20448402b0e5925f266, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -58696,6 +59152,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 375775663}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Etanol (C2H5OH)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -58756,6 +59216,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 755832090d41405b959e4bb794de9a27, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -59366,6 +59830,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 799153482}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Phenolphtalein (C20H14O4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -59426,6 +59894,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ad41914e5154677994011d0d21b4682, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -59460,6 +59932,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 56411271}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Bari clorua (BaCl2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -59520,6 +59996,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: cac04d4635784927930bd37738233680, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -60594,6 +61074,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 320130469}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit citric (C6H8O7)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -60654,6 +61138,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: d29b243935244ac5b73277b3aeae2e78, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -61688,6 +62176,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1412969350}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Bari clorua (BaCl2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -61748,6 +62240,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: cac04d4635784927930bd37738233680, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -63156,6 +63652,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Clo (Cl2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -63216,6 +63716,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -63340,6 +63844,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1529139719}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Natri hi\u0111roxit (NaOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -63400,6 +63908,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -63434,6 +63946,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2125514991}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit clohydric (HCl)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -63494,6 +64010,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 8ccf89c6daea9f440b6b89e3d0b7fb65, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -64131,6 +64651,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Nh\xF4m (Al)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -64191,6 +64715,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -66236,6 +66764,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 96329482}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "N\u01B0\u1EDBc (H2O)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -66296,6 +66828,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -66896,6 +67432,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 18421259}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Phenolphtalein (C20H14O4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -66956,6 +67496,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ad41914e5154677994011d0d21b4682, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -66994,6 +67538,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit axetic (CH3COOH)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -67054,6 +67602,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a541c23e726d4ba7aa9ef461d9c45225, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -67206,6 +67758,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Magie (Mg)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -67266,6 +67822,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -67498,6 +68058,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 790637418}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri cacbonat (Na2CO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -67558,6 +68122,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 63b13d9c701f4069a9c92357c3e2d662, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -68072,6 +68640,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri (Na)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -68132,6 +68704,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -68185,6 +68761,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Natri hi\u0111rocacbonat (NaHCO3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -68245,6 +68825,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: bd6581ae2c784799bed48dda4af8b35c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -70124,6 +70708,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Mangan \u0111ioxit (MnO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -70184,6 +70772,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 26418279dcd24c7391685a735a0ee7f4, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -71075,6 +71667,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 343295082}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Canxi hi\u0111roxit (Ca(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -71135,6 +71731,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0f7f531b059209445b7c977119d1ab94, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -71169,6 +71769,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 919182531}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit photphoric (H3PO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -71229,6 +71833,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: fcc29e45bbf14197adca90a16ba96a49, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -71933,6 +72541,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (Cu)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -71993,6 +72605,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -72046,6 +72662,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Nit\u01A1 (N2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -72106,6 +72726,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -73603,6 +74227,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Etanol (C2H5OH)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -73663,6 +74291,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 755832090d41405b959e4bb794de9a27, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -74196,6 +74828,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Oxi (O2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -74256,6 +74892,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -75201,6 +75841,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Oxi (O2)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -75261,6 +75905,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -75561,6 +76209,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Silic \u0111ioxit (SiO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -75621,6 +76273,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f911e7c501645e2ab5c84103e620f36, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -76927,6 +77583,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit cacbonic (H2CO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -76987,6 +77647,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0919a155c9f34eafbdf9f5542de2f2af, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 1
@@ -77595,6 +78259,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Kali pemanganat (KMnO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -77655,6 +78323,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 73a80035032c4297a9b2d5af06e33905, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.8
@@ -77693,6 +78365,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Canxi hi\u0111roxit (Ca(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -77753,6 +78429,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0f7f531b059209445b7c977119d1ab94, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -77908,6 +78588,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 264738932}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Etanol (C2H5OH)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -77968,6 +78652,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 755832090d41405b959e4bb794de9a27, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -79462,6 +80150,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi (Ca)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -79522,6 +80214,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 74f5fe67d9e1715499896e92b23b3a44, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -82382,6 +83078,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2013338403}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit sunfuric (H2SO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -82442,6 +83142,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -82773,6 +83477,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1930140001}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Kali hi\u0111roxit (KOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -82833,6 +83541,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: c52daefb10124cf58640038f3eab7385, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -83195,6 +83907,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 459025142}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit sunfuric (H2SO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -83255,6 +83971,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -83446,6 +84166,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "K\u1EBDm (Zn)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -83506,6 +84230,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -83914,6 +84642,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (II) oxit (CuO)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -83974,6 +84706,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -86239,6 +86975,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1459365268}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Metyl da cam (C14H14N3NaO3S)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -86299,6 +87039,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 05d77c2792e54eca8c8455d5e0f794dd, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -89704,6 +90448,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Hi\u0111ro peoxit (H2O2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -89764,6 +90512,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3e143dd6c67a41b68b77c5a71290c7b0, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -93192,6 +93944,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Canxi hi\u0111roxit (Ca(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -93252,6 +94008,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0f7f531b059209445b7c977119d1ab94, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -93821,6 +94581,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Cacbon \u0111ioxit (CO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -93881,6 +94645,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9cc6ae34bf0e1e2438497c52ec89e464, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -94062,6 +94830,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1167313367}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri cacbonat (Na2CO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -94122,6 +94894,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 63b13d9c701f4069a9c92357c3e2d662, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -95191,6 +95967,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Nit\u01A1 (N2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -95251,6 +96031,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -95469,6 +96253,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Qu\u1EF3 t\xEDm"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -95529,6 +96317,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: f959e073c5a24fb28c71cc8c42dd3acc, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -95710,6 +96502,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Phenolphtalein (C20H14O4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -95770,6 +96566,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ad41914e5154677994011d0d21b4682, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -97956,6 +98756,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Magie oxit (MgO)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -98016,6 +98820,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -98286,6 +99094,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 235701021}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit citric (C6H8O7)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -98346,6 +99158,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: d29b243935244ac5b73277b3aeae2e78, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -98384,6 +99200,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Nh\xF4m (Al)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -98444,6 +99264,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -99099,6 +99923,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit clohydric (HCl)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -99159,6 +99987,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 8ccf89c6daea9f440b6b89e3d0b7fb65, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -102075,6 +102907,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (Fe)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -102135,6 +102971,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -103353,6 +104193,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 902725371}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit clohydric (HCl)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -103413,6 +104257,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 8ccf89c6daea9f440b6b89e3d0b7fb65, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -103714,6 +104562,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Magie hi\u0111roxit (Mg(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -103774,6 +104626,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -104684,6 +105540,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1880638744}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Canxi hi\u0111roxit (Ca(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -104744,6 +105604,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0f7f531b059209445b7c977119d1ab94, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -107780,6 +108644,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 492708278}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Natri clorua (NaCl)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -107840,6 +108708,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a45e0af9f7bc416479174cbf5a47475f, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -107878,6 +108750,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Hi\u0111ro (H2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -107938,6 +108814,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -109067,6 +109947,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Natri hi\u0111rocacbonat (NaHCO3)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -109127,6 +110011,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: bd6581ae2c784799bed48dda4af8b35c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -110580,6 +111468,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Qu\u1EF3 t\xEDm"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -110640,6 +111532,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: f959e073c5a24fb28c71cc8c42dd3acc, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -110760,6 +111656,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 633600233}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Magie hi\u0111roxit (Mg(OH)2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -110820,6 +111720,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -111540,6 +112444,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Nit\u01A1 (N2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -111600,6 +112508,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -114015,6 +114927,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit photphoric (H3PO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -114075,6 +114991,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: fcc29e45bbf14197adca90a16ba96a49, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -114112,6 +115032,10 @@ PrefabInstance:
     - target: {fileID: 3095295159881873354, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: openAngle
       value: -100
+      objectReference: {fileID: 0}
+    - target: {fileID: 5703866059585968653, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Name
@@ -114441,6 +115365,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 627546108}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Hi\u0111ro peoxit (H2O2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -114501,6 +115429,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3e143dd6c67a41b68b77c5a71290c7b0, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -114539,6 +115471,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Dung d\u1ECBch i\u1ED1t (I2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -114599,6 +115535,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 76ff12fb1bab4bd08960684febdfc48d, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -115811,6 +116751,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "L\u01B0u hu\u1EF3nh \u0111ioxit (SO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -115871,6 +116815,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: c37acb94213c6ab469eb4b081a0e55a7, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -116289,6 +117237,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Silic \u0111ioxit (SiO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -116349,6 +117301,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f911e7c501645e2ab5c84103e620f36, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -116499,6 +117455,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Canxi (Ca)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -116559,6 +117519,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 74f5fe67d9e1715499896e92b23b3a44, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -118864,6 +119828,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Nh\xF4m (Al)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -118924,6 +119892,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -119161,6 +120133,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Magie oxit (MgO)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -119221,6 +120197,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -119270,6 +120250,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1300759900}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Natri hi\u0111roxit (NaOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -119330,6 +120314,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -119548,6 +120536,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Dung d\u1ECBch i\u1ED1t (I2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -119608,6 +120600,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 76ff12fb1bab4bd08960684febdfc48d, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -120374,6 +121370,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Silic \u0111ioxit (SiO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -120434,6 +121434,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f911e7c501645e2ab5c84103e620f36, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -120487,6 +121491,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "\u0110\u1ED3ng (Cu)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -120547,6 +121555,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -121037,6 +122049,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Kali hi\u0111roxit (KOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -121097,6 +122113,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: c52daefb10124cf58640038f3eab7385, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -122244,6 +123264,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Magie oxit (MgO)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -122304,6 +123328,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -122873,6 +123901,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit sunfuric (H2SO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -122933,6 +123965,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -125451,6 +126487,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "L\u01B0u hu\u1EF3nh \u0111ioxit (SO2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -125511,6 +126551,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: c37acb94213c6ab469eb4b081a0e55a7, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -126394,6 +127438,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Hi\u0111ro (H2)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -126454,6 +127502,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -126758,6 +127810,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 740122481}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit photphoric (H3PO4)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -126818,6 +127874,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: fcc29e45bbf14197adca90a16ba96a49, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -127625,6 +128685,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Amoniac (NH3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -127685,6 +128749,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -129244,6 +130312,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Kali nitrat (KNO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -129304,6 +130376,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 396d92f900e645cc9b1b3a2420725d46, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -131289,6 +132365,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2111559135}
     m_Modifications:
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Amoni clorua (NH4Cl)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -131349,6 +132429,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: aedb9048bab545ca8f8b75d387f7abcd, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -133421,6 +134505,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "S\u1EAFt (Fe)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -133481,6 +134569,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -133693,6 +134785,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Dung d\u1ECBch amoniac (NH3(aq))"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -133753,6 +134849,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c05568be421b31418d3feffa2fd7200, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -135708,6 +136808,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 600
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit nitric (HNO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -135768,6 +136872,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 6b96db1c81ee444296be30227e2b9bae, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -136634,6 +137742,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: Axit nitric (HNO3)
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -136694,6 +137806,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 6b96db1c81ee444296be30227e2b9bae, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28
@@ -136779,6 +137895,10 @@ PrefabInstance:
       propertyPath: millilitres
       value: 700
       objectReference: {fileID: 0}
+    - target: {fileID: 3291828230636807452, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: itemName
+      value: "Natri hi\u0111roxit (NaOH)"
+      objectReference: {fileID: 0}
     - target: {fileID: 3376146268019561122, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -136839,6 +137959,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5552989000592645273, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
     - target: {fileID: 5930007813750587738, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: liquidColor.a
       value: 0.28

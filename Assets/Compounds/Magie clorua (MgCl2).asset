@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: Magie clorua (MgCl2)
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Magnesium chloride
+  vietnameseName: Magie clorua
+  isColorless: 0
+  isLiquid: 0
+  molarMass: 95
+  color: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+  formula: MgCl2
+  description: "Mu\u1ED1i tr\u1EAFng, tan t\u1ED1t trong n\u01B0\u1EDBc, c\xF3 v\u1ECB \u0111\u1EAFng"
+  composedOf:
+  - substance: {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 2

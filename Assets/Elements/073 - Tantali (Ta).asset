@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Tantalum
   vietnameseName: Tantali
   isColorless: 0
+  isLiquid: 0
+  molarMass: 180.9
   color: {r: 0.627451, g: 0.65882355, b: 0.6901961, a: 1}
   atomicNumber: 73
   symbol: Ta
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ta2O5 + 5C \u2192 2Ta + 5CO"

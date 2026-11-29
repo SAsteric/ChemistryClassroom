@@ -15,6 +15,8 @@ MonoBehaviour:
   englishName: Zirconium
   vietnameseName: Zirconi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 91.2
   color: {r: 0.72156864, g: 0.7372549, b: 0.75686276, a: 1}
   atomicNumber: 40
   symbol: Zr

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Indium
   vietnameseName: "In\u0111i"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 114.8
   color: {r: 0.7647059, g: 0.78431374, b: 0.8039216, a: 1}
   atomicNumber: 49
   symbol: In
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "\u0110i\u1EC7n ph\xE2n dung d\u1ECBch mu\u1ED1i InCl3"

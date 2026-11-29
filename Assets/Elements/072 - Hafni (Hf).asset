@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Hafnium
   vietnameseName: Hafni
   isColorless: 0
+  isLiquid: 0
+  molarMass: 178.5
   color: {r: 0.6627451, g: 0.6784314, b: 0.69803923, a: 1}
   atomicNumber: 72
   symbol: Hf
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "HfCl4 + 2Mg \u2192 Hf + 2MgCl2"

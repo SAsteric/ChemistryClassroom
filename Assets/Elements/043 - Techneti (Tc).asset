@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Technetium
   vietnameseName: Techneti
   isColorless: 0
+  isLiquid: 0
+  molarMass: 98
   color: {r: 0.6627451, g: 0.6784314, b: 0.6862745, a: 1}
   atomicNumber: 43
   symbol: Tc
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\u1ED5ng h\u1EE3p nh\xE2n t\u1EA1o t\u1EEB ph\xE2n h\u1EA1ch h\u1EA1t nh\xE2n U-235 ho\u1EB7c b\u1EAFn ph\xE1 Mo b\u1EB1ng n\u01A1tron"

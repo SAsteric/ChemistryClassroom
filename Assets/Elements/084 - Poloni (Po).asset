@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Polonium
   vietnameseName: Poloni
   isColorless: 0
+  isLiquid: 0
+  molarMass: 209
   color: {r: 0.69803923, g: 0.67058825, b: 0.72156864, a: 1}
   atomicNumber: 84
   symbol: Po
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ph\xE2n r\xE3 ph\xF3ng x\u1EA1 t\u1EF1 nhi\xEAn ho\u1EB7c b\u1EAFn ph\xE1 Bi-209 b\u1EB1ng n\u01A1tron"

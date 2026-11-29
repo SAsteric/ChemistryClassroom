@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Radon
   vietnameseName: "Ra\u0111on"
   isColorless: 1
+  isLiquid: 0
+  molarMass: 222
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 86
   symbol: Rn
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ph\xE2n r\xE3 ph\xF3ng x\u1EA1 t\u1EF1 nhi\xEAn c\u1EE7a Ra-226"

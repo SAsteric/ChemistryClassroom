@@ -16,9 +16,9 @@ MonoBehaviour:
   vietnameseName: "V\xE0ng"
   isColorless: 0
   isLiquid: 0
-  molarMass: 179
+  molarMass: 197
   color: {r: 1, g: 0.84313726, b: 0, a: 1}
   atomicNumber: 79
   symbol: Au
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Khai th\xE1c t\u1EEB qu\u1EB7ng v\xE0ng t\u1EF1 nhi\xEAn (ph\u01B0\u01A1ng ph\xE1p xianua ho\u1EB7c th\u1EE7y ng\xE2n)"

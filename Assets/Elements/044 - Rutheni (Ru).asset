@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Ruthenium
   vietnameseName: Rutheni
   isColorless: 0
+  isLiquid: 0
+  molarMass: 101.1
   color: {r: 0.7607843, g: 0.7764706, b: 0.7921569, a: 1}
   atomicNumber: 44
   symbol: Ru
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Thu t\u1EEB b\xF9n anot trong qu\xE1 tr\xECnh tinh luy\u1EC7n qu\u1EB7ng niken-\u0111\u1ED3ng"

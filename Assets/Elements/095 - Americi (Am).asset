@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Americium
   vietnameseName: Americi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 243
   color: {r: 0.7176471, g: 0.7294118, b: 0.7372549, a: 1}
   atomicNumber: 95
   symbol: Am
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\u1ED5ng h\u1EE3p nh\xE2n t\u1EA1o b\u1EB1ng ph\u1EA3n \u1EE9ng h\u1EA1t nh\xE2n trong l\xF2 ph\u1EA3n \u1EE9ng ho\u1EB7c m\xE1y gia t\u1ED1c"

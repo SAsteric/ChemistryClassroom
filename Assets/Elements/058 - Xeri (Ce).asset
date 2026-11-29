@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Cerium
   vietnameseName: Xeri
   isColorless: 0
+  isLiquid: 0
+  molarMass: 140.1
   color: {r: 0.76862746, g: 0.78431374, b: 0.79607844, a: 1}
   atomicNumber: 58
   symbol: Ce
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2CeCl3 \u2192 2Ce + 3Cl2 (\u0111i\u1EC7n ph\xE2n n\xF3ng ch\u1EA3y)"

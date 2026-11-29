@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Actinium
   vietnameseName: Actini
   isColorless: 0
+  isLiquid: 0
+  molarMass: 227
   color: {r: 0.77254903, g: 0.7882353, b: 0.8039216, a: 1}
   atomicNumber: 89
   symbol: Ac
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ph\xE2n r\xE3 ph\xF3ng x\u1EA1 t\u1EF1 nhi\xEAn ho\u1EB7c b\u1EAFn ph\xE1 Ra-226 b\u1EB1ng n\u01A1tron"

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Thulium
   vietnameseName: Tuli
   isColorless: 0
+  isLiquid: 0
+  molarMass: 168.9
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 69
   symbol: Tm
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Tm2O3 + 2La \u2192 2Tm + La2O3"

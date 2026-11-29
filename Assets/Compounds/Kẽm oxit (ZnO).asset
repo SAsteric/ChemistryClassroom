@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
   formula: ZnO
   description: "B\u1ED9t tr\u1EAFng"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1

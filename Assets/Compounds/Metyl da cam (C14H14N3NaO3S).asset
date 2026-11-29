@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: Metyl da cam (C14H14N3NaO3S)
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Methyl orange
+  vietnameseName: Metyl da cam
+  isColorless: 0
+  isLiquid: 0
+  molarMass: 327.3
+  color: {r: 0.9411765, g: 0.5019608, b: 0.12941177, a: 1}
+  formula: C14H14N3NaO3S
+  description: "Ch\u1EA5t ch\u1EC9 th\u1ECB pH, m\xE0u \u0111\u1ECF trong axit v\xE0 v\xE0ng trong baz\u01A1"
+  composedOf:
+  - substance: {fileID: 11400000, guid: 6ea1c02f2114f9e4080b2759b7ad3d2f, type: 2}
+    count: 14
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 14
+  - substance: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
+    count: 3
+  - substance: {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 3
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1

@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.7529412, g: 0.22352941, b: 0.16862746, a: 1}
   formula: HgO
   description: "B\u1ED9t \u0111\u1ECF cam (th\xED nghi\u1EC7m Lavoisier)"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 0c258c9204e4414428001be416b91f44, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1

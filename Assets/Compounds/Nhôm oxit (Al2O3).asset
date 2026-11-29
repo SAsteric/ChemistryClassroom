@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.9137255, g: 0.9137255, b: 0.9137255, a: 1}
   formula: Al2O3
   description: "B\u1ED9t tr\u1EAFng"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 3

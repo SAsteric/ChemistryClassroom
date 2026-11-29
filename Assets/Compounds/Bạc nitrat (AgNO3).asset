@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: "B\u1EA1c nitrat (AgNO3)"
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Silver nitrate
+  vietnameseName: "B\u1EA1c nitrat"
+  isColorless: 1
+  isLiquid: 0
+  molarMass: 170
+  color: {r: 1, g: 1, b: 1, a: 1}
+  formula: AgNO3
+  description: "Tinh th\u1EC3 kh\xF4ng m\xE0u, tan t\u1ED1t trong n\u01B0\u1EDBc, d\xF9ng nh\u1EADn bi\u1EBFt ion clorua"
+  composedOf:
+  - substance: {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 3

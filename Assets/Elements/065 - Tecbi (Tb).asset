@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Terbium
   vietnameseName: Tecbi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 158.9
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 65
   symbol: Tb
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2TbF3 + 3Ca \u2192 2Tb + 3CaF2"

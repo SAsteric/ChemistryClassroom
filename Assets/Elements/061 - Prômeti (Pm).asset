@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Promethium
   vietnameseName: "Pr\xF4meti"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 145
   color: {r: 0.77254903, g: 0.7882353, b: 0.8039216, a: 1}
   atomicNumber: 61
   symbol: Pm
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Thu t\u1EEB s\u1EA3n ph\u1EA9m ph\xE2n h\u1EA1ch h\u1EA1t nh\xE2n c\u1EE7a U-235"

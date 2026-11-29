@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Mendelevium
   vietnameseName: "Men\u0111elevi"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 258
   color: {r: 0.7254902, g: 0.7411765, b: 0.7529412, a: 1}
   atomicNumber: 101
   symbol: Md
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\u1ED5ng h\u1EE3p nh\xE2n t\u1EA1o b\u1EB1ng ph\u1EA3n \u1EE9ng h\u1EA1t nh\xE2n trong l\xF2 ph\u1EA3n \u1EE9ng ho\u1EB7c m\xE1y gia t\u1ED1c"

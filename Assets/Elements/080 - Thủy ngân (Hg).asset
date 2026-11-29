@@ -15,7 +15,7 @@ MonoBehaviour:
   englishName: Mercury
   vietnameseName: "Th\u1EE7y ng\xE2n"
   isColorless: 0
-  isLiquid: 0
+  isLiquid: 1
   molarMass: 200
   color: {r: 0.77254903, g: 0.79607844, b: 0.8156863, a: 1}
   atomicNumber: 80

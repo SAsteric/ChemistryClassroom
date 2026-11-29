@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.972549, g: 0.972549, b: 0.972549, a: 1}
   formula: NaCl
   description: "Mu\u1ED1i \u0103n"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1

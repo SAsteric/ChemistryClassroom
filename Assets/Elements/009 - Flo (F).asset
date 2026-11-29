@@ -21,4 +21,4 @@ MonoBehaviour:
   atomicNumber: 9
   symbol: F
   molecularFormula: F2
-  formationReaction: 
+  formationReaction: "2HF \u2192 H2 + F2 (\u0111i\u1EC7n ph\xE2n)"

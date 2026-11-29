@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: "B\u1EA1c clorua (AgCl)"
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Silver chloride
+  vietnameseName: "B\u1EA1c clorua"
+  isColorless: 0
+  isLiquid: 0
+  molarMass: 143.5
+  color: {r: 0.9764706, g: 0.9764706, b: 0.9764706, a: 1}
+  formula: AgCl
+  description: "K\u1EBFt t\u1EE7a m\xE0u tr\u1EAFng, kh\xF4ng tan trong n\u01B0\u1EDBc v\xE0 axit m\u1EA1nh"
+  composedOf:
+  - substance: {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1

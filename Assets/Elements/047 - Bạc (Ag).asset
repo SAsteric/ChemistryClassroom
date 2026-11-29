@@ -21,4 +21,4 @@ MonoBehaviour:
   atomicNumber: 47
   symbol: Ag
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "2AgNO3 + Cu \u2192 Cu(NO3)2 + 2Ag (ho\u1EB7c tinh luy\u1EC7n qu\u1EB7ng b\u1EA1c)"

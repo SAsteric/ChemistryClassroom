@@ -21,4 +21,4 @@ MonoBehaviour:
   atomicNumber: 27
   symbol: Co
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "CoO + H2 \u2192 Co + H2O"

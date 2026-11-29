@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Molybdenum
   vietnameseName: "Molyp\u0111en"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 95.9
   color: {r: 0.6039216, g: 0.61960787, b: 0.6313726, a: 1}
   atomicNumber: 42
   symbol: Mo
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "MoO3 + 3H2 \u2192 Mo + 3H2O"

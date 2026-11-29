@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: "K\u1EBDm sunfat (ZnSO4)"
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Zinc sulfate
+  vietnameseName: "K\u1EBDm sunfat"
+  isColorless: 0
+  isLiquid: 0
+  molarMass: 161
+  color: {r: 0.9647059, g: 0.9647059, b: 0.9647059, a: 1}
+  formula: ZnSO4
+  description: "Mu\u1ED1i tinh th\u1EC3 kh\xF4ng m\xE0u ho\u1EB7c tr\u1EAFng, tan t\u1ED1t trong n\u01B0\u1EDBc"
+  composedOf:
+  - substance: {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 4

@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Protactinium
   vietnameseName: Protactini
   isColorless: 0
+  isLiquid: 0
+  molarMass: 231
   color: {r: 0.6627451, g: 0.6784314, b: 0.69803923, a: 1}
   atomicNumber: 91
   symbol: Pa
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\xE1ch t\u1EEB qu\u1EB7ng urani ho\u1EB7c b\u1EAFn ph\xE1 Th-230 b\u1EB1ng n\u01A1tron"

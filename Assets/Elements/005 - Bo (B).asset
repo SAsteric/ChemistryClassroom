@@ -21,4 +21,4 @@ MonoBehaviour:
   atomicNumber: 5
   symbol: B
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "B2O3 + 3Mg \u2192 2B + 3MgO"

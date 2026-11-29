@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Astatine
   vietnameseName: Astatin
   isColorless: 0
+  isLiquid: 0
+  molarMass: 210
   color: {r: 0.23137255, g: 0.20784314, b: 0.25882354, a: 1}
   atomicNumber: 85
   symbol: At
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "T\u1ED5ng h\u1EE3p h\u1EA1t nh\xE2n b\u1EB1ng c\xE1ch b\u1EAFn ph\xE1 Bi-209 b\u1EDFi h\u1EA1t alpha"

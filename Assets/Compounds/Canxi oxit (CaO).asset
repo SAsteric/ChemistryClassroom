@@ -20,4 +20,8 @@ MonoBehaviour:
   color: {r: 0.9372549, g: 0.91764706, b: 0.8862745, a: 1}
   formula: CaO
   description: "V\xF4i s\u1ED1ng"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 74f5fe67d9e1715499896e92b23b3a44, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1

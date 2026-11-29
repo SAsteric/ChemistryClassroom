@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Francium
   vietnameseName: Franxi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 223
   color: {r: 0.7607843, g: 0.7764706, b: 0.7921569, a: 1}
   atomicNumber: 87
   symbol: Fr
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Ph\xE2n r\xE3 ph\xF3ng x\u1EA1 t\u1EF1 nhi\xEAn c\u1EE7a Ac-227"

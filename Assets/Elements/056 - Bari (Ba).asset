@@ -16,9 +16,9 @@ MonoBehaviour:
   vietnameseName: Bari
   isColorless: 0
   isLiquid: 0
-  molarMass: 173
+  molarMass: 137
   color: {r: 0.7607843, g: 0.78039217, b: 0.79607844, a: 1}
   atomicNumber: 56
   symbol: Ba
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "BaCl2 \u2192 Ba + Cl2 (\u0111i\u1EC7n ph\xE2n n\xF3ng ch\u1EA3y)"

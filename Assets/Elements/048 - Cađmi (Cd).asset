@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Cadmium
   vietnameseName: "Ca\u0111mi"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 112.4
   color: {r: 0.6862745, g: 0.7137255, b: 0.7372549, a: 1}
   atomicNumber: 48
   symbol: Cd
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "CdO + C \u2192 Cd + CO"

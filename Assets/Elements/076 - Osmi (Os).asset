@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Osmium
   vietnameseName: Osmi
   isColorless: 0
+  isLiquid: 0
+  molarMass: 190.2
   color: {r: 0.6627451, g: 0.72156864, b: 0.7607843, a: 1}
   atomicNumber: 76
   symbol: Os
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Thu t\u1EEB b\xF9n anot trong qu\xE1 tr\xECnh tinh luy\u1EC7n qu\u1EB7ng platin v\xE0 niken"

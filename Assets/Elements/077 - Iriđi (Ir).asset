@@ -15,8 +15,10 @@ MonoBehaviour:
   englishName: Iridium
   vietnameseName: "Iri\u0111i"
   isColorless: 0
+  isLiquid: 0
+  molarMass: 192.2
   color: {r: 0.78039217, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 77
   symbol: Ir
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "Thu t\u1EEB b\xF9n anot trong qu\xE1 tr\xECnh tinh luy\u1EC7n qu\u1EB7ng platin v\xE0 \u0111\u1ED3ng-niken"

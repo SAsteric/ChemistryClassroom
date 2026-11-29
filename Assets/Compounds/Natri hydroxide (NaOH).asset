@@ -19,5 +19,11 @@ MonoBehaviour:
   molarMass: 40
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: NaOH
-  description: 
-  composedOf: []
+  description: "Baz\u01A1 m\u1EA1nh, ch\u1EA5t r\u1EAFn tr\u1EAFng d\u1EC5 h\xFAt \u1EA9m v\xE0 tan t\u1ED1t trong n\u01B0\u1EDBc"
+  composedOf:
+  - substance: {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 1

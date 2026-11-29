@@ -20,4 +20,10 @@ MonoBehaviour:
   color: {r: 0.98039216, g: 0.98039216, b: 0.96862745, a: 1}
   formula: Ca(OH)2
   description: "V\xF4i t\xF4i / n\u01B0\u1EDBc v\xF4i"
-  composedOf: []
+  composedOf:
+  - substance: {fileID: 11400000, guid: 74f5fe67d9e1715499896e92b23b3a44, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 2

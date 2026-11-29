@@ -21,4 +21,4 @@ MonoBehaviour:
   atomicNumber: 4
   symbol: Be
   molecularFormula: 
-  formationReaction: 
+  formationReaction: "BeF2 + Mg \u2192 Be + MgF2"
