@@ -34839,6 +34839,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 320130469}
     m_Modifications:
+    - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: itemName
+      value: C6H8O7
+      objectReference: {fileID: 0}
     - target: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -34887,6 +34891,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bottle_1000ml
       objectReference: {fileID: 0}
+    - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: substanceData
+      value: 
+      objectReference: {fileID: 11400000, guid: 17050a32cd545aa40bc064c602811403, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

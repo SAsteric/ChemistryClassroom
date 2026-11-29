@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
   m_Name: Axit Citric (C6H8O7)
   m_EditorClassIdentifier: Assembly-CSharp::CompoundData
-  englishName: 
-  vietnameseName: 
-  isColorless: 0
+  englishName: Citric Acid
+  vietnameseName: Axit citric (Axit chanh)
+  isColorless: 1
   isLiquid: 0
-  molarMass: 0
-  color: {r: 1, g: 1, b: 1, a: 1}
-  formula: 
-  description: 
+  molarMass: 192.12
+  color: {r: 1, g: 1, b: 1, a: 0.49019608}
+  formula: C6H8O7
+  description: "Axit citric l\xE0 m\u1ED9t axit h\u1EEFu c\u01A1 y\u1EBFu c\xF3 t\u1EF1 nhi\xEAn trong c\xE1c lo\u1EA1i tr\xE1i c\xE2y h\u1ECD cam chanh. \u1EDE nhi\u1EC7t \u0111\u1ED9 ph\xF2ng, ch\u1EA5t n\xE0y t\u1ED3n t\u1EA1i \u1EDF d\u1EA1ng tinh th\u1EC3 m\xE0u tr\u1EAFng, tan t\u1ED1t trong n\u01B0\u1EDBc v\xE0 c\xF3 v\u1ECB chua \u0111\u1EB7c tr\u01B0ng. Trong ph\xF2ng th\xED nghi\u1EC7m v\xE0 c\xF4ng nghi\u1EC7p, axit citric th\u01B0\u1EDDng \u0111\u01B0\u1EE3c d\xF9ng l\xE0m ch\u1EA5t \u0111i\u1EC1u ch\u1EC9nh \u0111\u1ED9 pH, ch\u1EA5t t\u1EA1o m\xF4i tr\u01B0\u1EDDng axit nh\u1EB9 ho\u1EB7c ch\u1EA5t ch\u1ED1ng oxy h\xF3a."
   composedOf: []
