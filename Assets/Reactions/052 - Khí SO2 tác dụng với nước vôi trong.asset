@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "052 - Kh\xED SO2 t\xE1c d\u1EE5ng v\u1EDBi n\u01B0\u1EDBc v\xF4i trong"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: c37acb94213c6ab469eb4b081a0e55a7, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 0f7f531b059209445b7c977119d1ab94, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 25b1f6c44a5f41bfb2c8ec3e4b310e7b, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 1
+  conditions: 0
+  description: "S\u1EE5c kh\xED SO2 v\xE0o n\u01B0\u1EDBc v\xF4i trong t\u1EA1o k\u1EBFt t\u1EE7a tr\u1EAFng canxi sunfit"

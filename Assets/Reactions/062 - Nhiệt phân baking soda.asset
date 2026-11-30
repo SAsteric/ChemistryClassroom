@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "062 - Nhi\u1EC7t ph\xE2n baking soda"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: bd6581ae2c784799bed48dda4af8b35c, type: 2}
+    count: 2
+  products:
+  - substance: {fileID: 11400000, guid: 63b13d9c701f4069a9c92357c3e2d662, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 9cc6ae34bf0e1e2438497c52ec89e464, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 1
+  conditions: 1
+  description: "\u0110un n\xF3ng natri hi\u0111rocacbonat ph\xE2n h\u1EE7y t\u1EA1o s\xF4\u0111a, kh\xED CO2 v\xE0 h\u01A1i n\u01B0\u1EDBc"

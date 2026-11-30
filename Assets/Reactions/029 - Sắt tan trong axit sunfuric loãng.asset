@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "029 - S\u1EAFt tan trong axit sunfuric lo\xE3ng"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 1b2bf0958f48d564dbd3ae8e0c6d2f64, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 1
+  conditions: 0
+  description: "S\u1EAFt tan trong axit sunfuric lo\xE3ng t\u1EA1o mu\u1ED1i s\u1EAFt(II) v\xE0 kh\xED hi\u0111ro"

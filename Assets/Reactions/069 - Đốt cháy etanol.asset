@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "069 - \u0110\u1ED1t ch\xE1y etanol"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 755832090d41405b959e4bb794de9a27, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 3
+  products:
+  - substance: {fileID: 11400000, guid: 9cc6ae34bf0e1e2438497c52ec89e464, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 3
+  conditions: 1
+  description: "\u0110\u1ED1t ch\xE1y r\u01B0\u1EE3u etylic trong oxi t\u1EA1o kh\xED CO2 v\xE0 h\u01A1i n\u01B0\u1EDBc"

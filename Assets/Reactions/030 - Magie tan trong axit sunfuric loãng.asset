@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "030 - Magie tan trong axit sunfuric lo\xE3ng"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 6060d9e544534533ba5947f8bc910260, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 1
+  conditions: 0
+  description: "Magie tan m\u1EA1nh trong axit sunfuric lo\xE3ng sinh kh\xED hi\u0111ro"

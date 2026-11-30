@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "063 - Nhi\u1EC7t ph\xE2n magie hi\u0111roxit"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 1
+  conditions: 1
+  description: "Nung n\xF3ng magie hi\u0111roxit thu \u0111\u01B0\u1EE3c b\u1ED9t tr\u1EAFng magie oxit v\xE0 h\u01A1i n\u01B0\u1EDBc"

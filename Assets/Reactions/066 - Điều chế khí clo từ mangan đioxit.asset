@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "066 - \u0110i\u1EC1u ch\u1EBF kh\xED clo t\u1EEB mangan \u0111ioxit"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 26418279dcd24c7391685a735a0ee7f4, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 8ccf89c6daea9f440b6b89e3d0b7fb65, type: 2}
+    count: 4
+  products:
+  - substance: {fileID: 11400000, guid: 63d90af115fd45279fc421ea748f131c, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 2
+  conditions: 1
+  description: "\u0110un n\xF3ng mangan \u0111ioxit v\u1EDBi axit clohydric \u0111\u1EB7c sinh kh\xED clo v\xE0ng l\u1EE5c"

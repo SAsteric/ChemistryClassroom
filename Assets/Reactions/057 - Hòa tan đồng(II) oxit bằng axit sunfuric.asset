@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "057 - H\xF2a tan \u0111\u1ED3ng(II) oxit b\u1EB1ng axit sunfuric"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 1
+  conditions: 0
+  description: "B\u1ED9t \u0111en \u0111\u1ED3ng(II) oxit tan trong axit sunfuric t\u1EA1o dung d\u1ECBch m\xE0u xanh lam"

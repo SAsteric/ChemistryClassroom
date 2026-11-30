@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "044 - B\u1EA1c nitrat t\xE1c d\u1EE5ng v\u1EDBi axit clohydric"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 4a1e236d3f7d4f278d9efe2367569817, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 8ccf89c6daea9f440b6b89e3d0b7fb65, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: ea07287c4afb4896903a88905040d0f8, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 6b96db1c81ee444296be30227e2b9bae, type: 2}
+    count: 1
+  conditions: 0
+  description: "T\u1EA1o k\u1EBFt t\u1EE7a tr\u1EAFng b\u1EA1c clorua kh\xF4ng tan trong axit"
