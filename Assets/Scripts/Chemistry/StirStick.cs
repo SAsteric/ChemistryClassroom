@@ -7,6 +7,8 @@ public class StirStick : MonoBehaviour
 {
     [Header("Cấu hình khuấy tự động")]
     public Transform centerOfBeaker; // Kéo Empty Object ở tâm miệng cốc vào đây
+
+    [SerializeField] private GameObject StirRod;
     public float stirDuration = 2.5f;  // Thời gian khuấy (giây)
     public float stirRadius = 0.03f;   // Bán kính vòng xoay bên trong cốc
     public float stirSpeed = 8f;       // Tốc độ xoay tròn
@@ -26,6 +28,8 @@ public class StirStick : MonoBehaviour
 
         beakerController = FindAnyObjectByType<BeakerController>();
         centerOfBeaker = beakerController.GetComponentInChildren<Transform>();
+
+        StirRod.SetActive(false);
     }
 
     public void StartStirring()
@@ -37,6 +41,7 @@ public class StirStick : MonoBehaviour
 
     private IEnumerator AutoStirRoutine()
     {
+        StirRod.SetActive(true);
         isStirring = true;
 
         if (condition != null)
@@ -63,5 +68,6 @@ public class StirStick : MonoBehaviour
         transform.position = initialPosition;
         transform.rotation = initialRotation;
         isStirring = false;
+        StirRod.SetActive(false);
     }
 }
