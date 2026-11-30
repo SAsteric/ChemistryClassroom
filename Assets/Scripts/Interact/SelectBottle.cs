@@ -17,7 +17,9 @@ public class SelectBottle : MonoBehaviour
 
     [Header("Định lượng dung dịch và nút")]
 
-    [SerializeField] private TMP_InputField amountInputField;
+    [SerializeField] private InputField amountInputField;
+
+    [SerializeField] private GameObject pipet;
 
     private void Awake()
     {
@@ -30,6 +32,7 @@ public class SelectBottle : MonoBehaviour
         player = FindAnyObjectByType<PlayerController>();
         input = new InputSystem_Actions();
         inventory = FindAnyObjectByType<InventoryManager>();
+        pipet = GameObject.FindGameObjectWithTag("Pipet");
     }
     private void OnEnable()
     {
@@ -138,8 +141,18 @@ public class SelectBottle : MonoBehaviour
             {
                 bottleController = bottle;
                 Debug.Log($"Đã chọn bottle {bottle.name}");
+                Vector3 bottlePos = bottle.transform.position;
+                Vector3 pipetPos = new Vector3(bottlePos.x - 0.02f,bottlePos.y + 0.3f,bottlePos.z - 0.02f);
+                Vector3 pipetRotation = new Vector3(0f, -45f, 120f);
+
+                SetPipetPos(pipetPos, pipetRotation);
             }
         }
+    }
+    public void SetPipetPos(Vector3 pos, Vector3 rotation) 
+    {
+        pipet.transform.position = pos;
+        pipet.transform.eulerAngles = rotation;
     }
     private void ResetSelectBottle()
     {

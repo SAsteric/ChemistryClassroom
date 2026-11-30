@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour
     private bool onCam1 = false;
     private bool onCam2 = false;
     private bool onDisplay = false;
+    [SerializeField] private GameObject pipet;
 
     [Header("Cấu hình chuyển Camera")]
     public float camMoveDuration = 0.5f;
@@ -44,6 +45,7 @@ public class PlayerController : MonoBehaviour
         input = new InputSystem_Actions();
         inventory = FindAnyObjectByType<InventoryManager>();
         blockDisplay = GameObject.FindGameObjectWithTag("BlockDisplay");
+        pipet = GameObject.FindGameObjectWithTag("Pipet");
 
         if (rb != null)
         {

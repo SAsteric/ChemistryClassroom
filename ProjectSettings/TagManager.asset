@@ -8,6 +8,7 @@ TagManager:
   - TableSide1
   - TableSide2
   - BlockDisplay
+  - Pipet
   layers:
   - Default
   - TransparentFX
