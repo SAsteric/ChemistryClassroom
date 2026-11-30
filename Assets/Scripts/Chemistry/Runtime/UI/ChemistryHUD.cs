@@ -838,7 +838,10 @@ private void UpdateIndicator()
     indicatorAlpha = Mathf.MoveTowards(
         indicatorAlpha, (showPickup || showInspect) ? 1f : 0f, Time.unscaledDeltaTime * 8f);
     if (indicatorGroup != null) indicatorGroup.alpha = indicatorAlpha;
-    UpdateHoverOutline(inspectComponent);   // NEW: highlight whatever the crosshair rests on
+    // At the table, bottles use the selection outline only.
+    bool isTableBottle = player != null && player.isOnTable && inspectComponent != null
+        && inspectComponent.GetComponentInParent<BottleController>() != null;
+    UpdateHoverOutline(isTableBottle ? null : inspectComponent);
 }
 
     // Chemistry objects the crosshair can rest on without them being
@@ -1425,8 +1428,8 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
     {
         if (PointerIsOverAnyUi(screenPos)) return;
         if (PickupPopupIsOpen) ClosePickupPopup();
+        if (TablePanelIsOpen) TryTapSelectBottle(screenPos);
         TryTapPickupItem(screenPos);
-        if (TablePanelIsOpen && !outlinedBottle) TryTapSelectBottle(screenPos);
     }
 
     // The scene needs an EventSystem for ANY Button (ours or the team's) to
