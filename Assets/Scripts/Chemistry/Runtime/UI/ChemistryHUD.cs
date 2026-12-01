@@ -426,14 +426,12 @@ private void Start()
         UpdateSideButtons(showSideButtons && onTable && !dormant,
             CanMoveLeft(cam1, cam2, display), CanMoveRight(cam1, cam2, display));
 
-        // The extract/dispense panel is RACK-ONLY: that is where the bottles
-        // sit and where the pipet work happens. The beaker/pipet tables
-        // keep the screen clean (their own table UI owns those views).
-    bool atRack = player != null && player.isOnDisplayRackSide;
-    UpdateTablePanel(onTable && !dormant);   // every seat: table1, table2 AND rack
+        bool atRack = player != null && player.isOnDisplayRackSide;
+        // Show the extract/dispense panel at the display rack and table 1.
+        UpdateTablePanel(onTable && !dormant && cam2 != true);
         // condition buttons where the BEAKER is: any table seat except the
         // display rack (bottom-left corner, opposite the extract widget)
-        UpdateConditionPanel(onTable && !dormant);
+        UpdateConditionPanel(onTable && !dormant && !atRack, stirOnly: cam1 == true);
 
         if (player != null && !player.isOnTable && !player.isOnDisplayRackSide)
         {
@@ -3040,15 +3038,15 @@ private static void WireChildButton(RectTransform parent, string childName,
         rt.SetParent(parent, false);
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
         rt.pivot = new Vector2(0f, 0f);
-        rt.anchoredPosition = new Vector2(20f, 20f);
+        rt.anchoredPosition = new Vector2(20f, 44f);
         float btn = Mathf.Clamp(conditionButtonSize, 40f, 120f);
         float gap = 10f;
         rt.sizeDelta = new Vector2(btn * 3f + gap * 2f, btn);
         conditionPanelRect = rt;
 
-        BuildConditionButton(rt, "BtnHeat", 0f, btn, heatSprite, OnConditionHeatClicked);
-        BuildConditionButton(rt, "BtnElectrolysis", btn + gap, btn, electrolysisSprite, OnConditionElectrolysisClicked);
-        BuildConditionButton(rt, "BtnStir", (btn + gap) * 2f, btn, stirSprite, OnConditionStirClicked);
+        BuildConditionButton(rt, "BtnHeat", btn + gap, btn, heatSprite, OnConditionHeatClicked);
+        BuildConditionButton(rt, "BtnElectrolysis", (btn + gap) * 2f, btn, electrolysisSprite, OnConditionElectrolysisClicked);
+        BuildConditionButton(rt, "BtnStir", 0f, btn, stirSprite, OnConditionStirClicked);
     }
 
     // One square condition icon button. Sprite set = custom image; empty
@@ -3209,10 +3207,19 @@ private static void WireChildButton(RectTransform parent, string childName,
             CallTheirMethod("ConditionController", "SetConditionHeat");
     }
     // ---- visibility: condition buttons show ONLY at the beaker table ----
-    private void UpdateConditionPanel(bool shown)
+    private void UpdateConditionPanel(bool shown, bool stirOnly)
     {
         if (conditionPanelRect == null) return;
         conditionPanelRect.gameObject.SetActive(shown && showConditionButtons);
+        if (!shown || !showConditionButtons) return;
+
+        Transform heatButton = conditionPanelRect.Find("BtnHeat");
+        if (heatButton != null && heatButton.gameObject.activeSelf == stirOnly)
+            heatButton.gameObject.SetActive(!stirOnly);
+
+        Transform electrolysisButton = conditionPanelRect.Find("BtnElectrolysis");
+        if (electrolysisButton != null && electrolysisButton.gameObject.activeSelf == stirOnly)
+            electrolysisButton.gameObject.SetActive(!stirOnly);
     }
 
     private void BuildSideSwitch(Transform parent)
