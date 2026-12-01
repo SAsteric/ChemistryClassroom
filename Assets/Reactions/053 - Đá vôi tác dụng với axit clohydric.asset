@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "053 - \u0110\xE1 v\xF4i t\xE1c d\u1EE5ng v\u1EDBi axit clohydric"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 89f33bf6a6b17394aa34125775116e42, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 8ccf89c6daea9f440b6b89e3d0b7fb65, type: 2}
+    count: 2
+  products:
+  - substance: {fileID: 11400000, guid: 94ecde30a7bf4f178f36e61bf8afa45c, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 9cc6ae34bf0e1e2438497c52ec89e464, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 1
+  conditions: 0
+  description: "\u0110\xE1 v\xF4i tan trong axit clohydric v\xE0 s\u1EE7i b\u1ECDt kh\xED CO2"

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "031 - \u0110\u1ED3ng t\xE1c d\u1EE5ng v\u1EDBi axit nitric \u0111\u1EB7c"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 6b96db1c81ee444296be30227e2b9bae, type: 2}
+    count: 4
+  products:
+  - substance: {fileID: 11400000, guid: e3a736b82f694acb9a6b1fc519daf55a, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 367f2376cdee427c8333bbe30460211b, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 2
+  conditions: 0
+  description: "\u0110\u1ED3ng tan trong axit nitric \u0111\u1EB7c t\u1EA1o dung d\u1ECBch xanh lam v\xE0 kh\xED NO2 m\xE0u n\xE2u \u0111\u1ECF"

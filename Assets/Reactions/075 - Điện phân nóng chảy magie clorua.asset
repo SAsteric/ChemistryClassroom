@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "075 - \u0110i\u1EC7n ph\xE2n n\xF3ng ch\u1EA3y magie clorua"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: e2a9ba7dfee24ba4a099bc7c617d0b76, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1
+  conditions: 3
+  description: "\u0110i\u1EC7n ph\xE2n n\xF3ng ch\u1EA3y magie clorua \u0111i\u1EC1u ch\u1EBF kim lo\u1EA1i magie v\xE0 kh\xED clo"

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: "043 - Nh\u1EADn bi\u1EBFt ion clorua b\u1EB1ng b\u1EA1c nitrat"
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 4a1e236d3f7d4f278d9efe2367569817, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: a45e0af9f7bc416479174cbf5a47475f, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: ea07287c4afb4896903a88905040d0f8, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 606d6cf763fd4013960cb6f17139686a, type: 2}
+    count: 1
+  conditions: 0
+  description: "Ph\u1EA3n \u1EE9ng trao \u0111\u1ED5i t\u1EA1o k\u1EBFt t\u1EE7a tr\u1EAFng b\u1EA1c clorua"
