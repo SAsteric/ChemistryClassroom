@@ -98,8 +98,7 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
         
-        if (!isOnTable) { ProcessLook(lookInput); }
-        WhatItemSee();
+        if (!isOnTable) { ProcessLook(lookInput);}
     }
 
     private void FixedUpdate()
@@ -134,34 +133,6 @@ public class PlayerController : MonoBehaviour
         cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
         transform.Rotate(Vector3.up * mouseX);
-    }
-
-    private void WhatItemSee()
-    {
-        if (cam == null) return;
-
-        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit, 3f))
-        {
-            PickupItem itemToPick = hit.collider.GetComponent<PickupItem>();
-            if (itemToPick != null)
-            {
-                if (inventory != null && inventory.itemNameText != null)
-                {
-                    inventory.itemNameText.text = itemToPick.itemName;
-                }
-            }
-            else
-            {
-                ClearItemName();
-            }
-        }
-        else
-        {
-            ClearItemName();
-        }
     }
     private void OnInteract(InputAction.CallbackContext context)
     {
@@ -209,17 +180,6 @@ public class PlayerController : MonoBehaviour
                 EnterTableMode();
                 SwitchToCamTable2();
             }
-            else
-            {
-                Debug.Log("Da ban nhung ko dinh table");
-            }
-        }
-    }
-    private void ClearItemName()
-    {
-        if (inventory != null && inventory.itemNameText != null)
-        {
-            inventory.itemNameText.text = "";
         }
     }
     private void EnterTableMode()
