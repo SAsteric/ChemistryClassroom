@@ -304,26 +304,3 @@ public static class ElectrolysisDemoSetup
         return system;
     }
 }
-
-[CustomEditor(typeof(ElectrolysisVisual))]
-public sealed class ElectrolysisVisualInspector : Editor
-{
-    public override void OnInspectorGUI()
-    {
-        DrawDefaultInspector();
-        EditorGUILayout.Space();
-        if (!Application.isPlaying)
-            EditorGUILayout.HelpBox("Enter Play Mode and use the Scene view to preview the machine.", MessageType.Info);
-
-        var visual = (ElectrolysisVisual)target;
-        using (new EditorGUI.DisabledScope(!Application.isPlaying))
-        {
-            if (GUILayout.Button("Bubbles and power")) visual.DemoBubbles();
-            if (GUILayout.Button("Liquid color and levels")) visual.DemoLiquid();
-            if (GUILayout.Button("Deposit, corrosion and crystals")) visual.DemoElectrodes();
-            if (GUILayout.Button("Precipitate and gas")) visual.DemoParticles();
-            if (GUILayout.Button("Stop")) visual.DemoStop();
-            if (GUILayout.Button("Reset")) visual.DemoReset();
-        }
-    }
-}

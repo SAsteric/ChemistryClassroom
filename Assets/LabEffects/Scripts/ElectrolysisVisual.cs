@@ -62,78 +62,34 @@ public sealed class ElectrolysisVisual : MonoBehaviour
 
     public void SetBubbles(Pole pole, float intensity) => particles.SetBubbles(pole, intensity);
     public void SetSurfaceEffects(Pole pole, float intensity) => particles.SetSurfaceEffects(pole, intensity);
-    public void SetGasRelease(Pole pole, Color color, float intensity) => particles.SetGasRelease(pole, color, intensity);
-    public void SetPrecipitate(Color color, float intensity, float settlingSpeed) =>
-        particles.SetPrecipitate(color, intensity, settlingSpeed);
-    public void SetLiquidColor(Color color, float duration) => liquid.SetLiquidColor(color, duration);
-    public void SpreadLiquidColor(Pole pole, Color color, float duration) => liquid.SpreadLiquidColor(pole, color, duration);
+    public void SetGasRelease(Pole pole, SubstanceData substance, float intensity) =>
+    particles.SetGasRelease(pole, ResolveSubstanceColor(substance, new Color(0.8f, 0.72f, 0.35f, 0.55f)), intensity);
+
+    public void SetPrecipitate(SubstanceData substance, float intensity, float settlingSpeed) =>
+        particles.SetPrecipitate(ResolveSubstanceColor(substance, new Color(0.85f, 0.6f, 0.27f)), intensity, settlingSpeed);
+
+    public void SetLiquidColor(SubstanceData substance, float duration) =>
+        liquid.SetLiquidColor(ResolveSubstanceColor(substance, Color.white), duration);
+
+    public void SpreadLiquidColor(Pole pole, SubstanceData substance, float duration) =>
+        liquid.SpreadLiquidColor(pole, ResolveSubstanceColor(substance, Color.white), duration);
     public void SetLiquidLevels(float cathodeLevel, float anodeLevel) => liquid.SetLevels(cathodeLevel, anodeLevel);
     public void SetMetalDeposit(Pole pole, float amount) => electrodes.SetMetalDeposit(pole, amount);
     public void SetElectrodeCorrosion(Pole pole, float amount) => electrodes.SetElectrodeCorrosion(pole, amount);
     public void SetCrystalGrowth(Pole pole, float amount) => electrodes.SetCrystalGrowth(pole, amount);
+    private static Color ResolveSubstanceColor(SubstanceData substance, Color fallback)
+    {
+        if (substance == null)
+            return fallback;
 
+        if (substance.isColorless)
+            return new Color(1f, 1f, 1f, 0.15f);
+
+        return substance.color;
+    }
     public void SetPowerDisplay(bool isOn, float voltage)
     {
         powerLight.enabled = isOn;
         voltageDisplay.text = isOn ? $"{Mathf.Max(0, voltage):0.0} V" : string.Empty;
-    }
-
-    [ContextMenu("Demo/Bubbles and power")]
-    public void DemoBubbles()
-    {
-        if (Application.isPlaying)
-        {
-            ResetVisuals();
-            Play(demo);
-        }
-    }
-
-    [ContextMenu("Demo/Liquid color and levels")]
-    public void DemoLiquid()
-    {
-        if (!Application.isPlaying)
-            return;
-
-        DemoBubbles();
-        SetLiquidColor(new Color(0.55f, 0.8f, 0.95f), 5);
-        SpreadLiquidColor(Pole.Anode, new Color(0.9f, 0.3f, 0.65f), 8);
-        SetLiquidLevels(0.35f, 0.65f);
-    }
-
-    [ContextMenu("Demo/Deposit corrosion and crystals")]
-    public void DemoElectrodes()
-    {
-        if (!Application.isPlaying)
-            return;
-
-        DemoBubbles();
-        SetMetalDeposit(Pole.Cathode, 0.75f);
-        SetElectrodeCorrosion(Pole.Anode, 0.65f);
-        SetCrystalGrowth(Pole.Cathode, 1);
-    }
-
-    [ContextMenu("Demo/Precipitate and gas")]
-    public void DemoParticles()
-    {
-        if (!Application.isPlaying)
-            return;
-
-        DemoBubbles();
-        SetPrecipitate(new Color(0.85f, 0.6f, 0.27f), 0.6f, 1);
-        SetGasRelease(Pole.Anode, new Color(0.8f, 0.72f, 0.35f, 0.55f), 0.7f);
-    }
-
-    [ContextMenu("Demo/Stop")]
-    public void DemoStop()
-    {
-        if (Application.isPlaying)
-            Stop();
-    }
-
-    [ContextMenu("Demo/Reset")]
-    public void DemoReset()
-    {
-        if (Application.isPlaying)
-            ResetVisuals();
     }
 }
