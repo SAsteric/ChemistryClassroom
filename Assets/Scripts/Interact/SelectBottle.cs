@@ -144,8 +144,8 @@ public class SelectBottle : MonoBehaviour
                 Vector3 bottlePos = bottle.transform.position;
                 Vector3 pipetPos = new Vector3(bottlePos.x - 0.02f,bottlePos.y + 0.3f,bottlePos.z - 0.02f);
                 Vector3 pipetRotation = new Vector3(0f, -45f, 120f);
-
-                SetPipetPos(pipetPos, pipetRotation);
+                if(player.isOnDisplayRackSide)
+                    SetPipetPos(pipetPos, pipetRotation);
             }
         }
     }

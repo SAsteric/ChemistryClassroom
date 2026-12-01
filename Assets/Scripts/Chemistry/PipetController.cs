@@ -16,7 +16,6 @@ public class PipetController : MonoBehaviour
     [SerializeField] private Renderer pipetteLiquidRenderer;
     [SerializeField] private Transform pipetteLiquidTransform;
 
-
     /// <summary>
     /// Hút dung dịch từ Chai (Bottle)
     /// </summary>

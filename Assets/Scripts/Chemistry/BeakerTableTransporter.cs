@@ -85,6 +85,7 @@ public class BeakerTableTransporter : MonoBehaviour
         // Nếu chưa có điểm nhìn riêng thì lấy luôn điểm đặt làm điểm nhìn
         if (tableFocusPoint == null) tableFocusPoint = transportTarget;
 
+
         CaptureHome();
     }
 
