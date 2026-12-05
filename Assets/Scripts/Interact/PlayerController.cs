@@ -30,8 +30,8 @@ public class PlayerController : MonoBehaviour
     public bool isOnDisplayRackSide = false;
 
     //Lưu trạng thái camera
-    private bool onCam1 = false;
-    private bool onCam2 = false;
+    public bool onCam1 = false;
+    public bool onCam2 = false;
     private bool onDisplay = false;
     [SerializeField] private GameObject pipet;
 
