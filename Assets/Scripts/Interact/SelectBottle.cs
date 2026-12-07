@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -14,6 +15,8 @@ public class SelectBottle : MonoBehaviour
     private Camera cam;
 
     private InputSystem_Actions input;
+
+    private bool wasOnTable;   // FIX: edge detection for leaving the table
 
     [Header("Định lượng dung dịch và nút")]
 
@@ -39,13 +42,42 @@ public class SelectBottle : MonoBehaviour
         input.Enable();
         input.Player.Attack.performed += OnSelectBottle;
         input.Player.Take.performed += OnGetBottle;
+        wasOnTable = player != null && player.isOnTable;
     }
     private void OnDisable()
     {
-        input.Player.Attack.performed += OnSelectBottle;
+        // FIX: this line was "+=" - every enable/disable cycle added ANOTHER
+        // copy of the handler, so one click could fire the selection several
+        // times after a few toggles.
+        input.Player.Attack.performed -= OnSelectBottle;
         input.Player.Take.performed -= OnGetBottle;
         input.Disable();
     }
+
+    private void Update()
+    {
+        // FIX: the old script never cleared its selection. Once a bottle was
+        // clicked it stayed "selected" forever - the Take key still picked
+        // it up minutes later and the pipet stayed parked on it. Leaving the
+        // table now releases the selection.
+        if (player == null) return;
+        bool onTable = player.isOnTable;
+        if (!onTable && wasOnTable && bottleController != null)
+        {
+            ResetSelectBottle();
+            Debug.Log("Đã rời bàn pha chế - bỏ chọn bottle.");
+        }
+        wasOnTable = onTable;
+    }
+
+    // Clicks that land on ANY UI (the HUD, the team's panels) must not
+    // raycast through the buttons into the world and select a bottle that
+    // sits behind the interface.
+    private bool PointerOverUi()
+    {
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+    }
+
     private void OnSelectBottle(InputAction.CallbackContext context)
     {
         if (player.isOnTable)
@@ -58,46 +90,73 @@ public class SelectBottle : MonoBehaviour
     }
     public void OnSuckButtonClicked()
     {
+        // FIX: guards - the old code passed a null bottle / a missing pipet
+        // straight into PipetController and crashed or silently did nothing.
+        if (bottleController == null)
+        {
+            Debug.Log("Chưa chọn chai để hút!");
+            return;
+        }
+        if (pipetController == null)
+            pipetController = FindAnyObjectByType<PipetController>(FindObjectsInactive.Include);
+        if (pipetController == null)
+        {
+            Debug.LogError("Không tìm thấy PipetController!");
+            return;
+        }
+
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
 
-        // Nếu người chơi để trống ô nhập -> dùng giá trị mặc định
+        float amount;
         if (string.IsNullOrEmpty(inputText))
         {
-            ExecuteSuckFromBottle(bottleController, pipetController.defaultSuckAmount);
+            // Nếu người chơi để trống ô nhập -> dùng giá trị mặc định của Pipet
+            amount = pipetController.defaultSuckAmount;
         }
-        if (inputText != null)
-        {
-            float.TryParse(inputText, out float amount);
-            if (amount > 0)
-            {
-                ExecuteSuckFromBottle(bottleController, amount);
-            }
-        }
-        else
+        else if (!float.TryParse(inputText, out amount) || amount <= 0f)
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
+            return;
         }
+
+        ExecuteSuckFromBottle(bottleController, amount);
     }
     public void OnDispenseButtonClicked()
     {
-        string inputText = amountInputField.text.Trim();
-        if (float.TryParse(inputText, out float amount))
+        if (pipetController == null)
+            pipetController = FindAnyObjectByType<PipetController>(FindObjectsInactive.Include);
+        if (pipetController == null)
         {
-            if (amount > 0)
-            {
-                if (amountInputField != null)
-                    ExecuteDispenseToBeaker(beakerController, amount);
-            }
-            else if (amount == 0)
-            {
-                if (amountInputField != null)
-                    ExecuteDispenseToBeaker(beakerController, pipetController.defaultSuckAmount);
-            }
+            Debug.LogError("Không tìm thấy PipetController!");
+            return;
         }
-        else
+        if (beakerController == null)
+            beakerController = FindAnyObjectByType<BeakerController>(FindObjectsInactive.Include);
+        if (beakerController == null)
+        {
+            Debug.LogError("Không tìm thấy BeakerController!");
+            return;
+        }
+
+        string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
+
+        float amount;
+        if (string.IsNullOrEmpty(inputText))
+        {
+            amount = pipetController.defaultSuckAmount;
+        }
+        else if (!float.TryParse(inputText, out amount))
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
+            return;
         }
+        else if (amount <= 0f)
+        {
+            // 0 hoặc số âm -> dùng giá trị mặc định, giống hành vi cũ
+            amount = pipetController.defaultSuckAmount;
+        }
+
+        ExecuteDispenseToBeaker(beakerController, amount);
     }
 
     /// <summary>
@@ -114,13 +173,14 @@ public class SelectBottle : MonoBehaviour
     /// <summary>
     /// Hàm điều phối bơm dung dịch từ Pipet truyền sang Beaker
     /// </summary>
-    private void ExecuteDispenseToBeaker(BeakerController beakerController, float amount)
+    private void ExecuteDispenseToBeaker(BeakerController beaker, float amount)
     {
-        pipetController.DispenseToBeaker(beakerController, amount);
+        pipetController.DispenseToBeaker(beaker, amount);
 
         Debug.Log($"Đã bơm {amount}ml từ ống bơm vào bình pha chế.");
 
-        amountInputField.text = "";
+        if (amountInputField != null)
+            amountInputField.text = "";
     }
     /// <summary>
     /// Chọn bottle theo hướng chuột
@@ -128,6 +188,7 @@ public class SelectBottle : MonoBehaviour
     private void SelectInfront()
     {
         if (Mouse.current == null) return;
+        if (PointerOverUi()) return;   // FIX: a click on a UI button is not a world click
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(mousePosition);
@@ -147,6 +208,17 @@ public class SelectBottle : MonoBehaviour
 
                 SetPipetPos(pipetPos, pipetRotation);
             }
+            else
+            {
+                // FIX: clicked something that is not a bottle -> release the
+                // old selection instead of silently keeping it forever
+                if (bottleController != null) ResetSelectBottle();
+            }
+        }
+        else
+        {
+            // FIX: clicked empty space -> release the old selection
+            if (bottleController != null) ResetSelectBottle();
         }
     }
     public void SetPipetPos(Vector3 pos, Vector3 rotation) 
@@ -163,6 +235,14 @@ public class SelectBottle : MonoBehaviour
     /// </summary>
     public void PickUp() 
     {
+        // FIX: null guard (public method - callers other than OnGetBottle
+        // could arrive here without a selection)
+        if (bottleController == null)
+        {
+            Debug.Log("Chưa chọn vật phẩm cần lấy!");
+            return;
+        }
+
         PickupItem itemToPick = bottleController.GetComponent<PickupItem>();
         if (itemToPick != null) 
         { 

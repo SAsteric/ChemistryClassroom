@@ -33473,8 +33473,8 @@ Transform:
   m_GameObject: {fileID: 578971501}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0453, z: 0}
-  m_LocalScale: {x: 0.01, y: 0.1, z: 0.01}
+  m_LocalPosition: {x: 0, y: 0.06854, z: 0}
+  m_LocalScale: {x: 0.01, y: 0.076763, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1661577475}
@@ -126708,12 +126708,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d184637fde0724a84ae8f9a7483c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChemistryHUD
+  outlineWidth: 0.04
+  outlineColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
   cardHoldTime: 3.5
   showKeyHints: 1
   accentColor: {r: 0.3, g: 0.88, b: 0.8, a: 1}
   dangerColor: {r: 0.92, g: 0.32, b: 0.24, a: 1}
   deviceMode: 0
-  hideLegacyInventoryUi: 1
+  hideLegacyInventoryUi: 0
   legacyUiToHide: []
   canvasSortOrder: 500
   slotSprite: {fileID: 0}
@@ -126738,6 +126740,8 @@ MonoBehaviour:
   hideAtLabTable: 0
   pcKeyHints: LMB  Pick up      1 / 2 / 3  Equip      Q  Drop
   showSideButtons: 1
+  crosshair: {fileID: 976877239}
+  hideCrosshairAtTable: 1
   canvas: {fileID: 212719029}
   root: {fileID: 1376227675}
   rootGroup: {fileID: 1376227674}
@@ -126807,8 +126811,6 @@ MonoBehaviour:
   arrowRightRect: {fileID: 1140561781}
   arrowLeftImage: {fileID: 2039699220}
   arrowRightImage: {fileID: 430879549}
-  outlineWidth: 0.04
-  outlineColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
 --- !u!4 &2090981211
 Transform:
   m_ObjectHideFlags: 0
