@@ -69,10 +69,6 @@ public class BeakerPosOnTable : MonoBehaviour
             {
                 player.StartMoveCamera(MatCamPos2, MatCamRot2);
             }
-            else
-            {
-                Debug.Log("Ko ban dinh Mat");
-            }
         }
     }
     public void MoveBeakerTo(Vector3 pos)

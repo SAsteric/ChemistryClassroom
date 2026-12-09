@@ -19,6 +19,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     public GameObject blockDisplay;
     private BeakerPosOnTable BeakerPos;
+    private PipetController pipetController;
+    private bool readyToDispense;
+    private SelectBottle selected;
     [Header("Table Cam Setting")]
     public Vector3 tablePosition1;
     public Vector3 tableRotation1;
@@ -46,8 +49,9 @@ public class PlayerController : MonoBehaviour
         inventory = FindAnyObjectByType<InventoryManager>();
         blockDisplay = GameObject.FindGameObjectWithTag("BlockDisplay");
         pipet = GameObject.FindGameObjectWithTag("Pipet");
+        pipetController = FindAnyObjectByType<PipetController>();
         BeakerPos = FindAnyObjectByType<BeakerPosOnTable>();
-
+        selected = FindAnyObjectByType<SelectBottle>();
         if (rb != null)
         {
             rb.freezeRotation = true;
@@ -215,6 +219,7 @@ public class PlayerController : MonoBehaviour
 
         StartMoveCamera(tablePosition1, tableRotation1);
         BeakerPos.MoveBeakerTo(BeakerPos.MatPos1);
+        pipetPlace();
     }
 
     public void SwitchToCamTable2()
@@ -272,5 +277,27 @@ public class PlayerController : MonoBehaviour
     private void ResetStateCamera()
     {
         onCam1 = false; onCam2 = false; onDisplay = false;
+    }
+
+    private void pipetPlace()
+    {
+        readyToDispense = pipetController.heldVolumeMl > 0;
+        if (!readyToDispense)
+        {
+            Vector3 pos = new Vector3(-3.55f,1.197f,9.8615f);
+            Vector3 rot = new Vector3(0, -90, -19.058f);
+            selected.SetPipetPos(pos, rot);
+        }
+        else
+        {
+            BeakerController beakerController = FindAnyObjectByType<BeakerController>();
+            GameObject beaker = beakerController != null ? beakerController.gameObject : null;
+
+
+            Vector3 temp = beaker.gameObject.transform.position;
+            Vector3 pos = new Vector3(temp.x-0.03f, temp.y + 0.2f, temp.z);
+            Vector3 rot = new Vector3(0f, -45f, 120f);
+            selected.SetPipetPos(pos, rot);
+        }
     }
 }

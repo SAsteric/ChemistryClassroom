@@ -84,32 +84,32 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayLiqidSound()
     {
-        if (!SFXIsEnable) return;
+        if (!SFXIsEnable || putLiquidInClip == null) return;
         SFXAudioSource.PlayOneShot(putLiquidInClip);
     }
     public void PlaceItemSound()
     {
-        if (!SFXIsEnable) return;
+        if (!SFXIsEnable || placeItemClip == null) return;
         SFXAudioSource.PlayOneShot(placeItemClip);
     }
     public void BurnSound()
     {
-        if (!SFXIsEnable) return;
+        if (!SFXIsEnable || burnSoundClip == null) return;
         SFXAudioSource.PlayOneShot(burnSoundClip);
     }
     public void PlayMixSound()
     {
-        if (!SFXIsEnable) return;
+        if (!SFXIsEnable || completeMixClip == null) return;
         SFXAudioSource.PlayOneShot(completeMixClip);
     }
     public void NewItemFound()
     {
-        if (!SFXIsEnable) return;
+        if (!SFXIsEnable || newItemFoundClip == null) return;
         SFXAudioSource.PlayOneShot(newItemFoundClip);
     }
     public void ButtonClick()
     {
-        if (!SFXIsEnable) return;
+        if (!SFXIsEnable || btnClick == null) return;
         SFXAudioSource.PlayOneShot(btnClick);
     }
 

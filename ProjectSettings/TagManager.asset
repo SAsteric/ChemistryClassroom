@@ -9,6 +9,8 @@ TagManager:
   - TableSide2
   - BlockDisplay
   - Pipet
+  - HeatLamp
+  - ElectrolysisMachine
   layers:
   - Default
   - TransparentFX

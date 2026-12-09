@@ -166,7 +166,6 @@ public class SelectBottle : MonoBehaviour
     {
         pipetController.SuckFromBottle(bottle, amount);
 
-        Debug.Log($"Đã hút {amount}ml từ bình vào ống bơm.");
         if (amountInputField != null)
             amountInputField.text = "";
     }
@@ -248,6 +247,9 @@ public class SelectBottle : MonoBehaviour
         { 
             inventory.AddItem(itemToPick);
             ResetSelectBottle();
+            Vector3 pos = new Vector3(-3.55f, 1.197f, 9.8615f);
+            Vector3 rot = new Vector3(0, -90, -19.058f);
+            SetPipetPos(pos, rot);
             return;
         }
         Debug.Log("Chưa chọn vật phẩm cần lấy!");

@@ -9,13 +9,17 @@ public class PipetController : MonoBehaviour
 
     [Header("Trạng thái hiện tại (Read Only)")]
     [SerializeField] private SubstanceData heldSubstance;       // Chất lỏng đang giữ trong Pipet
-    [SerializeField] private float heldVolumeMl = 0f;            // Thể tích đang giữ (ml)
+    [SerializeField] public float heldVolumeMl = 0f;            // Thể tích đang giữ (ml)
     [SerializeField] public float defaultSuckAmount = 1f;
 
     [Header("Visuals")]
     [SerializeField] private Renderer pipetteLiquidRenderer;
     [SerializeField] private Transform pipetteLiquidTransform;
-
+    private SelectBottle selected;
+    private void Awake()
+    {
+        selected = FindAnyObjectByType<SelectBottle>();
+    }
     /// <summary>
     /// Hút dung dịch từ Chai (Bottle)
     /// </summary>
@@ -85,6 +89,9 @@ public class PipetController : MonoBehaviour
         heldSubstance = null;
         heldVolumeMl = 0f;
         UpdateVisuals();
+        Vector3 pos = new Vector3(-3.55f, 1.197f, 9.8615f);
+        Vector3 rot = new Vector3(0, -90, -19.058f);
+        selected.SetPipetPos(pos, rot);
     }
 
     private void UpdateVisuals()
