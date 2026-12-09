@@ -9236,6 +9236,8 @@ MonoBehaviour:
   displayRotation: {x: 0, y: 130, z: 0}
   isOnTable: 0
   isOnDisplayRackSide: 0
+  onCam1: 0
+  onCam2: 0
   pipet: {fileID: 0}
   camMoveDuration: 0.5
 --- !u!136 &150068119
@@ -23266,37 +23268,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1980630129496618439, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
   m_PrefabInstance: {fileID: 395106995}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &400771063
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 400771064}
-  m_Layer: 0
-  m_Name: Table_FocusPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &400771064
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 400771063}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1627584833}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!213 &400783347
 Sprite:
   serializedVersion: 2
@@ -33421,8 +33392,8 @@ Transform:
   m_GameObject: {fileID: 578971501}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0453, z: 0}
-  m_LocalScale: {x: 0.01, y: 0.1, z: 0.01}
+  m_LocalPosition: {x: 0, y: 0.06854, z: 0}
+  m_LocalScale: {x: 0.01, y: 0.076763, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1661577475}
@@ -67974,23 +67945,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c50aa4e5748ced4468fadeefa7fad320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeakerTableTransporter
-  beaker: {fileID: 0}
-  transportTarget: {fileID: 1259829318}
-  tableFocusPoint: {fileID: 400771064}
-  viewCamera: {fileID: 0}
-  viewAngleThreshold: 25
-  maxDistance: 0
-  holdTime: 0.3
-  returnWhenLookAway: 0
-  skipWhenHeld: 1
+  playerController: {fileID: 150068118}
+  beakerDemo: {fileID: 0}
+  tableDropAnchor: {fileID: 1259829318}
+  spiritLampStand: {fileID: 0}
+  heatLamp: {fileID: 0}
+  beakerController: {fileID: 0}
+  inventory: {fileID: 0}
+  animateMove: 1
   moveDuration: 0
-  arcHeight: 0.3
-  onTransported:
-    m_PersistentCalls:
-      m_Calls: []
-  onReturned:
-    m_PersistentCalls:
-      m_Calls: []
+  parentToTable: 1
+  restoreWhenLeaving: 0
+  transportOnlyOnce: 0
 --- !u!1 &1099064779
 GameObject:
   m_ObjectHideFlags: 0
@@ -101203,7 +101169,6 @@ Transform:
   - {fileID: 490169689}
   - {fileID: 566908676}
   - {fileID: 1863159317}
-  - {fileID: 400771064}
   m_Father: {fileID: 1877055009}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!65 &1627584834
@@ -126895,12 +126860,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d184637fde0724a84ae8f9a7483c90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChemistryHUD
+  outlineWidth: 0.04
+  outlineColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
   cardHoldTime: 3.5
   showKeyHints: 1
   accentColor: {r: 0.3, g: 0.88, b: 0.8, a: 1}
   dangerColor: {r: 0.92, g: 0.32, b: 0.24, a: 1}
   deviceMode: 0
-  hideLegacyInventoryUi: 1
+  hideLegacyInventoryUi: 0
   legacyUiToHide: []
   canvasSortOrder: 500
   slotSprite: {fileID: 0}
@@ -126925,6 +126892,8 @@ MonoBehaviour:
   hideAtLabTable: 0
   pcKeyHints: LMB  Pick up      1 / 2 / 3  Equip      Q  Drop
   showSideButtons: 1
+  crosshair: {fileID: 976877239}
+  hideCrosshairAtTable: 1
   canvas: {fileID: 212719029}
   root: {fileID: 1376227675}
   rootGroup: {fileID: 1376227674}
@@ -126994,8 +126963,6 @@ MonoBehaviour:
   arrowRightRect: {fileID: 1140561781}
   arrowLeftImage: {fileID: 2039699220}
   arrowRightImage: {fileID: 430879549}
-  outlineWidth: 0.04
-  outlineColor: {r: 0.35, g: 0.95, b: 0.55, a: 1}
 --- !u!4 &2090981211
 Transform:
   m_ObjectHideFlags: 0
