@@ -13,6 +13,7 @@ public class PlayerInteract : MonoBehaviour
 
     void Awake()
     {
+        player = FindAnyObjectByType<PlayerController>();
         input = new InputSystem_Actions();
         cam = GetComponent<Camera>();
         if (cam == null)
@@ -22,7 +23,6 @@ public class PlayerInteract : MonoBehaviour
     }
     private void Start()
     {
-        player = FindAnyObjectByType<PlayerController>();
         if (inventoryManager == null)
         {
             inventoryManager = FindAnyObjectByType<InventoryManager>();
@@ -31,7 +31,8 @@ public class PlayerInteract : MonoBehaviour
     void OnEnable()
     {
         input.Enable();
-        input.Player.Attack.performed += OnAttackPerformed;
+        if(!player.isOnTable)
+            input.Player.Attack.performed += OnAttackPerformed;
     }
 
     void OnDisable()

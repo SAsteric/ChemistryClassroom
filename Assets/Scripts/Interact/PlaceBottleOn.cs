@@ -15,7 +15,7 @@ public class PlaceBottleOn : MonoBehaviour
     public PosOnTable[] ListPos = new PosOnTable[8];
 
     [Header("Cấu hình kiểm tra")]
-    public LayerMask bottleLayer; // Nhớ chọn Layer của các chai rượu trên Inspector
+    public LayerMask bottleLayer;
     public float checkRadius = 0.08f;
 
     [Header("References")]

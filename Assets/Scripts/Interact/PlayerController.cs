@@ -18,7 +18,7 @@ public class PlayerController : MonoBehaviour
     private InputSystem_Actions input;
     private Rigidbody rb;
     public GameObject blockDisplay;
-
+    private BeakerPosOnTable BeakerPos;
     [Header("Table Cam Setting")]
     public Vector3 tablePosition1;
     public Vector3 tableRotation1;
@@ -46,6 +46,7 @@ public class PlayerController : MonoBehaviour
         inventory = FindAnyObjectByType<InventoryManager>();
         blockDisplay = GameObject.FindGameObjectWithTag("BlockDisplay");
         pipet = GameObject.FindGameObjectWithTag("Pipet");
+        BeakerPos = FindAnyObjectByType<BeakerPosOnTable>();
 
         if (rb != null)
         {
@@ -213,6 +214,7 @@ public class PlayerController : MonoBehaviour
         onCam1 = true;
 
         StartMoveCamera(tablePosition1, tableRotation1);
+        BeakerPos.MoveBeakerTo(BeakerPos.MatPos1);
     }
 
     public void SwitchToCamTable2()
@@ -222,6 +224,7 @@ public class PlayerController : MonoBehaviour
         onCam2 = true;
 
         StartMoveCamera(tablePosition2, tableRotation2);
+        BeakerPos.MoveBeakerTo(BeakerPos.MatPos2);
     }
 
     public void SwitchToCamDisplayStand()
