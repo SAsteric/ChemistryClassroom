@@ -62,12 +62,14 @@ public class BeakerPosOnTable : MonoBehaviour
         {
             if (hit.collider.CompareTag("HeatLamp"))
             {
-                player.StartMoveCamera(MatCamPos1, MatCamRot1);
+                // SwitchToEquipmentView (not StartMoveCamera) so the camera
+                // state flags update: the LEFT arrow then returns to cam2.
+                player.SwitchToEquipmentView(MatCamPos1, MatCamRot1);
                 MoveBeakerTo(HeatPos);
             }
             else if (hit.collider.CompareTag("ElectrolysisMachine"))
             {
-                player.StartMoveCamera(MatCamPos2, MatCamRot2);
+                player.SwitchToEquipmentView(MatCamPos2, MatCamRot2);
             }
         }
     }

@@ -26,12 +26,18 @@ public partial class ChemistryHUD : MonoBehaviour
         // Same call the 1/2/3 keys make. Tapping the already-equipped slot
         // unequips it (their code toggles).
         inventory.EquipItem(index);
+        // equipping is another action: every selection highlight ends
+        // (only HÚT / BƠM keep one alive)
+        ClearBottleSelection();
+        ClearBeakerSelection();
     }
 
     private void DropFromHand()
     {
         if (inventory == null) return;
         inventory.DropCurrentItem();
+        ClearBottleSelection();   // another action: the highlight ends
+        ClearBeakerSelection();
     }
 
 // ---- onClick re-wiring ----
@@ -55,6 +61,8 @@ private void WireAllButtons()
     WireButton(arrowRightRect, delegate { OnSideArrowClicked(false); });
     WireButton(suckRect, OnSuckClicked);
     WireButton(pourRect, OnPourClicked);
+    WireButton(takeRect, OnTakeBottleClicked);
+    WireButton(placeRect, OnPlaceBottleClicked);
     WireButton(pickupConfirmRect, OnPickupConfirmClicked);
     WireButton(pickupCancelRect, OnPickupCancelClicked);
     WireChildButton(conditionPanelRect, "BtnHeat", OnConditionHeatClicked);

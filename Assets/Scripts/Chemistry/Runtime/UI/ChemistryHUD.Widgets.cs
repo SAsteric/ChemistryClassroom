@@ -125,6 +125,8 @@ public partial class ChemistryHUD : MonoBehaviour
     private void OnConditionHeatClicked()
     {
         PlaySound(audio.ButtonClick, "condition");
+        ClearBottleSelection();   // another action: the highlight ends
+        ClearBeakerSelection();
         HeatLamp lamp = FindAnyObjectByType<HeatLamp>();
         if (lamp != null) lamp.TurnLight();
         else CallTheirMethod("ConditionController", "SetConditionHeat");
@@ -134,6 +136,8 @@ public partial class ChemistryHUD : MonoBehaviour
     private void OnConditionElectrolysisClicked()
     {
         PlaySound(audio.ButtonClick, "condition");
+        ClearBottleSelection();   // another action: the highlight ends
+        ClearBeakerSelection();
         CallTheirMethod("ConditionController", "SetConditionElectrolysis");
         ShowTextToast("Đã bật/tắt điện phân");
     }
@@ -141,6 +145,8 @@ public partial class ChemistryHUD : MonoBehaviour
     private void OnConditionStirClicked()
     {
         PlaySound(audio.ButtonClick, "condition");
+        ClearBottleSelection();   // another action: the highlight ends
+        ClearBeakerSelection();
         // STIR starts their StirStick coroutine (it toggles the condition
         // on and off itself when done). (fallback: no StirStick in the
         // scene -> toggle the condition direct)
@@ -341,7 +347,7 @@ public partial class ChemistryHUD : MonoBehaviour
         float barH = Mathf.Max(28f, inputBarHeight);
         float btn = Mathf.Clamp(actionButtonSize, 40f, 160f);
         float gap = Mathf.Max(6f, actionButtonGap);
-        float pairW = btn * 2f + gap;
+        float pairW = btn * 4f + gap * 3f;   // HÚT + BƠM + LẤY + ĐẶT
         float panelW = Mathf.Max(barW, pairW);
 
         rt.sizeDelta = new Vector2(panelW, barH + 14f + btn);
@@ -419,11 +425,21 @@ public partial class ChemistryHUD : MonoBehaviour
         // Input.GetKeyDown, which THROWS in an Input-System-only project).
         inp.onSubmit.AddListener(delegate { inp.DeactivateInputField(); });
 
-        // HÚT + BƠM: two SMALL square buttons side by side under the bar.
-        // The pair spans the bar's width: 2*btn + gap <= barW centers them.
+        // HÚT + BƠM + LẤY: three SMALL square buttons side by side under
+        // the bar; the row is centred on the panel's width.
         float leftX = (panelW - pairW) * 0.5f;
         suckRect = BuildSquareActionButton(rt, "BtnSuck", "HÚT", leftX, btn);
         pourRect = BuildSquareActionButton(rt, "BtnPour", "BƠM", leftX + btn + gap, btn);
+        // LẤY: take the SELECTED bottle back into the inventory (their
+        // Take key's move, now as a button). Hidden until a pick-up-able
+        // bottle is selected (UpdateTablePanelTexts / OnTakeBottleClicked).
+        takeRect = BuildSquareActionButton(rt, "BtnTake", "LẤY", leftX + (btn + gap) * 2f, btn);
+        takeRect.gameObject.SetActive(false);
+        // ĐẶT: place the item equipped from the inventory onto the display
+        // rack (their PlaceBottleOn.PlaceBottle). Starts hidden like LẤY;
+        // UpdateTablePanelTexts shows it at the rack.
+        placeRect = BuildSquareActionButton(rt, "BtnPlace", "ĐẶT", leftX + (btn + gap) * 3f, btn);
+        placeRect.gameObject.SetActive(false);
     }
 
     // One of the two square action buttons. x = left edge from the group's
@@ -442,6 +458,8 @@ public partial class ChemistryHUD : MonoBehaviour
         bg.sprite = RoundedSprite(12);
         bg.type = Image.Type.Sliced;
         bg.color = new Color(0.18f, 0.42f, 0.24f, 0.95f);
+        if (name == "BtnTake") bg.color = new Color(0.16f, 0.34f, 0.52f, 0.95f);   // blue: take back, not pour
+        if (name == "BtnPlace") bg.color = new Color(0.72f, 0.47f, 0.16f, 0.95f);  // warm orange: put down onto the rack
         bg.raycastTarget = true;
 
         int labelSize = Mathf.Clamp(Mathf.RoundToInt(size * 0.28f), 14, 34);
@@ -454,6 +472,16 @@ public partial class ChemistryHUD : MonoBehaviour
         {
             suckButtonImage = bg;
             btn.onClick.AddListener(delegate { OnSuckClicked(); });
+        }
+        else if (name == "BtnTake")
+        {
+            takeButtonImage = bg;
+            btn.onClick.AddListener(delegate { OnTakeBottleClicked(); });
+        }
+        else if (name == "BtnPlace")
+        {
+            placeButtonImage = bg;
+            btn.onClick.AddListener(delegate { OnPlaceBottleClicked(); });
         }
         else
         {

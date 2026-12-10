@@ -222,6 +222,10 @@ public partial class ChemistryHUD : MonoBehaviour
     [SerializeField] private Image pourButtonImage;     // the BƠM button's Image (swap its sprite here)
     [SerializeField] private RectTransform suckRect;       // HÚT button
     [SerializeField] private RectTransform pourRect;      // BƠM button
+    [SerializeField] private RectTransform takeRect;      // LẤY button (take the selected bottle back into the inventory)
+    [SerializeField] private Image takeButtonImage;       // the LẤY button's Image (swap its sprite here)
+    [SerializeField] private RectTransform placeRect;     // ĐẶT button (place the equipped inventory item onto the display rack)
+    [SerializeField] private Image placeButtonImage;      // the ĐẶT button's Image (swap its sprite here)
     [SerializeField] private RectTransform pickupPopupRect;   // the confirm popup card
     [SerializeField] private CanvasGroup popupGroup;          // its fade
     [SerializeField] private Text popupTitle;                 // its item name line
@@ -267,6 +271,8 @@ public partial class ChemistryHUD : MonoBehaviour
     private bool bottleBridgeCached;
     private BottleController hudSelection;   // HUD-owned selection fallback
     private BottleController outlinedBottle; // outline painted by the HUD
+    private BeakerController hudBeakerSelection;  // the tapped beaker (outline target)
+    private Component outlinedBeaker;             // beaker selection outline painted by the HUD
     private bool dormant;   // scene has no gameplay (a menu): stay invisible
 
     // Read-only reflection into the team's private state.
@@ -280,6 +286,7 @@ public partial class ChemistryHUD : MonoBehaviour
     private FieldInfo fOnCam1;             // PlayerController.onCam1 (side arrows)
     private FieldInfo fOnCam2;             // PlayerController.onCam2 (side arrows)
     private FieldInfo fOnDisplay;          // PlayerController.onDisplay (side arrows)
+    private FieldInfo fOnEquipment;        // PlayerController.onEquipment (machine zoom, side arrows)
     private bool reflectionWarned;
     #endregion
 
@@ -296,6 +303,8 @@ public partial class ChemistryHUD : MonoBehaviour
     private string lastHint;
     private float toastTimer;
     private Camera viewCam;
+    private bool? prevCam1, prevCam2, prevCamDisplay;   // view-switch detection (ends selection highlights)
+    private bool machineZoom;      // camera is on the heatlamp / electrolysis close-up: the inventory hides
     private float nextScan;
     private int lastScreenWidth;
     private int lastScreenHeight;
@@ -423,25 +432,43 @@ private void Start()
 
         // Which camera is the player on? (needed by both the arrows and
         // the panel logic below.)
-        bool? cam1 = null, cam2 = null, display = null;
-        ReadCamState(ref cam1, ref cam2, ref display);
+        bool? cam1 = null, cam2 = null, display = null, equipment = null;
+        ReadCamState(ref cam1, ref cam2, ref display, ref equipment);
+
+        // Machine close-up (the heatlamp / the electrolysis machine): the
+        // inventory hides itself until the view leaves the machine. The
+        // left arrow (back to cam2) brings it straight back.
+        machineZoom = equipment == true;
+
+        // A view switch - their keyboard arrows, our HUD arrows, the
+        // machine zoom - is "another action" too: every selection
+        // highlight ends with it. Only HÚT / BƠM (extract / dispense)
+        // keep a selection alive.
+        if (prevCam1 != null &&
+            (cam1 != prevCam1 || cam2 != prevCam2 || display != prevCamDisplay))
+        {
+            ClearBottleSelection();
+            ClearBeakerSelection();
+        }
+        prevCam1 = cam1; prevCam2 = cam2; prevCamDisplay = display;
 
         UpdateSideButtons(showSideButtons && onTable && !dormant,
-            CanMoveLeft(cam1, cam2, display), CanMoveRight(cam1, cam2, display));
+            CanMoveLeft(cam1, cam2, display, equipment), CanMoveRight(cam1, cam2, display, equipment));
 
         SyncCrosshairToTableState(onTable);
 
         bool atRack = player != null && player.isOnDisplayRackSide;
-        // Show the extract/dispense panel at the display rack and table 1.
-        UpdateTablePanel(onTable && !dormant && cam2 != true);
+        // Show the extract/dispense panel at the display rack and table 1
+        // (hidden on table2 and while zoomed on its machines).
+        UpdateTablePanel(onTable && !dormant && cam2 != true && equipment != true);
         // condition buttons where the BEAKER is: any table seat except the
         // display rack (bottom-left corner, opposite the extract widget)
         UpdateConditionPanel(onTable && !dormant && !atRack, stirOnly: cam1 == true);
 
         if (player != null && !player.isOnTable && !player.isOnDisplayRackSide)
         {
-            hudSelection = null;
-            OutlineBottle(outlinedBottle, false);
+            if (hudSelection != null || outlinedBottle != null) ClearBottleSelection();
+            if (hudBeakerSelection != null || outlinedBeaker != null) ClearBeakerSelection();
         }
 
         UpdateToast();   // ticks even in table mode: reactions happen there
@@ -570,8 +597,8 @@ private void Start()
     {
         if (fInventory != null) return;
         Type t = typeof(InventoryManager);
-        fInventory = t.GetField("inventory", BindingFlags.Instance | BindingFlags.NonPublic);
-        fEquipped = t.GetField("currentEquippedItem", BindingFlags.Instance | BindingFlags.NonPublic);
+        fInventory = t.GetField("inventory", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+        fEquipped = t.GetField("currentEquippedItem", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         if ((fInventory == null || fEquipped == null) && !reflectionWarned)
         {
             reflectionWarned = true;
