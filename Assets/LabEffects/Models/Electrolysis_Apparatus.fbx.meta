@@ -3,7 +3,67 @@ guid: 907d6b9c14538e542993a8359a27732a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_BeigeRubber
+    second: {fileID: 2100000, guid: 44ff29b264589db448ce9a6a8a6dc658, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_BlueSolution
+    second: {fileID: 2100000, guid: 9ee27b177bcf89e4682ebd4796d8221d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Borosilicate
+    second: {fileID: 2100000, guid: 208eb2c62d70964459950bbb09470525, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_CharcoalPolymer
+    second: {fileID: 2100000, guid: 2171c1c70052d6347a46a8e4804de042, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Graphite
+    second: {fileID: 2100000, guid: 8c153e47cfd016b48ac655c170e429ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_InstrumentPanel
+    second: {fileID: 2100000, guid: 011c3f9de4f7a404d996365729b88e29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_MeterNeedle
+    second: {fileID: 2100000, guid: 50d5e8df605caf6489a1afc79d2b155b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PTFE
+    second: {fileID: 2100000, guid: 2763bb3927be91346ba81f925263fc1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PositiveRed
+    second: {fileID: 2100000, guid: 39eba651bbcb49d4d9d1dbfcd04c0c71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_PowderCoat
+    second: {fileID: 2100000, guid: 55a65d18b761c2947872938ae34ccd36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_SatinSteel
+    second: {fileID: 2100000, guid: 3fe1a29c1d69a8249961519c0d58dfe2, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: panel_blank
+    second: {fileID: 2800000, guid: dd29f3bcaae505441ad8a52dc79dd24a, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
