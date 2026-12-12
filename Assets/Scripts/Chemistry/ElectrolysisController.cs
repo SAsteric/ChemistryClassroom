@@ -30,6 +30,8 @@ public class ElectrolysisController : MonoBehaviour
 
         if (condition != null)
             condition.SetConditionElectrolysis();
+        if (visual == null)
+            visual = FindAnyObjectByType<ElectrolysisVisual>();
 
         if (visual != null)
         {

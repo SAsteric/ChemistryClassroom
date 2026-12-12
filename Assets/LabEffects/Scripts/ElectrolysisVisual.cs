@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -21,9 +22,21 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     [SerializeField] private Renderer powerLight;
     [SerializeField] private TMP_Text voltageDisplay;
     [SerializeField] private Profile defaultProfile = new Profile();
+
     private readonly Dictionary<SubstanceData, float> solutionVolumes = new Dictionary<SubstanceData, float>();
+
     [SerializeField] private float maxCapacityMl = 250f;
     [SerializeField] private float colorTransitionDuration = 0.5f;
+
+    [Header("Phản ứng điện phân")]
+    [SerializeField] private ReactionDatabase reactionDatabase;
+    [SerializeField] private float reactionDuration = 4f;
+    [SerializeField] private ReactionCondition electrolysisCondition = ReactionCondition.Electricity;
+
+    private Coroutine electrolysisCoroutine;
+
+    public IReadOnlyDictionary<SubstanceData, float> SolutionVolumes => solutionVolumes;
+    public bool IsReactionRunning => electrolysisCoroutine != null;
 
     public void Configure(ElectrolysisParticles particleEffects, ElectrolysisLiquid liquidEffects,
         ElectrolysisElectrodes electrodeEffects, Renderer indicator, TMP_Text display)
@@ -35,7 +48,17 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         voltageDisplay = display;
     }
 
+    private void Awake()
+    {
+        if (reactionDatabase == null)
+        {
+            reactionDatabase = ReactionDatabase.Load();
+        }
+    }
+
     private void Start() => ResetVisuals();
+
+    private void OnDisable() => StopElectrolysisReaction();
 
     public void Play() => Play(defaultProfile);
 
@@ -49,10 +72,13 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         SetBubbles(Pole.Anode, profile.anodeBubbles);
         SetSurfaceEffects(Pole.Cathode, profile.cathodeBubbles);
         SetSurfaceEffects(Pole.Anode, profile.anodeBubbles);
+
+        StartElectrolysisReaction(electrolysisCondition);
     }
 
     public void Stop()
     {
+        StopElectrolysisReaction();
         if (particles != null) particles.StopEmission();
         if (liquid != null) liquid.FreezeColor();
         SetPowerDisplay(false, 0);
@@ -147,14 +173,11 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         if (powerLight != null) powerLight.enabled = isOn;
         if (voltageDisplay != null) voltageDisplay.text = isOn ? $"{Mathf.Max(0, voltage):0.0} V" : string.Empty;
     }
+
     public void ReceiveSolution(IReadOnlyDictionary<SubstanceData, float> incomingSubstances)
     {
         if (incomingSubstances == null)
             return;
-
-        float totalVolume = 0f;
-        SubstanceData dominantSubstance = null;
-        float maxVolume = -1f;
 
         foreach (var kvp in incomingSubstances)
         {
@@ -165,32 +188,23 @@ public sealed class ElectrolysisVisual : MonoBehaviour
                 solutionVolumes[kvp.Key] += kvp.Value;
             else
                 solutionVolumes.Add(kvp.Key, kvp.Value);
-
-            if (solutionVolumes[kvp.Key] > maxVolume)
-            {
-                maxVolume = solutionVolumes[kvp.Key];
-                dominantSubstance = kvp.Key;
-            }
         }
 
-        foreach (var kvp in solutionVolumes)
-        {
-            totalVolume += kvp.Value;
-        }
-
-        float levelRatio = Mathf.Clamp01(totalVolume / Mathf.Max(1f, maxCapacityMl));
-        SetLiquidLevels(levelRatio, levelRatio);
-
-        if (dominantSubstance != null)
-        {
-            SetLiquidColor(dominantSubstance, colorTransitionDuration);
-        }
+        RefreshSolutionVisuals();
     }
+
     public void ClearSolution()
     {
+        StopElectrolysisReaction();
         solutionVolumes.Clear();
         SetLiquidLevels(0f, 0f);
+
+        if (liquid != null)
+        {
+            liquid.ResetLiquid();
+        }
     }
+
     public void AddAllToBeaker(BeakerController beaker)
     {
         if (beaker == null)
@@ -209,5 +223,189 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         }
 
         ClearSolution();
+    }
+
+    public void StartElectrolysisReaction(ReactionCondition condition)
+    {
+        if (electrolysisCoroutine != null)
+            return;
+
+        if (reactionDatabase == null)
+            reactionDatabase = ReactionDatabase.Load();
+
+        if (reactionDatabase == null || solutionVolumes.Count == 0)
+            return;
+
+        var presentSubstances = new HashSet<SubstanceData>(solutionVolumes.Keys);
+        ReactionData bestReaction = reactionDatabase.FindBest(presentSubstances, condition);
+        if (bestReaction == null)
+            return;
+
+        float startScale = GetLimitingReactionScale(bestReaction);
+        if (startScale <= 0f || float.IsInfinity(startScale))
+            return;
+
+        electrolysisCoroutine = StartCoroutine(ElectrolysisReactionRoutine(bestReaction, startScale));
+    }
+
+    public void StopElectrolysisReaction()
+    {
+        if (electrolysisCoroutine != null)
+        {
+            StopCoroutine(electrolysisCoroutine);
+            electrolysisCoroutine = null;
+        }
+    }
+
+    private IEnumerator ElectrolysisReactionRoutine(ReactionData reaction, float startScale)
+    {
+        yield return null;
+
+        Debug.Log("Phản ứng điện phân đang xảy ra!");
+
+        while (true)
+        {
+            if (solutionVolumes.Count == 0)
+                break;
+
+            float step = Time.deltaTime / Mathf.Max(0.5f, reactionDuration);
+            if (step <= 0f)
+            {
+                yield return null;
+                continue;
+            }
+
+            float limit = GetLimitingReactionScale(reaction);
+            if (limit <= 0f || float.IsInfinity(limit))
+                break;
+
+            float tickScale = Mathf.Min(startScale * step, limit);
+            if (tickScale <= 0f)
+            {
+                yield return null;
+                continue;
+            }
+
+            bool exhausted = ApplyReactionSlice(reaction, tickScale);
+            RefreshSolutionVisuals();
+
+            if (exhausted)
+                break;
+
+            yield return null;
+        }
+
+        electrolysisCoroutine = null;
+        Debug.Log("Phản ứng điện phân dừng hoặc hoàn tất.");
+    }
+
+    private bool ApplyReactionSlice(ReactionData reaction, float scale)
+    {
+        bool exhausted = false;
+        List<SubstanceData> keysToRemove = new List<SubstanceData>();
+
+        foreach (var reactant in reaction.reactants)
+        {
+            SubstanceData sub = reactant.substance;
+            if (sub == null)
+                continue;
+
+            int coef = Mathf.Max(1, reactant.count);
+            float consumedMass = scale * coef * Mathf.Max(1f, sub.molarMass);
+
+            if (solutionVolumes.TryGetValue(sub, out float currentVolume))
+            {
+                float remaining = currentVolume - consumedMass;
+                if (remaining <= 0.001f)
+                {
+                    keysToRemove.Add(sub);
+                    exhausted = true;
+                }
+                else
+                {
+                    solutionVolumes[sub] = remaining;
+                }
+            }
+            else
+            {
+                exhausted = true;
+            }
+        }
+
+        foreach (var key in keysToRemove)
+        {
+            solutionVolumes.Remove(key);
+        }
+
+        foreach (var product in reaction.products)
+        {
+            if (product.substance == null)
+                continue;
+
+            int coef = Mathf.Max(1, product.count);
+            float producedMass = scale * coef * Mathf.Max(1f, product.substance.molarMass);
+
+            if (solutionVolumes.ContainsKey(product.substance))
+                solutionVolumes[product.substance] += producedMass;
+            else
+                solutionVolumes.Add(product.substance, producedMass);
+        }
+
+        return exhausted;
+    }
+
+    private float GetLimitingReactionScale(ReactionData reaction)
+    {
+        float minScale = float.MaxValue;
+
+        foreach (var reactant in reaction.reactants)
+        {
+            SubstanceData sub = reactant.substance;
+            if (sub == null)
+                continue;
+
+            if (sub.molarMass <= 0f)
+                return 0f;
+
+            if (!solutionVolumes.TryGetValue(sub, out float volumeMl) || volumeMl <= 0f)
+                return 0f;
+
+            int coef = Mathf.Max(1, reactant.count);
+            float moles = volumeMl / sub.molarMass;
+            float scale = moles / coef;
+
+            if (scale < minScale)
+                minScale = scale;
+        }
+
+        return minScale == float.MaxValue ? 0f : minScale;
+    }
+
+    private void RefreshSolutionVisuals()
+    {
+        float totalVolume = 0f;
+        SubstanceData dominantSubstance = null;
+        float maxVolume = -1f;
+
+        foreach (var kvp in solutionVolumes)
+        {
+            if (kvp.Key == null || kvp.Value <= 0f)
+                continue;
+
+            totalVolume += kvp.Value;
+            if (kvp.Value > maxVolume)
+            {
+                maxVolume = kvp.Value;
+                dominantSubstance = kvp.Key;
+            }
+        }
+
+        float levelRatio = Mathf.Clamp01(totalVolume / Mathf.Max(1f, maxCapacityMl));
+        SetLiquidLevels(levelRatio, levelRatio);
+
+        if (dominantSubstance != null)
+        {
+            SetLiquidColor(dominantSubstance, colorTransitionDuration);
+        }
     }
 }

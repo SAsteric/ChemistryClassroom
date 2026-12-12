@@ -11,6 +11,7 @@ TagManager:
   - Pipet
   - HeatLamp
   - ElectrolysisMachine
+  - Door
   layers:
   - Default
   - TransparentFX
