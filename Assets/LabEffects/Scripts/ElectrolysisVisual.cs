@@ -59,21 +59,41 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         liquid.ResetLiquid();
         electrodes.ResetElectrodes();
     }
-
+    /// <summary>
+    /// Sủi bọt khí
+    /// </summary>
     public void SetBubbles(Pole pole, float intensity) => particles.SetBubbles(pole, intensity);
+    /// <summary>
+    /// Hiệu ứng bề mặt
+    /// </summary>
     public void SetSurfaceEffects(Pole pole, float intensity) => particles.SetSurfaceEffects(pole, intensity);
+    /// <summary>
+    /// Màu khí thoát ra qua ống
+    /// </summary>
     public void SetGasRelease(Pole pole, SubstanceData substance, float intensity) =>
     particles.SetGasRelease(pole, ResolveSubstanceColor(substance, new Color(0.8f, 0.72f, 0.35f, 0.55f)), intensity);
-
+    /// <summary>
+    /// Màu kết tủa
+    /// </summary>
     public void SetPrecipitate(SubstanceData substance, float intensity, float settlingSpeed) =>
         particles.SetPrecipitate(ResolveSubstanceColor(substance, new Color(0.85f, 0.6f, 0.27f)), intensity, settlingSpeed);
-
+    /// <summary>
+    /// Màu dung dịch trong bình
+    /// </summary>
     public void SetLiquidColor(SubstanceData substance, float duration) =>
         liquid.SetLiquidColor(ResolveSubstanceColor(substance, Color.white), duration);
-
+    /// <summary>
+    /// Màu chảy ra từ vòi
+    /// </summary>
     public void SpreadLiquidColor(Pole pole, SubstanceData substance, float duration) =>
         liquid.SpreadLiquidColor(pole, ResolveSubstanceColor(substance, Color.white), duration);
+    /// <summary>
+    /// Mực nước
+    /// </summary>
     public void SetLiquidLevels(float cathodeLevel, float anodeLevel) => liquid.SetLevels(cathodeLevel, anodeLevel);
+    /// <summary>
+    /// Màu chất rắn bám vào điện cực
+    /// </summary>
     public void SetMetalDeposit(Pole pole, float amount) => electrodes.SetMetalDeposit(pole, amount);
     public void SetElectrodeCorrosion(Pole pole, float amount) => electrodes.SetElectrodeCorrosion(pole, amount);
     public void SetCrystalGrowth(Pole pole, float amount) => electrodes.SetCrystalGrowth(pole, amount);
