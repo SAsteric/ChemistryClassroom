@@ -150,6 +150,23 @@ public class PlayerController : MonoBehaviour
             inventory.UnequipCurrent();
             InteractWith();
         }
+        if (cam == null)
+            return;
+
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, 3f))
+        {
+            if (hit.collider.gameObject.CompareTag("Door"))
+            {
+                DoorOpen door = hit.collider.GetComponentInParent<DoorOpen>();
+                if (door.isOpen)
+                    door.Close();
+                else
+                    door.Open();
+            }
+        }
     }
     private void OnExitTable(InputAction.CallbackContext context)
     {
