@@ -25,6 +25,17 @@ public sealed class ElectrolysisParticles : MonoBehaviour
     private Color precipitateColor;
     private MaterialPropertyBlock sedimentProperties;
 
+    private void Awake()
+    {
+        if (!bubble || !bubble.TryGetComponent<ParticleSystemRenderer>(out var renderer))
+            return;
+
+        var properties = new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(properties);
+        properties.SetColor("_BaseColor", new Color(1.8f, 1.95f, 2f, 1f));
+        renderer.SetPropertyBlock(properties);
+    }
+
     public void Configure(ElectrolysisLiquid solution, ParticleSystem bubbles, ParticleSystem ripples,
         ParticleSystem gas, ParticleSystem solids, Transform[] vents, Transform deposit)
     {
@@ -87,10 +98,10 @@ public sealed class ElectrolysisParticles : MonoBehaviour
             int bubbles = Count(bubbleRate[index], ref bubbleTime[index], dt);
             for (int i = 0; i < bubbles && top.y > tip.y; i++)
             {
-                Vector2 jitter = Random.insideUnitCircle * radius * 0.38f;
+                Vector2 jitter = Random.insideUnitCircle * radius * 0.34f;
                 Vector3 offset = new Vector3(jitter.x, 0, jitter.y);
                 float life = Random.Range(0.4f, 1.15f);
-                Emit(bubble, tip + offset, (top - tip) / life, life, radius * Random.Range(0.11f, 0.28f), Color.white);
+                Emit(bubble, tip + offset, (top - tip) / life, life, radius * Random.Range(0.42f, 0.72f), Color.white);
             }
 
             int rings = Count(surfaceRate[index], ref surfaceTime[index], dt);
