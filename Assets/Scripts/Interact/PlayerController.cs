@@ -235,6 +235,9 @@ public class PlayerController : MonoBehaviour
         isOnDisplayRackSide = false;
         ResetStateCamera();
         onCam2 = true;
+        BeakerController beaker = FindAnyObjectByType<BeakerController>();
+        ElectrolysisVisual visual = FindAnyObjectByType<ElectrolysisVisual>();
+        visual.AddAllToBeaker(beaker);
 
         StartMoveCamera(tablePosition2, tableRotation2);
         BeakerPos.MoveBeakerTo(BeakerPos.MatPos2);

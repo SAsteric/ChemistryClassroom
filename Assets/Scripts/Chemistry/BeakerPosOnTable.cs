@@ -70,6 +70,9 @@ public class BeakerPosOnTable : MonoBehaviour
             else if (hit.collider.CompareTag("ElectrolysisMachine"))
             {
                 player.SwitchToEquipmentView(MatCamPos2, MatCamRot2);
+                ElectrolysisVisual visual = FindAnyObjectByType<ElectrolysisVisual>();
+                BeakerController beaker = FindAnyObjectByType<BeakerController>();
+                beaker.TransferAllToElectrolysis(visual);
             }
         }
     }

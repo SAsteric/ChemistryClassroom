@@ -358,4 +358,21 @@ public class BeakerController : MonoBehaviour
         float massGrams = volumeOrMass;
         return massGrams / substance.molarMass;
     }
+    public void TransferAllToElectrolysis(ElectrolysisVisual electrolysis)
+    {
+        if (electrolysis == null)
+            electrolysis = FindAnyObjectByType<ElectrolysisVisual>();
+
+        if (electrolysis == null || substanceVolumes.Count == 0)
+            return;
+
+        if (reactionCoroutine != null)
+        {
+            StopCoroutine(reactionCoroutine);
+            reactionCoroutine = null;
+        }
+
+        electrolysis.ReceiveSolution(substanceVolumes);
+        ClearBeaker();
+    }
 }
