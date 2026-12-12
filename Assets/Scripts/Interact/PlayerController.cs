@@ -36,6 +36,10 @@ public class PlayerController : MonoBehaviour
     public bool onCam1 = false;
     public bool onCam2 = false;
     private bool onDisplay = false;
+    // True while the camera is zoomed onto a table machine (heatlamp /
+    // electrolysis machine) through BeakerPosOnTable. Set via
+    // SwitchToEquipmentView so the LEFT arrow knows to go back to cam2.
+    public bool onEquipment = false;
     [SerializeField] private GameObject pipet;
 
     [Header("Cấu hình chuyển Camera")]
@@ -153,7 +157,11 @@ public class PlayerController : MonoBehaviour
     }
     private void OnSwitchSideLeft(InputAction.CallbackContext context)
     {
-        if (onCam1)
+        // Zoomed onto the heatlamp / electrolysis machine: go back to the
+        // table that holds both machines (cam2), not the middle table.
+        if (onEquipment)
+            SwitchToCamTable2();
+        else if (onCam1)
             SwitchToCamDisplayStand();
         else if (onCam2)
             SwitchToCamTable1();
@@ -241,6 +249,19 @@ public class PlayerController : MonoBehaviour
         StartMoveCamera(displayPosition, displayRotation);
     }
 
+    // Zoom onto one of the table machines (heatlamp / electrolysis machine).
+    // Same as the other Switch methods but marks the state as onEquipment,
+    // so OnSwitchSideLeft (and the HUD left arrow) returns to cam2 - the
+    // table the machines sit on - instead of the middle table (table1).
+    public void SwitchToEquipmentView(Vector3 targetLocalPos, Vector3 targetEulerRot)
+    {
+        isOnDisplayRackSide = false;
+        ResetStateCamera();
+        onEquipment = true;
+
+        StartMoveCamera(targetLocalPos, targetEulerRot);
+    }
+
     public void StartMoveCamera(Vector3 targetLocalPos, Vector3 targetEulerRot)
     {
         if (moveCamCoroutine != null)
@@ -276,7 +297,7 @@ public class PlayerController : MonoBehaviour
     }
     private void ResetStateCamera()
     {
-        onCam1 = false; onCam2 = false; onDisplay = false;
+        onCam1 = false; onCam2 = false; onDisplay = false; onEquipment = false;
     }
 
     private void pipetPlace()

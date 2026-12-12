@@ -47,7 +47,12 @@ public partial class ChemistryHUD : MonoBehaviour
             // Grayed out while empty, fully visible while filled. Custom slot
             // art is shown as drawn (no recolor); its selection reads from
             // the glow + the scale pop below.
-            s.group.alpha = filled ? 1f : 0.55f;
+            // Machine zoom (lamp / electrolysis close-up): the whole
+            // inventory row fades out and stops taking clicks - "the
+            // inventory hides itself whenever the cam focuses on a machine".
+            s.group.alpha = machineZoom ? 0f : (filled ? 1f : 0.55f);
+            s.group.interactable = !machineZoom;
+            s.group.blocksRaycasts = !machineZoom;
 
             if (flash[i] > 0f) flash[i] -= Time.unscaledDeltaTime;
 
@@ -81,6 +86,9 @@ public partial class ChemistryHUD : MonoBehaviour
 
     private void UpdateCard()
     {
+        // Machine zoom: the item name card slides away with the inventory row.
+        if (machineZoom) cardOpen = false;
+
         PickupItem equipped = Equipped();
 
         if (equipped != cardItem)
@@ -116,7 +124,7 @@ public partial class ChemistryHUD : MonoBehaviour
         Vector2 p = cardRect.anchoredPosition;
         p.y = Mathf.Lerp(p.y, targetY, Time.unscaledDeltaTime * 10f);
         cardRect.anchoredPosition = p;
-        cardGroup.alpha = Mathf.Lerp(cardGroup.alpha, cardOpen ? 1f : 0f, Time.unscaledDeltaTime * 10f);
+        cardGroup.alpha = Mathf.Lerp(cardGroup.alpha, cardOpen && !machineZoom ? 1f : 0f, Time.unscaledDeltaTime * 10f);
     }
 
     private void FillCard(PickupItem item)
@@ -195,6 +203,28 @@ public partial class ChemistryHUD : MonoBehaviour
 private void UpdateIndicator()
 {
     viewCam = ResolveActiveCamera();
+
+    // Seated at the lab table (their PlayerController's PUBLIC isOnTable
+    // flag): the crosshair pickup raycast is OFF. At the table the team's
+    // own mouse selection owns the screen, so this raycast must not keep
+    // shining whatever happens to sit in the middle of the table camera,
+    // on top of the selection glow. Fade the label out, drop any hover
+    // outline left over from walking mode, and skip the raycast entirely
+    // until the player leaves the table. The bottle SELECTION outline is
+    // a separate layer (OutlineBottle) and is never touched here.
+    if (player != null && player.isOnTable)
+    {
+        indicatorAlpha = Mathf.MoveTowards(indicatorAlpha, 0f, Time.unscaledDeltaTime * 8f);
+        if (indicatorGroup != null) indicatorGroup.alpha = indicatorAlpha;
+        if (indicatorName != null) indicatorName.text = "";
+        if (indicatorInfo != null) indicatorInfo.text = "";
+        if (keycapImage != null) keycapImage.gameObject.SetActive(false);
+        if (badgeImage != null) badgeImage.gameObject.SetActive(false);
+        inspectComponent = null;
+        UpdateHoverOutline(null);   // drop the glow, keep the selection outline
+        return;
+    }
+
     if (viewCam == null)
     {
         indicatorAlpha = 0f;
@@ -286,15 +316,21 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
     }
 }
 
-    // PipetController's held substance and volume are private; read them
-    // the same way the inventory fields are read (their script is never
-    // touched).
+    // PipetController's held substance and volume are read the same way
+    // the inventory fields are read (their script is never touched).
+    // NOTE: the lookups accept ANY visibility. The team made heldVolumeMl
+    // PUBLIC in their Dec 9 update ("HeatLamp, Map, pipet, beakerPosOn,
+    // SelectBottle") - a NonPublic-only GetField then returned null, every
+    // volume read came back 0 ml, and the BƠM button kept saying the pipet
+    // was empty even while it held 25 ml of NaOH (sucking worked because
+    // the suck route never reads the volume). Same trap as the onCam1 /
+    // onCam2 lookup in ReadCamState - fixed the same way.
     private SubstanceData PipetSubstance(PipetController pipet)
     {
         if (pipet == null) return null;
         if (fPipetSubstance == null)
             fPipetSubstance = typeof(PipetController).GetField("heldSubstance",
-                BindingFlags.Instance | BindingFlags.NonPublic);
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         return fPipetSubstance != null ? fPipetSubstance.GetValue(pipet) as SubstanceData : null;
     }
 
@@ -303,7 +339,7 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
         if (pipet == null) return 0f;
         if (fPipetVolume == null)
             fPipetVolume = typeof(PipetController).GetField("heldVolumeMl",
-                BindingFlags.Instance | BindingFlags.NonPublic);
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         if (fPipetVolume != null)
         {
             object v = fPipetVolume.GetValue(pipet);
@@ -318,14 +354,15 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
         return Mathf.RoundToInt(volumeMl) + " ml";
     }
 
-    // BeakerController's current volume is private; read it the same way the
-    // inventory fields are read (their script is never touched).
+    // BeakerController's current volume is read the same way the inventory
+    // fields are read (any visibility - private today, public tomorrow, the
+    // lookup must survive either; their script is never touched).
     private float BeakerVolume(BeakerController beaker)
     {
         if (beaker == null) return 0f;
         if (fBeakerVolume == null)
             fBeakerVolume = typeof(BeakerController).GetField("currentVolumeMl",
-                BindingFlags.Instance | BindingFlags.NonPublic);
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         if (fBeakerVolume != null)
         {
             object v = fBeakerVolume.GetValue(beaker);
@@ -337,7 +374,8 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
     private void UpdateDropButton()
     {
         // Touch only: on PC the Q key drops, and the hints line says so.
-        bool show = IsTouchDevice && Equipped() != null;
+        // Hidden at the machine zoom together with the inventory row.
+        bool show = IsTouchDevice && Equipped() != null && !machineZoom;
         dropAlpha = Mathf.MoveTowards(dropAlpha, show ? 1f : 0f, Time.unscaledDeltaTime * 8f);
         if (dropGroup == null) return;
         dropGroup.alpha = dropAlpha;
@@ -357,25 +395,32 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
     // The two side arrows fade in only while the player is at the lab
     // table, and fade out everywhere else so they never block clicks.
     // TRUE when the left/right arrow has somewhere to take the player.
-    // The view chain is: rack <- table1 <-> table2 -> rack. So:
+    // The view chain is: rack <- table1 <-> table2 -> rack, plus a machine
+    // zoom (heatlamp / electrolysis) reached from table2. So:
     // - on the rack (display): LEFT goes to table1? no - from the rack,
     //   LEFT is a no-op in their PlayerController (OnSwitchSideLeft does
     //   nothing from display), and RIGHT goes back to table1.
     // - on table1: LEFT -> display rack, RIGHT -> table2.
     // - on table2: LEFT -> table1, RIGHT -> nothing (their OnSwitchSideRight
     //   has no case for cam2: it falls through silently).
-    private bool CanMoveLeft(bool? cam1, bool? cam2, bool? display)
+    // - on a machine zoom (onEquipment - the heatlamp / electrolysis machine
+    //   close-up their BeakerPosOnTable switches to): LEFT -> table2 (cam2),
+    //   the table both machines sit on - the team's request; RIGHT -> nothing
+    //   (dead end, like table2's right).
+    private bool CanMoveLeft(bool? cam1, bool? cam2, bool? display, bool? equipment)
     {
         if (player == null) return false;
+        if (equipment == true) return true;                  // machine zoom -> table2 (cam2)
         if (cam1 == true) return true;                       // table1 -> rack
         if (cam2 == true) return true;                       // table2 -> table1
         if (display == true) return false;                      // rack: no left move (their rule)
         return !player.isOnDisplayRackSide;                  // unknown state: allow
     }
 
-    private bool CanMoveRight(bool? cam1, bool? cam2, bool? display)
+    private bool CanMoveRight(bool? cam1, bool? cam2, bool? display, bool? equipment)
     {
         if (player == null) return false;
+        if (equipment == true) return false;                 // machine zoom: LEFT is the way back
         if (cam1 == true) return true;                       // table1 -> table2
         if (display == true) return true;                    // rack -> table1
         if (cam2 == true) return false;                      // table2: dead end
@@ -404,31 +449,34 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
         // is what made the arrows feel dead on touch).
         PlaySound(audio.ButtonClick, "arrow");
 
-        bool? cam1 = null, cam2 = null, display = null;
-        ReadCamState(ref cam1, ref cam2, ref display);
+        bool? cam1 = null, cam2 = null, display = null, equipment = null;
+        ReadCamState(ref cam1, ref cam2, ref display, ref equipment);
 
         if (left)
         {
-            if (cam1 == true) player.SwitchToCamDisplayStand();
+            if (equipment == true) player.SwitchToCamTable2();   // machine zoom -> cam2, the table with both machines
+            else if (cam1 == true) player.SwitchToCamDisplayStand();
             else if (cam2 == true) player.SwitchToCamTable1();
             else if (player.isOnDisplayRackSide) { /* no left move from the rack */ }
             else player.SwitchToCamTable1();   // fallback: unknown table side
         }
         else
         {
-            if (cam1 == true) player.SwitchToCamTable2();
+            if (equipment == true) { /* machine zoom: LEFT is the way back */ }
+            else if (cam1 == true) player.SwitchToCamTable2();
             else if (display == true || player.isOnDisplayRackSide) player.SwitchToCamTable1();
             else player.SwitchToCamTable2();   // fallback: unknown table side
         }
     }
 
-    // Reads the team's camera flags (onCam1 / onCam2 / onDisplay - the two
-    // onCam flags are public in their current PlayerController, onDisplay is
-    // still private, so the lookup accepts either visibility). Entries stay
+    // Reads the team's camera flags (onCam1 / onCam2 / onDisplay /
+    // onEquipment - the two onCam flags and onEquipment are public in their
+    // current PlayerController, onDisplay is still private, so the lookup
+    // accepts either visibility). Entries stay
     // null when the fields were renamed; the arrows then fall back to the
     // public isOnDisplayRackSide flag (display <-> table still works, only
     // the two table sides become ambiguous).
-    private void ReadCamState(ref bool? cam1, ref bool? cam2, ref bool? display)
+    private void ReadCamState(ref bool? cam1, ref bool? cam2, ref bool? display, ref bool? equipment)
     {
         if (player == null) return;
         if (fOnCam1 == null)
@@ -441,13 +489,16 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
             fOnCam1 = t.GetField("onCam1", anyVisibility);
             fOnCam2 = t.GetField("onCam2", anyVisibility);
             fOnDisplay = t.GetField("onDisplay", anyVisibility);
+            fOnEquipment = t.GetField("onEquipment", anyVisibility);
         }
         object v1 = fOnCam1 != null ? fOnCam1.GetValue(player) : null;
         object v2 = fOnCam2 != null ? fOnCam2.GetValue(player) : null;
         object v3 = fOnDisplay != null ? fOnDisplay.GetValue(player) : null;
+        object v4 = fOnEquipment != null ? fOnEquipment.GetValue(player) : null;
         if (v1 is bool b1) cam1 = b1;
         if (v2 is bool b2) cam2 = b2;
         if (v3 is bool b3) display = b3;
+        if (v4 is bool b4) equipment = b4;
     }
 
     // Crosshair visibility follows the table state EVERY FRAME instead of
@@ -584,10 +635,10 @@ private void InspectTarget(Collider collider, ref string name, ref string info)
 
         if (fBeakerVolumes == null)
             fBeakerVolumes = typeof(BeakerController).GetField("substanceVolumes",
-                BindingFlags.Instance | BindingFlags.NonPublic);
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         if (fBeakerCondition == null)
             fBeakerCondition = typeof(BeakerController).GetField("currentCondition",
-                BindingFlags.Instance | BindingFlags.NonPublic);
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         if (fBeakerVolumes == null || fBeakerCondition == null) return null;
 
         foreach (BeakerController beaker in FindObjectsByType<BeakerController>())

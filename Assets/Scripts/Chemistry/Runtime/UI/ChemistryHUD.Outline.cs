@@ -39,6 +39,21 @@ private void OutlineBottle(BottleController bottle, bool on)
     outlinedBottle = on ? bottle : null;
 }
 
+// The same shell-outline treatment for the tapped BEAKER selection -
+// tracked state of its own, so a bottle selection and a beaker selection
+// never fight over the same shells.
+private void OutlineBeaker(Component beaker, bool on)
+{
+    if (beaker == null) return;
+    if (on && beaker == outlinedBeaker) return;    // already on
+    if (!on && beaker != outlinedBeaker) return;   // not the outlined one
+    if (on && outlinedBeaker != null && !SharesOutlineTarget(outlinedBeaker, hoverOutlined))
+        SetItemOutline(outlinedBeaker, false);
+    if (!SharesOutlineTarget(beaker, hoverOutlined))
+        SetItemOutline(beaker, on);
+    outlinedBeaker = on ? beaker : null;
+}
+
 
 // Outlines whatever chemistry object the crosshair rests on (bottle,
 // beaker, pipet, pickup). Separate from the selection outline; never
@@ -49,9 +64,10 @@ private void UpdateHoverOutline(Component c)
     hoverOutlined = c;
     if (previous == c || SharesOutlineTarget(previous, c)) return;
 
-    if (!SharesOutlineTarget(previous, outlinedBottle))
+    // never remove shells the SELECTIONS still need (bottle or beaker)
+    if (!SharesOutlineTarget(previous, outlinedBottle) && !SharesOutlineTarget(previous, outlinedBeaker))
         SetItemOutline(previous, false);
-    if (!SharesOutlineTarget(c, outlinedBottle))
+    if (!SharesOutlineTarget(c, outlinedBottle) && !SharesOutlineTarget(c, outlinedBeaker))
         SetItemOutline(c, true);
 }
 

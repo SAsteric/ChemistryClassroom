@@ -315,6 +315,7 @@ public partial class ChemistryHUD : MonoBehaviour
         if (PointerIsOverAnyUi(screenPos)) return;
         if (PickupPopupIsOpen) ClosePickupPopup();
         if (TablePanelIsOpen) TryTapSelectBottle(screenPos);
+        else if (player != null && player.isOnTable) TryTapSelectBeaker(screenPos);
         TryTapPickupItem(screenPos);
     }
 
