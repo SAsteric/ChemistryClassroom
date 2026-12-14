@@ -12,6 +12,10 @@ TagManager:
   - HeatLamp
   - ElectrolysisMachine
   - Door
+  - StandingAtSink
+  - BottleInSink
+  - Bottle
+  - GasBottle
   layers:
   - Default
   - TransparentFX

@@ -197,7 +197,7 @@ public class SelectBottle : MonoBehaviour
         {
             BottleController bottle = hit.collider.GetComponentInParent<BottleController>();
 
-            if (bottle != null)
+            if (bottle != null && bottle.CompareTag("Bottle"))
             {
                 bottleController = bottle;
                 Debug.Log($"Đã chọn bottle {bottle.name}");
