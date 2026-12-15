@@ -53,6 +53,8 @@ public sealed class MissionBoard : MonoBehaviour
     [SerializeField] private bool enableHiddenReset = true;
     [Header("Liên kết bàn nộp sản phẩm (tùy chọn)")]
     [SerializeField] private MissionSubmitTable submissionTable;
+    [Tooltip("Mặc định chỉ kiểm tra công thức sản phẩm. Bật để yêu cầu cả điều kiện phản ứng thực tế.")]
+    [SerializeField] private bool requireReactionConditions = false;
     [SerializeField, HideInInspector] private Canvas generatedCanvas;
     [SerializeField, HideInInspector] private GraphicRaycaster generatedRaycaster;
     [SerializeField, HideInInspector] private RectTransform slideContent;
@@ -62,12 +64,21 @@ public sealed class MissionBoard : MonoBehaviour
     private float resetDeadline;
     private Coroutine slide;
     private string feedback = "";
+    private enum SubmissionState { Waiting, Accepted, Rejected }
+    private SubmissionState submissionState;
+    public string SubmissionFeedback => string.IsNullOrEmpty(feedback) ? "Đang chờ nộp sản phẩm." : feedback;
+    public int CurrentProgress => Progress(Active);
+    public int CurrentObjectiveCount => Active?.objectives?.Count ?? 0;
+    public bool CurrentMissionComplete => CurrentObjectiveCount > 0 && CurrentProgress >= CurrentObjectiveCount;
     private bool loaded;
     public int CurrentMissionIndex => current;
     public int MissionCount => reactionMissions == null ? 0 : reactionMissions.Count;
     private string Prefix => "ChemistryClassroom.MissionV3." + saveSlot + ".";
+    // Không tin tiến độ cũ: phiên bản trước có nút bỏ qua kiểm tra.
+    // Giữ nguyên dữ liệu cũ để có thể khôi phục bằng phiên bản cũ.
+    private string ProgressKey(Mission m) => Prefix + "verifiedProgress.v1." + m.id;
     private Mission Active => current >= 0 && current < MissionCount ? reactionMissions[current] : null;
-    private int Progress(Mission m) => m == null || m.objectives == null ? 0 : Mathf.Clamp(PlayerPrefs.GetInt(Prefix + "progress." + m.id, 0), 0, m.objectives.Count);
+    private int Progress(Mission m) => m == null || m.objectives == null ? 0 : Mathf.Clamp(PlayerPrefs.GetInt(ProgressKey(m), 0), 0, m.objectives.Count);
     private Objective CurrentObjective => Active != null && Active.objectives != null && Progress(Active) < Active.objectives.Count ? Active.objectives[Progress(Active)] : null;
     private void Awake()
     {
@@ -76,6 +87,7 @@ public sealed class MissionBoard : MonoBehaviour
         string saved = PlayerPrefs.GetString(Prefix + "selected", "");
         current = Mathf.Max(0, reactionMissions.FindIndex(m => m.id == saved));
         loaded = true;
+        if (submissionTable != null) submissionTable.SetBoard(this);
         Refresh();
     }
     private void OnEnable()
@@ -140,7 +152,7 @@ public sealed class MissionBoard : MonoBehaviour
     }
     private void Select(int target)
     {
-        current = target; feedback = "";
+        current = target; feedback = ""; submissionState = SubmissionState.Waiting;
         PlayerPrefs.SetString(Prefix + "selected", Active.id); PlayerPrefs.Save(); Refresh();
     }
     private IEnumerator Slide(int target,int direction)
@@ -161,55 +173,115 @@ public sealed class MissionBoard : MonoBehaviour
     {
         if (slide != null) StopCoroutine(slide); slide = null;
         if (slideContent != null) slideContent.anchoredPosition = Vector2.zero;
-        foreach (var m in reactionMissions) if (m != null) PlayerPrefs.DeleteKey(Prefix+"progress."+m.id);
+        foreach (var m in reactionMissions) if (m != null) PlayerPrefs.DeleteKey(ProgressKey(m));
         PlayerPrefs.DeleteKey(Prefix+"selected"); PlayerPrefs.Save();
-        current=0; resetClicks=0; feedback="Đã đặt lại tiến độ"; Refresh();
+        current=0; resetClicks=0; submissionState=SubmissionState.Waiting; feedback="Đã đặt lại tiến độ"; Refresh();
     }
-    // No quantities are graded. Reaction identity + actual conditions + all product assets.
+    // Kiểm tra chính cốc được nộp. Không dùng tên HUD hay phương trình dự đoán.
     public bool TrySubmit(BeakerController beaker, out string reason)
     {
-        if (slide != null) { reason="Chờ bảng chuyển xong."; return false; }
-        Objective o = CurrentObjective;
-        if (o == null || o.reaction == null) return Reject("Nhiệm vụ đã hoàn thành hoặc chưa được thiết lập.",out reason);
-        if (beaker == null) return Reject("Không tìm thấy cốc thí nghiệm.",out reason);
-        if (beaker.IsReactionRunning) return Reject("Phản ứng đang diễn ra. Hãy nộp lại khi phản ứng dừng.",out reason);
+        if (slide != null) return Reject("Chờ bảng chuyển xong rồi nộp lại.", out reason);
+        bool alreadyComplete = CurrentMissionComplete;
+        // Nếu nhiệm vụ đã hoàn thành, vẫn đánh giá mẫu mới theo mục tiêu cuối,
+        // nhưng không tăng tiến độ. Mẫu sai phải có phản hồi đỏ.
+        Objective o = alreadyComplete ? Active.objectives[Active.objectives.Count - 1] : CurrentObjective;
+        if (o == null || o.reaction == null) return Reject("Nhiệm vụ chưa được thiết lập.", out reason);
+        if (beaker == null || !beaker.isActiveAndEnabled) return Reject("Không tìm thấy cốc thí nghiệm đang hoạt động.", out reason);
         var reaction = o.reaction;
-        if (reaction.products == null || reaction.products.Count == 0 || reaction.products.Any(p=>p==null||p.substance==null)) return Reject("Chưa thiết lập sản phẩm cần nộp.",out reason);
+        if (reaction.products == null || reaction.products.Count == 0 ||
+            reaction.products.Any(p => p == null || p.substance == null || string.IsNullOrWhiteSpace(p.substance.Formula)))
+            return Reject("Chưa thiết lập sản phẩm cần nộp.", out reason);
+        var actual = beaker.Contents.Where(kv => kv.Key != null && ValidAmount(kv.Value)).ToArray();
+        if (actual.Length == 0) return Reject("Cốc trống. Chưa có sản phẩm.", out reason);
+        if (beaker.IsReactionRunning) return Reject("Phản ứng đang diễn ra. Hãy nộp lại khi phản ứng dừng.", out reason);
+        var missing = new List<string>();
         foreach (var p in reaction.products)
-            if (!beaker.Contents.TryGetValue(p.substance,out float amount) || amount <= 0f) return Reject("Thiếu sản phẩm yêu cầu.",out reason);
-        if (beaker.LastProducedReaction != reaction) return Reject("Sai phản ứng hoặc mẫu này đã được nộp.",out reason);
-        if (beaker.LastProducedConditions == ReactionCondition.None || (beaker.LastProducedConditions & reaction.conditions) != reaction.conditions) return Reject("Chưa đáp ứng điều kiện phản ứng.",out reason);
-        beaker.ForgetReactionEvidence(); // consume evidence, NOT the chemicals
-        Advance(); reason=feedback; return true;
+            if (!actual.Any(kv => SameProduct(kv.Key, p.substance))) missing.Add(p.substance.Formula);
+        string actualLabel = string.Join(", ", actual.Select(kv => kv.Key.Formula + " (" + kv.Value.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture) + " ml)"));
+        if (missing.Count > 0)
+            return Reject("Thiếu: " + string.Join(", ", missing.Distinct()) + ". Trong cốc: " + actualLabel, out reason);
+        if (requireReactionConditions)
+        {
+            var produced = beaker.LastProducedReaction;
+            if (produced == null || produced.products == null ||
+                reaction.products.Any(p => !produced.products.Any(q => q != null && SameProduct(q.substance, p.substance))))
+                return Reject("Chưa có bằng chứng đã tạo sản phẩm bằng phản ứng.", out reason);
+            if ((beaker.LastProducedConditions & reaction.conditions) != reaction.conditions)
+                return Reject("Chưa đáp ứng điều kiện phản ứng.", out reason);
+        }
+        if (alreadyComplete)
+        {
+            reason = "Mẫu đúng. Nhiệm vụ đã hoàn thành trước đó.";
+            feedback = reason; submissionState = SubmissionState.Accepted; Refresh();
+            return true; // mẫu đúng nhưng không tăng tiến độ đã hoàn thành
+        }
+        Debug.Log("[MissionBoard] Sản phẩm đã xác minh: " + actualLabel + " — " + reaction.name, this);
+        beaker.ForgetReactionEvidence();
+        Advance(); reason = feedback; return true;
     }
-    private bool Reject(string message,out string reason) { reason=message; feedback=message; Refresh(); return false; }
+    private static bool ValidAmount(float value)
+    {
+        return value > 0f && !float.IsNaN(value) && !float.IsInfinity(value);
+    }
+    private static bool SameProduct(SubstanceData a, SubstanceData b)
+    {
+        return a != null && b != null && (a == b || (!string.IsNullOrWhiteSpace(a.Formula) &&
+            !string.IsNullOrWhiteSpace(b.Formula) && string.Equals(a.Formula.Trim(), b.Formula.Trim(), StringComparison.Ordinal)));
+    }
+    private bool Reject(string message, out string reason)
+    {
+        reason = message; feedback = message; submissionState = SubmissionState.Rejected; Refresh(); return false;
+    }
     private void Advance()
     {
-        var m=Active;
-        if (m == null || m.objectives == null || Progress(m)>=m.objectives.Count) return;
-        int count=Progress(m)+1;
-        PlayerPrefs.SetInt(Prefix+"progress."+m.id,count); PlayerPrefs.Save();
-        feedback=count==m.objectives.Count?"Đã hoàn thành nhiệm vụ!":"Đã chấp nhận! Hãy chuẩn bị sản phẩm tiếp theo.";
+        var m = Active;
+        if (m == null || m.objectives == null || Progress(m) >= m.objectives.Count) return;
+        int count = Progress(m) + 1;
+        PlayerPrefs.SetInt(ProgressKey(m),count); PlayerPrefs.Save();
+        submissionState = SubmissionState.Accepted;
+        feedback = count == m.objectives.Count ? "Đã hoàn thành nhiệm vụ!" : "Đã chấp nhận! Hãy chuẩn bị sản phẩm tiếp theo.";
         Refresh();
     }
-    private void Refresh() { if (boardText != null) boardText.text=FormatMission(current,Application.isPlaying); }
-    private string FormatMission(int index,bool runtime)
+    private void Refresh()
     {
-        if (index<0 || index>=MissionCount || reactionMissions[index]==null) return "CHƯA CÓ NHIỆM VỤ\nTải nhiệm vụ từ cơ sở dữ liệu phản ứng";
-        var m=reactionMissions[index]; int total=m.objectives==null?0:m.objectives.Count; int count=runtime?Progress(m):0;
-        string header=$"<b>NHIỆM VỤ {index+1:00} / {MissionCount:00}</b>\nĐộ khó: {VietnameseDifficulty(m.difficulty)}   |   Đã nộp: {count}/{total}\n\n";
-        if (total==0) return header+"Chưa thiết lập mục tiêu";
-        bool complete=count>=total; var o=m.objectives[Mathf.Min(count,total-1)];
-        if (o==null || o.reaction==null) return header+"Hãy chọn dữ liệu phản ứng";
-        string left=Side(o.reaction.reactants,(i)=>!complete&&(i==0?o.hideFirstReactant:o.hideOtherReactants));
-        string right=Side(o.reaction.products,i=>false);
-        string preparation=o.reaction.reactants!=null&&o.reaction.reactants.Count>1?"Trộn chất":"Chuẩn bị";
-        var conditions=new List<string>{o.hidePreparation&&!complete?"_____":preparation};
-        if ((o.reaction.conditions&ReactionCondition.Heat)!=0) conditions.Add("Đun nóng");
-        if ((o.reaction.conditions&ReactionCondition.Electricity)!=0) conditions.Add("Điện phân");
-        if ((o.reaction.conditions&ReactionCondition.Stir)!=0) conditions.Add("Khuấy");
-        if (o.reaction.conditions==ReactionCondition.None) conditions.Add("Kích hoạt điều kiện (ví dụ: khuấy)");
-        return header+$"<b>{left} = {right}</b>\n{string.Join(" + ",conditions)}\n\n"+(complete?"<color=#9BE8B4>HOÀN THÀNH</color>":$"Sản phẩm {count+1}/{total}")+(runtime&&!string.IsNullOrEmpty(feedback)?"\n<size=75%>"+feedback+"</size>":"");
+        if (boardText == null)
+        {
+            Transform existing = transform.Find("Mission Board UI/Mission Viewport/Slide Content/Mission Text");
+            if (existing != null) boardText = existing.GetComponent<TextMeshProUGUI>();
+        }
+        if (boardText == null && generatedCanvas != null)
+            boardText = generatedCanvas.GetComponentsInChildren<TextMeshProUGUI>(true).FirstOrDefault(t => t.name == "Mission Text");
+        if (boardText == null) { if (Application.isPlaying) Debug.LogWarning("[MissionBoard] Không tìm thấy Mission Text. Hãy tạo lại bảng nhiệm vụ.", this); return; }
+        boardText.richText = true;
+        boardText.text = FormatMission(current, Application.isPlaying);
+    }
+    private string FormatMission(int index, bool runtime)
+    {
+        if (index < 0 || index >= MissionCount || reactionMissions[index] == null) return "CHƯA CÓ NHIỆM VỤ\nTải nhiệm vụ từ cơ sở dữ liệu phản ứng";
+        var m = reactionMissions[index]; int total = m.objectives == null ? 0 : m.objectives.Count; int count = runtime ? Progress(m) : 0;
+        bool complete = total > 0 && count >= total;
+        string status = complete ? "<color=#9BE8B4><b>HOÀN THÀNH</b></color>" : "<color=#F0D48A><b>CHƯA HOÀN THÀNH</b></color>";
+        string header = $"<b>NHIỆM VỤ {index+1:00} / {MissionCount:00}</b>   {status}\nĐộ khó: {VietnameseDifficulty(m.difficulty)}   |   Đã nộp: {count}/{total}\n";
+        string result = "<color=#E0E0D4>Thả cốc vào vùng nộp sản phẩm.</color>";
+        if (runtime && !string.IsNullOrEmpty(feedback))
+        {
+            string color = submissionState == SubmissionState.Rejected ? "#FFAAA0" : complete || submissionState == SubmissionState.Accepted ? "#9BE8B4" : "#F0D48A";
+            string prefix = submissionState == SubmissionState.Accepted ? "ĐÚNG: " : submissionState == SubmissionState.Rejected ? "SAI: " : "";
+            result = "<color=" + color + "><b>" + prefix + feedback + "</b></color>";
+        }
+        else if (complete) result = "<color=#9BE8B4>Đã nộp đủ sản phẩm.</color>";
+        if (total == 0) return header + "Chưa thiết lập mục tiêu\n" + result;
+        var o = m.objectives[Mathf.Min(count,total-1)];
+        if (o == null || o.reaction == null) return header + "Hãy chọn dữ liệu phản ứng\n" + result;
+        string left = Side(o.reaction.reactants, i => !complete && (i == 0 ? o.hideFirstReactant : o.hideOtherReactants));
+        string right = Side(o.reaction.products, i => false);
+        string preparation = o.reaction.reactants != null && o.reaction.reactants.Count > 1 ? "Trộn chất" : "Chuẩn bị";
+        var conditions = new List<string> { o.hidePreparation && !complete ? "_____" : preparation };
+        if ((o.reaction.conditions & ReactionCondition.Heat) != 0) conditions.Add("Đun nóng");
+        if ((o.reaction.conditions & ReactionCondition.Electricity) != 0) conditions.Add("Điện phân");
+        if ((o.reaction.conditions & ReactionCondition.Stir) != 0) conditions.Add("Khuấy");
+        if (o.reaction.conditions == ReactionCondition.None) conditions.Add("Kích hoạt điều kiện (ví dụ: khuấy)");
+        return header + $"\n<b>{left} = {right}</b>\n{string.Join(" + ",conditions)}\n" + (complete ? "" : $"Sản phẩm {count+1}/{total}\n") + result;
     }
     private static string VietnameseDifficulty(string difficulty)
     {
@@ -268,7 +340,8 @@ public sealed class MissionBoard : MonoBehaviour
     public void EditorPreview(int index) { if (!Application.isPlaying && boardText!=null) { Undo.RecordObject(boardText,"Xem trước nhiệm vụ");boardText.text=FormatMission(index,false);EditorUtility.SetDirty(boardText); } }
     public void EditorAppend() { Undo.RecordObject(this,"Nhập nhiệm vụ phản ứng");AppendDatabaseMissions();EditorUtility.SetDirty(this); }
     public void EditorLinkTable() { if(submissionTable==null)return; Undo.RecordObject(submissionTable,"Liên kết bảng nhiệm vụ");submissionTable.SetBoard(this);EditorUtility.SetDirty(submissionTable); }
-    public void EditorTestComplete() { if(Application.isPlaying)Advance(); }
+    // Giữ tên cũ cho UnityEvent đã serialize, nhưng tuyệt đối không bỏ qua kiểm tra.
+    public void EditorTestComplete() { Debug.LogWarning("[MissionBoard] Đã tắt chức năng bỏ qua kiểm tra.", this); }
     public void EditorBuildBoard()
     {
         if (Application.isPlaying || EditorUtility.IsPersistent(this)) return;
@@ -464,8 +537,9 @@ public sealed class MissionBoardInspector : Editor
         else
         {
             EditorGUILayout.LabelField("Nhiệm vụ hiện tại",(b.CurrentMissionIndex+1).ToString());
+            EditorGUILayout.LabelField("Đã nộp", b.CurrentProgress + "/" + b.CurrentObjectiveCount);
+            EditorGUILayout.HelpBox(b.SubmissionFeedback, MessageType.Info);
             if(GUILayout.Button("Trước"))b.PreviousMission();if(GUILayout.Button("Tiếp theo"))b.NextMission();
-            if(GUILayout.Button("Thử hoàn thành mục tiêu hiện tại (bỏ qua kiểm tra)"))b.EditorTestComplete();
             if(GUILayout.Button("Đặt lại tiến độ đã lưu")&&EditorUtility.DisplayDialog("Đặt lại nhiệm vụ?","Xóa tiến độ nhiệm vụ của bảng này?","Đặt lại","Hủy"))b.ResetSavedProgress();
         }
     }

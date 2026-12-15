@@ -72,6 +72,18 @@ public class BeakerController : MonoBehaviour
         UpdateVisuals();
     }
 
+    // Unity dừng coroutine khi cốc bị tắt (ví dụ khi đưa vào túi đồ).
+    // Xóa cờ chạy để không chặn nộp nhiệm vụ hoặc phản ứng tiếp theo.
+    // Giữ nguyên thành phần và bằng chứng phản ứng đã tạo được.
+    private void OnDisable()
+    {
+        if (reactionCoroutine != null)
+        {
+            StopCoroutine(reactionCoroutine);
+            reactionCoroutine = null;
+        }
+    }
+
     /// <summary>Cho phép Người dùng chọn trước lượng dung dịch muốn rót</summary>
     public void SetPourAmount(float amountMl)
     {
