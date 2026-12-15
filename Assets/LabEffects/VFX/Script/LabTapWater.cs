@@ -12,9 +12,11 @@ public sealed class LabTapWater : MonoBehaviour
     private bool open;
     private float angle;
     private LabSinkWaterVisual sinkVisual;
+    private BeakerController beaker;
 
     private void Awake()
     {
+        beaker = FindAnyObjectByType<BeakerController>();
         closedRotation = handle.localRotation;
         water.SetActive(false);
         sinkVisual = LabSinkWaterVisual.Create(water.transform);
@@ -33,7 +35,10 @@ public sealed class LabTapWater : MonoBehaviour
                     ? camera.ViewportPointToRay(new Vector3(.5f, .5f, 0))
                     : camera.ScreenPointToRay(mouse.position.ReadValue());
                 if (Physics.Raycast(ray, out var hit, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && hit.collider == handleTarget)
+                {
                     Toggle();
+                    beaker.isCleaning = !beaker.isCleaning;
+                }
             }
         }
 

@@ -24,6 +24,8 @@ public class SelectBottle : MonoBehaviour
 
     [SerializeField] private GameObject pipet;
 
+    private ClickChangePos click;
+
     private void Awake()
     {
         if (cam == null)
@@ -36,6 +38,7 @@ public class SelectBottle : MonoBehaviour
         input = new InputSystem_Actions();
         inventory = FindAnyObjectByType<InventoryManager>();
         pipet = GameObject.FindGameObjectWithTag("Pipet");
+        click = FindAnyObjectByType<ClickChangePos>();
     }
     private void OnEnable()
     {
@@ -197,20 +200,26 @@ public class SelectBottle : MonoBehaviour
         {
             BottleController bottle = hit.collider.GetComponentInParent<BottleController>();
 
-            if (bottle != null && bottle.CompareTag("Bottle"))
+            if (bottle != null && (bottle.CompareTag("Bottle") || bottle.CompareTag("GasBottle")))
             {
                 bottleController = bottle;
+                if(bottleController.CompareTag("GasBottle"))
+                {
+                    player.pipetPlace();
+                }
                 Debug.Log($"Đã chọn bottle {bottle.name}");
-                Vector3 bottlePos = bottle.transform.position;
-                Vector3 pipetPos = new Vector3(bottlePos.x - 0.02f,bottlePos.y + 0.3f,bottlePos.z - 0.02f);
-                Vector3 pipetRotation = new Vector3(0f, -45f, 120f);
-                if(player.isOnDisplayRackSide)
-                    SetPipetPos(pipetPos, pipetRotation);
+
+                if (bottle.CompareTag("Bottle"))
+                {
+                    Vector3 bottlePos = bottle.transform.position;
+                    Vector3 pipetPos = new Vector3(bottlePos.x - 0.02f, bottlePos.y + 0.3f, bottlePos.z - 0.02f);
+                    Vector3 pipetRotation = new Vector3(0f, -45f, 120f);
+                    if (player.isOnDisplayRackSide)
+                        SetPipetPos(pipetPos, pipetRotation);
+                }
             }
             else
             {
-                // FIX: clicked something that is not a bottle -> release the
-                // old selection instead of silently keeping it forever
                 if (bottleController != null) ResetSelectBottle();
             }
         }
@@ -242,6 +251,12 @@ public class SelectBottle : MonoBehaviour
             return;
         }
 
+        if(bottleController.CompareTag("GasBottle"))
+        {
+            click.hasMiniGas = false;
+            click.AirConduct_Normal();
+        }
+
         PickupItem itemToPick = bottleController.GetComponent<PickupItem>();
         if (itemToPick != null) 
         { 
@@ -253,5 +268,33 @@ public class SelectBottle : MonoBehaviour
             return;
         }
         Debug.Log("Chưa chọn vật phẩm cần lấy!");
+    }
+    public void ChangePosToTable()
+    {
+        if (bottleController == null)
+            return;
+        if (bottleController.gameObject.CompareTag("GasBottle"))
+        {
+            if (click != null && !click.hasMiniGas)
+            {
+                click.AirConduct_ReadyPos();
+                Vector3 pos = new Vector3(-4.109f, 1.18023f, 10.336f);
+                bottleController.transform.position = pos;
+                click.hasMiniGas = true;
+            }
+            else
+                Debug.Log("Đã có MiniGas tại điểm ready, vui lòng lấy về trước khi chuyển bình!");
+        }
+        player.SwitchToCamTable1();
+    }
+    public void StartPour()
+    {
+        if(bottleController != null)
+            bottleController.StartHoldPour();
+    }
+    public void StopPour()
+    {
+        if (bottleController != null)
+            bottleController.StopHoldPour();
     }
 }

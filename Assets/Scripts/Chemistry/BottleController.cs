@@ -12,9 +12,87 @@ public class BottleController : MonoBehaviour
     [SerializeField] private Renderer liquidRenderer;     // Mesh chất lỏng bên trong chai
     [SerializeField] private Transform liquidTransform;    // Transform để scale mực nước Y
 
+    [Header("Bơm Hold sang Beaker")]
+    [SerializeField] private BeakerController targetBeaker;
+    [SerializeField] private float holdRateMlPerSec = 1f;
+    [SerializeField] private float stepChunkMl = 0.1f;
+
+    private bool isHoldingPour = false;
+    private float accumulatedMl = 0f;
+
     private void Start()
     {
         UpdateVisuals();
+    }
+
+    private void Update()
+    {
+        if (!isHoldingPour) return;
+
+        if (targetBeaker == null)
+            targetBeaker = FindAnyObjectByType<BeakerController>();
+
+        if (targetBeaker == null || currentVolumeMl <= 0f)
+        {
+            StopHoldPour();
+            return;
+        }
+
+        accumulatedMl += holdRateMlPerSec * Time.deltaTime;
+
+        while (accumulatedMl >= stepChunkMl && currentVolumeMl > 0f)
+        {
+            accumulatedMl -= stepChunkMl;
+            float extracted = ExtractLiquid(stepChunkMl, out SubstanceData sub);
+            if (extracted > 0f && sub != null)
+            {
+                targetBeaker.AddSubstance(sub, extracted);
+            }
+            else
+            {
+                StopHoldPour();
+                break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Bắt đầu giữ để bơm 1ml/giây sang Beaker
+    /// </summary>
+    public void StartHoldPour()
+    {
+        if (targetBeaker == null)
+            targetBeaker = FindAnyObjectByType<BeakerController>();
+
+        isHoldingPour = true;
+
+        if (targetBeaker != null)
+            targetBeaker.SetHoldPouring(true);
+    }
+
+    public void StopHoldPour()
+    {
+        if (accumulatedMl > 0.001f && currentVolumeMl > 0f)
+        {
+            if (targetBeaker == null)
+                targetBeaker = FindAnyObjectByType<BeakerController>();
+
+            float remaining = Mathf.Min(accumulatedMl, currentVolumeMl);
+            float extracted = ExtractLiquid(remaining, out SubstanceData sub);
+            if (extracted > 0f && sub != null && targetBeaker != null)
+            {
+                targetBeaker.AddSubstance(sub, extracted);
+            }
+        }
+
+        accumulatedMl = 0f;
+        isHoldingPour = false;
+        UpdateVisuals();
+
+        if (targetBeaker != null)
+        {
+            targetBeaker.SetHoldPouring(false); // Bên trong đã tự gọi TryStartReaction() sau khi mở khóa
+        }
     }
 
     /// <summary>
@@ -74,7 +152,7 @@ public class BottleController : MonoBehaviour
             {
                 mat.color = liquidColor;
             }
-            Debug.Log($"Màu hiện tại là "+liquidColor+" Material hien tai la"+mat);
+            Debug.Log($"Màu hiện tại là " + liquidColor + " Material hien tai la" + mat);
         }
     }
 

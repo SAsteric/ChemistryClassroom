@@ -26,6 +26,8 @@ public class BeakerController : MonoBehaviour
     [SerializeField] private float liftHeight = 0.1f;
     [SerializeField] private float liftDuration = 0.25f;
     [SerializeField] private bool useLocalSpace = true;
+    private bool isHoldPouringInProgress = false;
+    public bool isCleaning = false;
     private Coroutine pourRoutine;
 
     [Header("Phản ứng từ từ / Gradual reaction")]
@@ -126,9 +128,13 @@ public class BeakerController : MonoBehaviour
     {
         if (!isAtSinkArea)
             return;
+        if(!isCleaning)
+        {
+            Debug.Log("Bạn chưa bật nước!");
+            return;
+        }    
         if (pourRoutine != null)
             StopCoroutine(pourRoutine);
-
         pourRoutine = StartCoroutine(PourRoutine());
         ClearBeaker();
     }
@@ -226,12 +232,21 @@ public class BeakerController : MonoBehaviour
     }
 
     //Logic Phản Ứng & Hiển Thị (Visuals)
-
-    private void TryStartReaction()
+    public void SetHoldPouring(bool isPouring)
     {
+        isHoldPouringInProgress = isPouring;
+
+        // Khi vừa thả nút (bơm xong), kiểm tra và kích hoạt phản ứng nếu đủ điều kiện
+        if (!isHoldPouringInProgress)
+        {
+            TryStartReaction();
+        }
+    }
+    public void TryStartReaction()
+    {
+        if (isHoldPouringInProgress) return;
         if (reactionCoroutine != null) return;
         if (reactionDatabase == null || substanceVolumes.Count == 0) return;
-        if (currentCondition == ReactionCondition.None) return;
 
         var presentSubstances = new HashSet<SubstanceData>(substanceVolumes.Keys);
         ReactionData bestReaction = reactionDatabase.FindBest(presentSubstances, currentCondition);
@@ -286,11 +301,7 @@ public class BeakerController : MonoBehaviour
         }
 
         reactionCoroutine = null;
-
-        if (currentCondition == ReactionCondition.None)
-            Debug.Log("Tạm dừng phản ứng - bật điều kiện (khuấy/đun/điện phân) để tiếp tục.");
-        else
-            Debug.Log("Phản ứng hoàn tất!");
+        Debug.Log("Phản ứng hoàn tất!");
     }
 
     // Tiêu hao `scale` của mỗi reactant và sinh sản phẩm theo đúng tỉ lệ

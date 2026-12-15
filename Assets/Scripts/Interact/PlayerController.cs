@@ -356,7 +356,7 @@ public class PlayerController : MonoBehaviour
     {
         onCam1 = false; onCam2 = false; onDisplay = false; onEquipment = false;
     }
-    private void pipetPlace()
+    public void pipetPlace()
     {
         readyToDispense = pipetController.heldVolumeMl > 0;
         if (!readyToDispense)
