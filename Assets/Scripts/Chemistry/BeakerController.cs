@@ -18,6 +18,16 @@ public class BeakerController : MonoBehaviour
     [SerializeField] private Transform liquidTransform;       // Transform mực nước (Scale Y)
     [SerializeField] private Transform vfxSpawnPoint;
 
+    [Header("Cấu hình nghiêng đổ nước")]
+    public float tiltAngleZ = -35f;
+    public float tiltDuration = 0.35f;
+    public float holdDuration = 0.6f;
+    public float returnDuration = 0.35f;
+    [SerializeField] private float liftHeight = 0.1f;
+    [SerializeField] private float liftDuration = 0.25f;
+    [SerializeField] private bool useLocalSpace = true;
+    private Coroutine pourRoutine;
+
     [Header("Phản ứng từ từ / Gradual reaction")]
     [Tooltip("Thời gian (giây) để phản ứng chuyển hóa hết lượng chất đang có, tính từ lúc điều kiện được kích hoạt.")]
     [SerializeField] private float reactionDuration = 4f;
@@ -32,14 +42,16 @@ public class BeakerController : MonoBehaviour
 
     // Phản ứng đang chạy từ từ (null = không có phản ứng nào đang chạy)
     private Coroutine reactionCoroutine;
+    private Rigidbody rb;
 
+    public bool isAtSinkArea;
     private void Awake()
     {
         if (reactionDatabase == null)
         {
             reactionDatabase = ReactionDatabase.Load();
         }
-
+        rb = GetComponent<Rigidbody>();
         UpdateVisuals();
     }
 
@@ -110,6 +122,96 @@ public class BeakerController : MonoBehaviour
         currentVolumeMl = 0f;
         UpdateVisuals();
     }
+    public void PourHorizontalTilt()
+    {
+        if (!isAtSinkArea)
+            return;
+        if (pourRoutine != null)
+            StopCoroutine(pourRoutine);
+
+        pourRoutine = StartCoroutine(PourRoutine());
+        ClearBeaker();
+    }
+
+    private IEnumerator PourRoutine()
+    {
+        bool previousKinematic = false;
+        if (rb != null)
+        {
+            previousKinematic = rb.isKinematic;
+            rb.isKinematic = true;
+        }
+
+        Vector3 startPos = useLocalSpace ? transform.localPosition : transform.position;
+        Vector3 liftedPos = startPos + Vector3.up * liftHeight;
+
+        Quaternion startRot = transform.localRotation;
+        Quaternion targetRot = startRot * Quaternion.Euler(0f, 0f, tiltAngleZ);
+
+        // 1. Nâng beaker cao lên trước khi đổ
+        float t = 0f;
+        while (t < liftDuration)
+        {
+            t += Time.deltaTime;
+            float smooth = Mathf.SmoothStep(0f, 1f, t / liftDuration);
+            Vector3 currentPos = Vector3.Lerp(startPos, liftedPos, smooth);
+
+            if (useLocalSpace) transform.localPosition = currentPos;
+            else transform.position = currentPos;
+
+            yield return null;
+        }
+        if (useLocalSpace) transform.localPosition = liftedPos;
+        else transform.position = liftedPos;
+
+        // 2. Nghiêng đổ nước
+        t = 0f;
+        while (t < tiltDuration)
+        {
+            t += Time.deltaTime;
+            float smooth = Mathf.SmoothStep(0f, 1f, t / tiltDuration);
+            transform.localRotation = Quaternion.Slerp(startRot, targetRot, smooth);
+            yield return null;
+        }
+        transform.localRotation = targetRot;
+
+        if (holdDuration > 0f)
+            yield return new WaitForSeconds(holdDuration);
+
+        // 3. Trả góc nghiêng về ban đầu
+        t = 0f;
+        while (t < returnDuration)
+        {
+            t += Time.deltaTime;
+            float smooth = Mathf.SmoothStep(0f, 1f, t / returnDuration);
+            transform.localRotation = Quaternion.Slerp(targetRot, startRot, smooth);
+            yield return null;
+        }
+        transform.localRotation = startRot;
+
+        // 4. Hạ beaker về vị trí ban đầu
+        t = 0f;
+        while (t < liftDuration)
+        {
+            t += Time.deltaTime;
+            float smooth = Mathf.SmoothStep(0f, 1f, t / liftDuration);
+            Vector3 currentPos = Vector3.Lerp(liftedPos, startPos, smooth);
+
+            if (useLocalSpace) transform.localPosition = currentPos;
+            else transform.position = currentPos;
+
+            yield return null;
+        }
+        if (useLocalSpace) transform.localPosition = startPos;
+        else transform.position = startPos;
+
+        if (rb != null)
+        {
+            rb.isKinematic = previousKinematic;
+        }
+
+        pourRoutine = null;
+    }
 
     public void SetCondition(ReactionCondition condition, bool active)
     {
@@ -127,16 +229,14 @@ public class BeakerController : MonoBehaviour
 
     private void TryStartReaction()
     {
-        if (reactionCoroutine != null) return;   // đã có phản ứng đang chạy
+        if (reactionCoroutine != null) return;
         if (reactionDatabase == null || substanceVolumes.Count == 0) return;
-        if (currentCondition == ReactionCondition.None) return;   // chưa có cò kích hoạt
+        if (currentCondition == ReactionCondition.None) return;
 
         var presentSubstances = new HashSet<SubstanceData>(substanceVolumes.Keys);
         ReactionData bestReaction = reactionDatabase.FindBest(presentSubstances, currentCondition);
         if (bestReaction == null) return;
 
-        // Lượng tối đa có thể chuyển hóa, tính lúc kích hoạt. Mỗi tick chỉ
-        // chuyển hóa một phần của lượng này nên màu đổi DẦN, không nhảy cóc.
         float startScale = GetLimitingReactionScale(bestReaction);
         if (startScale <= 0f || startScale == float.MaxValue) return;
 
@@ -374,5 +474,15 @@ public class BeakerController : MonoBehaviour
 
         electrolysis.ReceiveSolution(substanceVolumes);
         ClearBeaker();
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("BottleInSink"))
+            isAtSinkArea = false;
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("BottleInSink"))
+            isAtSinkArea = true;
     }
 }

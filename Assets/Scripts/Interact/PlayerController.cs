@@ -29,6 +29,8 @@ public class PlayerController : MonoBehaviour
     public Vector3 tableRotation2;
     public Vector3 displayPosition;
     public Vector3 displayRotation;
+    public Vector3 sinkPosition;
+    public Vector3 sinkRotation;
     public bool isOnTable = false;
     public bool isOnDisplayRackSide = false;
 
@@ -40,6 +42,8 @@ public class PlayerController : MonoBehaviour
     // electrolysis machine) through BeakerPosOnTable. Set via
     // SwitchToEquipmentView so the LEFT arrow knows to go back to cam2.
     public bool onEquipment = false;
+    public bool isAtSink = false;
+    public bool isUsingSink = false;
     [SerializeField] private GameObject pipet;
 
     [Header("Cấu hình chuyển Camera")]
@@ -106,16 +110,18 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
-        
-        if (!isOnTable) { ProcessLook(lookInput);}
+
+        if (!isOnTable && !isUsingSink && !onEquipment)
+        {
+            ProcessLook(lookInput);
+        }
     }
 
     private void FixedUpdate()
     {
-        Vector2 moveInput;
-        if (!isOnTable)
+        if (!isOnTable && !isUsingSink && !onEquipment)
         {
-            moveInput = input.Player.Move.ReadValue<Vector2>();
+            Vector2 moveInput = input.Player.Move.ReadValue<Vector2>();
             PlayerMove(moveInput);
         }
     }
@@ -145,11 +151,20 @@ public class PlayerController : MonoBehaviour
     }
     private void OnInteract(InputAction.CallbackContext context)
     {
-        if (!isOnTable) 
+        if (!isOnTable && !isUsingSink && !onEquipment)
         {
-            inventory.UnequipCurrent();
+            if (inventory != null)
+                inventory.UnequipCurrent();
+
+            if (isAtSink)
+            {
+                EnterSinkView();
+                return;
+            }
+
             InteractWith();
         }
+
         if (cam == null)
             return;
 
@@ -161,15 +176,20 @@ public class PlayerController : MonoBehaviour
             if (hit.collider.gameObject.CompareTag("Door"))
             {
                 DoorOpen door = hit.collider.GetComponentInParent<DoorOpen>();
-                if (door.isOpen)
-                    door.Close();
-                else
-                    door.Open();
+                if (door != null)
+                {
+                    if (door.isOpen)
+                        door.Close();
+                    else
+                        door.Open();
+                }
             }
         }
     }
     private void OnExitTable(InputAction.CallbackContext context)
     {
+        isUsingSink = false;
+        onEquipment = false;
         ExitTableMode();
     }
     private void OnSwitchSideLeft(InputAction.CallbackContext context)
@@ -223,7 +243,19 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log("Đã vào bàn pha chế!");
     }
+    private void EnterSinkView()
+    {
+        isUsingSink = true;
+        if (rb != null)
+            rb.isKinematic = true;
 
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        if (blockDisplay != null)
+            blockDisplay.SetActive(false);
+
+        SwitchToSink();
+    }
     private void ExitTableMode()
     {
         isOnTable = false;
@@ -281,6 +313,11 @@ public class PlayerController : MonoBehaviour
 
         StartMoveCamera(targetLocalPos, targetEulerRot);
     }
+    public void SwitchToSink()
+    {
+        ResetStateCamera();
+        StartMoveCamera(sinkPosition, sinkRotation);
+    }
 
     public void StartMoveCamera(Vector3 targetLocalPos, Vector3 targetEulerRot)
     {
@@ -319,7 +356,6 @@ public class PlayerController : MonoBehaviour
     {
         onCam1 = false; onCam2 = false; onDisplay = false; onEquipment = false;
     }
-
     private void pipetPlace()
     {
         readyToDispense = pipetController.heldVolumeMl > 0;
@@ -340,5 +376,15 @@ public class PlayerController : MonoBehaviour
             Vector3 rot = new Vector3(0f, -45f, 120f);
             selected.SetPipetPos(pos, rot);
         }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.gameObject.CompareTag("StandingAtSink"))
+            isAtSink = true;
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("StandingAtSink"))
+            isAtSink = false;
     }
 }

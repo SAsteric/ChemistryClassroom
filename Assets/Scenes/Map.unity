@@ -5928,7 +5928,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b692de525e4080743b26a254a286cda4, type: 3}
       propertyPath: m_Name
-      value: Acrylic Display Stand
+      value: DisplayStand
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -5938,7 +5938,10 @@ PrefabInstance:
     - {fileID: 7662430768406964850, guid: b692de525e4080743b26a254a286cda4, type: 3}
     - {fileID: -7288743995862349263, guid: b692de525e4080743b26a254a286cda4, type: 3}
     - {fileID: 6289423088242507962, guid: b692de525e4080743b26a254a286cda4, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: b692de525e4080743b26a254a286cda4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 629683628}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -8063040003371945349, guid: b692de525e4080743b26a254a286cda4, type: 3}
       insertIndex: -1
@@ -6509,6 +6512,8 @@ MonoBehaviour:
   onCam1: 0
   onCam2: 0
   onEquipment: 0
+  isAtSink: 0
+  isUsingSink: 0
   pipet: {fileID: 0}
   camMoveDuration: 0.5
 --- !u!136 &150068119
@@ -16620,7 +16625,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8644284845318963540, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
       propertyPath: m_Name
-      value: PF_Beaker_Liquid_Demo
+      value: Beaker
       objectReference: {fileID: 0}
     - target: {fileID: 8644284845318963540, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
       propertyPath: m_Layer
@@ -17170,7 +17175,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
       propertyPath: m_Name
-      value: Electrolysis_Apparatus
+      value: ElectrolysisMachine
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 907d6b9c14538e542993a8359a27732a, type: 3}
       propertyPath: m_TagString
@@ -28269,7 +28274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2763e2f6b525d01438ac4014c83bf051, type: 3}
       propertyPath: m_Name
-      value: Mini_Gas_Cylinder_He
+      value: MiniGas
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2763e2f6b525d01438ac4014c83bf051, type: 3}
       propertyPath: m_Layer
@@ -29980,12 +29985,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 629683624}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.4227527, z: 0, w: 0.9062451}
-  m_LocalPosition: {x: -2.034, y: 1.676, z: 9.989}
-  m_LocalScale: {x: 1, y: 1, z: 0.72583}
+  m_LocalRotation: {x: 0, y: -0.00000086426735, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.31533337, z: 0}
+  m_LocalScale: {x: 0.6666667, y: 0.6666667, z: 0.4838867}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1400148784}
   m_LocalEulerAnglesHint: {x: 0, y: -50.017, z: 0}
 --- !u!1 &629916946
 GameObject:
@@ -43406,7 +43411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357238664930371632, guid: 35a0ff405c028a84ea19cdd98c893fd9, type: 3}
       propertyPath: m_Name
-      value: Glass_Lab_test_tube (3)
+      value: GlassTube
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -53496,7 +53501,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357238664930371632, guid: 35a0ff405c028a84ea19cdd98c893fd9, type: 3}
       propertyPath: m_Name
-      value: Glass_Lab_test_tube (4)
+      value: GlassTube
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54103,7 +54108,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d1b4530c767dc244c9301875e43ee0bb, type: 3}
       propertyPath: m_Name
-      value: Spirit_Lamp_Stand
+      value: HeatLampBase
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d1b4530c767dc244c9301875e43ee0bb, type: 3}
       propertyPath: m_TagString
@@ -55119,6 +55124,7 @@ MonoBehaviour:
   comboSpeedBonus: 1.5
   currentVolumeMl: 0
   currentCondition: 0
+  isAtSinkArea: 0
 --- !u!4 &1118137243 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8516566898501353154, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
@@ -56095,7 +56101,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357238664930371632, guid: 35a0ff405c028a84ea19cdd98c893fd9, type: 3}
       propertyPath: m_Name
-      value: Glass_Lab_test_tube
+      value: GlassTube
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65926,7 +65932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8364238071648654423, guid: 88712e93745d35d409c74f64fa8b11be, type: 3}
       propertyPath: m_Name
-      value: Glass_medical_dropper 1
+      value: Pipet
       objectReference: {fileID: 0}
     - target: {fileID: 8364238071648654423, guid: 88712e93745d35d409c74f64fa8b11be, type: 3}
       propertyPath: m_TagString
@@ -69706,6 +69712,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1395296179}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1400148784 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b692de525e4080743b26a254a286cda4, type: 3}
+  m_PrefabInstance: {fileID: 138981321}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1401620384
 GameObject:
   m_ObjectHideFlags: 0
@@ -80076,7 +80087,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357238664930371632, guid: 35a0ff405c028a84ea19cdd98c893fd9, type: 3}
       propertyPath: m_Name
-      value: Glass_Lab_test_tube (2)
+      value: GlassTube
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -99106,7 +99117,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357238664930371632, guid: 35a0ff405c028a84ea19cdd98c893fd9, type: 3}
       propertyPath: m_Name
-      value: Glass_Lab_test_tube (1)
+      value: GlassTube
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -99916,7 +99927,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5366629739369844510, guid: 87fe837b2b050224b8d3ac818dffa4fe, type: 3}
       propertyPath: m_Name
-      value: Mini_Gas_Aeration_Tube
+      value: AirConduct
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -100313,7 +100324,6 @@ SceneRoots:
   - {fileID: 780400788}
   - {fileID: 28825508}
   - {fileID: 138981321}
-  - {fileID: 629683628}
   - {fileID: 1332361235}
   - {fileID: 1661577475}
   - {fileID: 2090981211}
