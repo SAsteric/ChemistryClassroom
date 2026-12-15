@@ -1,37 +1,59 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
 public class HoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    [SerializeField] private UnityEvent onHoldStart;
-    [SerializeField] private UnityEvent onHoldEnd;
+    [SerializeField] private UnityEvent onHoldStart = new UnityEvent();
+    [SerializeField] private UnityEvent onHoldEnd = new UnityEvent();
+    private bool isHolding;
+    private int holdingPointer;
+    private Func<bool> canHold;
+    public bool IsHolding => isHolding;
 
-    private bool isHolding = false;
-
+    // Cho phép HUD tạo nút ở runtime mà vẫn dùng chính HoldButton của team.
+    public void Bind(UnityAction start, UnityAction end, Func<bool> guard = null)
+    {
+        CancelHold();
+        if (onHoldStart == null) onHoldStart = new UnityEvent();
+        if (onHoldEnd == null) onHoldEnd = new UnityEvent();
+        onHoldStart.AddListener(start);
+        onHoldEnd.AddListener(end);
+        canHold = guard;
+    }
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (isHolding) return;
+        if (isHolding || eventData.button != PointerEventData.InputButton.Left ||
+            (canHold != null && !canHold())) return;
+        holdingPointer = eventData.pointerId;
         isHolding = true;
         onHoldStart?.Invoke();
-        Debug.Log("Đang giữ: " + isHolding);
     }
-
     public void OnPointerUp(PointerEventData eventData)
+    {
+        if (isHolding && eventData.pointerId == holdingPointer) CancelHold();
+    }
+    public void CancelHold()
     {
         if (!isHolding) return;
         isHolding = false;
         onHoldEnd?.Invoke();
-        Debug.Log("Đang giữ: " + isHolding);
     }
-
-    private void OnDisable()
+    private void Update()
     {
-        // Tránh kẹt trạng thái giữ nút nếu UI bị ẩn giữa chừng
-        if (isHolding)
-        {
-            isHolding = false;
-            onHoldEnd?.Invoke();
-        }
+        if (isHolding && canHold != null && !canHold()) CancelHold();
+    }
+    private void OnDisable() => CancelHold();
+    private void OnApplicationFocus(bool focus) { if (!focus) CancelHold(); }
+    private void OnApplicationPause(bool paused) { if (paused) CancelHold(); }
+
+    public bool HasLegacyGasEvent()
+    {
+        if (onHoldStart == null) return false;
+        for (int i = 0; i < onHoldStart.GetPersistentEventCount(); i++)
+            if (onHoldStart.GetPersistentTarget(i) is SelectBottle &&
+                onHoldStart.GetPersistentMethodName(i) == "StartPour") return true;
+        return false;
     }
 }

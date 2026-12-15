@@ -34,13 +34,10 @@ public class PlayerController : MonoBehaviour
     public bool isOnTable = false;
     public bool isOnDisplayRackSide = false;
 
-    //Lưu trạng thái camera
+    // Lưu trạng thái camera
     public bool onCam1 = false;
     public bool onCam2 = false;
     private bool onDisplay = false;
-    // True while the camera is zoomed onto a table machine (heatlamp /
-    // electrolysis machine) through BeakerPosOnTable. Set via
-    // SwitchToEquipmentView so the LEFT arrow knows to go back to cam2.
     public bool onEquipment = false;
     public bool isAtSink = false;
     public bool isUsingSink = false;
@@ -49,6 +46,18 @@ public class PlayerController : MonoBehaviour
     [Header("Cấu hình chuyển Camera")]
     public float camMoveDuration = 0.5f;
     private Coroutine moveCamCoroutine;
+
+    // Chỉ lưu MỘT LẦN lúc bắt đầu tương tác, không lưu lại ở mỗi góc camera.
+    private bool interactionPoseSaved;
+    private Vector3 savedPlayerPosition;
+    private Quaternion savedPlayerRotation;
+    private Vector3 savedCameraLocalPosition;
+    private Quaternion savedCameraLocalRotation;
+    private float savedLookPitch;
+    private bool savedKinematic;
+    private bool savedDetectCollisions;
+    private bool savedAtSink;
+    private bool exitingInteraction;
 
     private void Awake()
     {
@@ -79,7 +88,7 @@ public class PlayerController : MonoBehaviour
             cam.transform.localRotation = Quaternion.identity;
         }
 
-        blockDisplay.SetActive(true);
+        if (blockDisplay != null) blockDisplay.SetActive(true);
     }
     private void Start()
     {
@@ -105,13 +114,17 @@ public class PlayerController : MonoBehaviour
         input.Player.OnScreenLeft.performed -= OnSwitchSideLeft;
         input.Player.OnScreenRight.performed -= OnSwitchSideRight;
         input.Disable();
+        CancelCameraMove();
+        // Nếu controller bị tắt giữa chừng, không để lại Rigidbody bị khóa.
+        if (interactionPoseSaved)
+            ExitTableMode();
     }
 
     private void Update()
     {
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
 
-        if (!isOnTable && !isUsingSink && !onEquipment)
+        if (!isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
         {
             ProcessLook(lookInput);
         }
@@ -119,7 +132,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!isOnTable && !isUsingSink && !onEquipment)
+        if (!isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
         {
             Vector2 moveInput = input.Player.Move.ReadValue<Vector2>();
             PlayerMove(moveInput);
@@ -128,6 +141,7 @@ public class PlayerController : MonoBehaviour
 
     private void PlayerMove(Vector2 movement)
     {
+        if (rb == null || rb.isKinematic) return;
         Vector3 moveDirection = transform.right * movement.x + transform.forward * movement.y;
         moveDirection.Normalize(); // Đảm bảo di chuyển chéo không bị nhanh hơn
 
@@ -151,6 +165,7 @@ public class PlayerController : MonoBehaviour
     }
     private void OnInteract(InputAction.CallbackContext context)
     {
+        if (exitingInteraction) return;
         if (!isOnTable && !isUsingSink && !onEquipment)
         {
             if (inventory != null)
@@ -186,16 +201,24 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+    // Giữ nguyên chữ ký: HUD.Navigation gọi chính hàm này qua reflection.
     private void OnExitTable(InputAction.CallbackContext context)
     {
-        isUsingSink = false;
-        onEquipment = false;
+        ExitInteraction();
+    }
+
+    // API công khai cho UI mới. Phím Exit và nút X cũ vẫn đi cùng một đường.
+    public void ExitInteraction()
+    {
+        if (exitingInteraction || (!isOnTable && !isUsingSink && !onEquipment && !interactionPoseSaved))
+            return;
         ExitTableMode();
     }
+
     private void OnSwitchSideLeft(InputAction.CallbackContext context)
     {
-        // Zoomed onto the heatlamp / electrolysis machine: go back to the
-        // table that holds both machines (cam2), not the middle table.
+        if (!isOnTable || isUsingSink || exitingInteraction) return;
+        // Máy -> bàn 2, bàn 2 -> bàn 1, bàn 1 -> kệ.
         if (onEquipment)
             SwitchToCamTable2();
         else if (onCam1)
@@ -205,6 +228,7 @@ public class PlayerController : MonoBehaviour
     }
     private void OnSwitchSideRight(InputAction.CallbackContext context)
     {
+        if (!isOnTable || isUsingSink || exitingInteraction) return;
         if (onCam1)
             SwitchToCamTable2();
         else if (onDisplay)
@@ -232,40 +256,125 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    private void SaveInteractionPose()
+    {
+        if (interactionPoseSaved) return;
+        savedPlayerPosition = transform.position;
+        savedPlayerRotation = transform.rotation;
+        savedLookPitch = xRotation;
+        savedAtSink = isAtSink;
+        if (cam != null)
+        {
+            savedCameraLocalPosition = cam.transform.localPosition;
+            savedCameraLocalRotation = cam.transform.localRotation;
+        }
+        if (rb != null)
+        {
+            savedKinematic = rb.isKinematic;
+            savedDetectCollisions = rb.detectCollisions;
+            if (!rb.isKinematic)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+            rb.isKinematic = true;
+            // Camera cũ dịch chuyển cả player: không cho collider player
+            // đẩy đồ vật hoặc chạm vào bàn trong chế độ quan sát.
+            rb.detectCollisions = false;
+        }
+        interactionPoseSaved = true;
+    }
+
     private void EnterTableMode()
     {
+        SaveInteractionPose();
         isOnTable = true;
-        rb.isKinematic = true;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        blockDisplay.SetActive(false);
+        if (blockDisplay != null) blockDisplay.SetActive(false);
 
         Debug.Log("Đã vào bàn pha chế!");
     }
     private void EnterSinkView()
     {
+        SaveInteractionPose();
         isUsingSink = true;
-        if (rb != null)
-            rb.isKinematic = true;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        if (blockDisplay != null)
-            blockDisplay.SetActive(false);
+        if (blockDisplay != null) blockDisplay.SetActive(false);
 
         SwitchToSink();
     }
     private void ExitTableMode()
     {
-        isOnTable = false;
-        rb.isKinematic = false;
+        if (exitingInteraction) return;
+        exitingInteraction = true;
+        CancelCameraMove();
+        bool wasEquipment = onEquipment;
+        // Trả hóa chất từ máy về cốc giống đường quay về bàn 2, nhưng
+        // KHÔNG chạy camera tới bàn 2 trước khi trả người chơi về chỗ đứng.
+        try
+        {
+            if (wasEquipment) RestoreBeakerAtTable2();
+        }
+        finally
+        {
+            // Không để lỗi của máy/cốc làm người chơi bị mắc trong chế độ xem.
+            isOnTable = false;
+            isUsingSink = false;
+            isOnDisplayRackSide = false;
+            ResetStateCamera();
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        blockDisplay.SetActive(true);
-
-        Debug.Log("Đã rời bàn pha chế!");
+            if (interactionPoseSaved)
+            {
+                // Di chuyển khi Rigidbody vẫn kinematic và không va chạm.
+                if (rb != null)
+                {
+                    rb.isKinematic = true;
+                    rb.detectCollisions = false;
+                    rb.position = savedPlayerPosition;
+                    rb.rotation = savedPlayerRotation;
+                }
+                transform.SetPositionAndRotation(savedPlayerPosition, savedPlayerRotation);
+                if (cam != null)
+                {
+                    cam.transform.localPosition = savedCameraLocalPosition;
+                    cam.transform.localRotation = savedCameraLocalRotation;
+                }
+                xRotation = savedLookPitch;
+                isAtSink = savedAtSink;
+                if (blockDisplay != null) blockDisplay.SetActive(true);
+                Physics.SyncTransforms();
+                if (rb != null)
+                {
+                    rb.detectCollisions = savedDetectCollisions;
+                    rb.isKinematic = savedKinematic;
+                    if (!rb.isKinematic)
+                    {
+                        rb.linearVelocity = Vector3.zero;
+                        rb.angularVelocity = Vector3.zero;
+                        rb.WakeUp();
+                    }
+                }
+                interactionPoseSaved = false;
+            }
+            else
+            {
+                // Các đường vào trong script này luôn lưu pose. Nếu có script
+                // ngoài sửa trực tiếp flags, không đoán vị trí thoát an toàn.
+                if (blockDisplay != null) blockDisplay.SetActive(true);
+                if (rb != null && rb.isKinematic)
+                    rb.isKinematic = false;
+                Debug.LogWarning("[PlayerController] Không có vị trí đứng đã lưu.", this);
+            }
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            exitingInteraction = false;
+            Debug.Log("Đã rời bàn pha chế!");
+        }
     }
 
     public void SwitchToCamTable1()
@@ -275,8 +384,17 @@ public class PlayerController : MonoBehaviour
         onCam1 = true;
 
         StartMoveCamera(tablePosition1, tableRotation1);
-        BeakerPos.MoveBeakerTo(BeakerPos.MatPos1);
+        if (BeakerPos != null) BeakerPos.MoveBeakerTo(BeakerPos.MatPos1);
         pipetPlace();
+    }
+
+    private void RestoreBeakerAtTable2()
+    {
+        BeakerController beaker = BeakerPos != null ? BeakerPos.GetComponent<BeakerController>() : null;
+        if (beaker == null) beaker = FindAnyObjectByType<BeakerController>();
+        ElectrolysisVisual visual = FindAnyObjectByType<ElectrolysisVisual>();
+        if (visual != null && beaker != null) visual.AddAllToBeaker(beaker);
+        if (BeakerPos != null) BeakerPos.MoveBeakerTo(BeakerPos.MatPos2);
     }
 
     public void SwitchToCamTable2()
@@ -284,12 +402,8 @@ public class PlayerController : MonoBehaviour
         isOnDisplayRackSide = false;
         ResetStateCamera();
         onCam2 = true;
-        BeakerController beaker = FindAnyObjectByType<BeakerController>();
-        ElectrolysisVisual visual = FindAnyObjectByType<ElectrolysisVisual>();
-        visual.AddAllToBeaker(beaker);
-
+        RestoreBeakerAtTable2();
         StartMoveCamera(tablePosition2, tableRotation2);
-        BeakerPos.MoveBeakerTo(BeakerPos.MatPos2);
     }
 
     public void SwitchToCamDisplayStand()
@@ -301,12 +415,11 @@ public class PlayerController : MonoBehaviour
         StartMoveCamera(displayPosition, displayRotation);
     }
 
-    // Zoom onto one of the table machines (heatlamp / electrolysis machine).
-    // Same as the other Switch methods but marks the state as onEquipment,
-    // so OnSwitchSideLeft (and the HUD left arrow) returns to cam2 - the
-    // table the machines sit on - instead of the middle table (table1).
+    // Zoom vào máy đun / điện phân; không ghi đè pose đứng ban đầu.
     public void SwitchToEquipmentView(Vector3 targetLocalPos, Vector3 targetEulerRot)
     {
+        if (exitingInteraction || isUsingSink) return;
+        if (!isOnTable) EnterTableMode();
         isOnDisplayRackSide = false;
         ResetStateCamera();
         onEquipment = true;
@@ -319,36 +432,51 @@ public class PlayerController : MonoBehaviour
         StartMoveCamera(sinkPosition, sinkRotation);
     }
 
+    private void CancelCameraMove()
+    {
+        if (moveCamCoroutine == null) return;
+        StopCoroutine(moveCamCoroutine);
+        moveCamCoroutine = null;
+    }
+
     public void StartMoveCamera(Vector3 targetLocalPos, Vector3 targetEulerRot)
     {
-        if (moveCamCoroutine != null)
+        if (exitingInteraction || cam == null) return;
+        // Hỗ trợ đường gọi trực tiếp từ UnityEvent mà vẫn lưu chỗ đứng.
+        if (!isOnTable && !isUsingSink && !onEquipment) EnterTableMode();
+        if (!interactionPoseSaved) SaveInteractionPose();
+        CancelCameraMove();
+        Quaternion targetRot = Quaternion.Euler(targetEulerRot);
+        if (camMoveDuration <= 0f)
         {
-            StopCoroutine(moveCamCoroutine);
+            transform.localPosition = targetLocalPos;
+            cam.transform.rotation = targetRot;
+            return;
         }
-        moveCamCoroutine = StartCoroutine(MoveCameraRoutine(targetLocalPos, Quaternion.Euler(targetEulerRot)));
+        moveCamCoroutine = StartCoroutine(MoveCameraRoutine(targetLocalPos, targetRot));
     }
 
     private System.Collections.IEnumerator MoveCameraRoutine(Vector3 targetLocalPos, Quaternion targetRot)
     {
-        Vector3 startLocalPos = this.gameObject.transform.localPosition;
+        Vector3 startLocalPos = transform.localPosition;
         Quaternion startRot = cam.transform.rotation;
 
         float elapsedTime = 0f;
+        float duration = Mathf.Max(0.001f, camMoveDuration);
 
-        while (elapsedTime < camMoveDuration)
+        while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
-            float t = elapsedTime / camMoveDuration;
-
+            float t = Mathf.Clamp01(elapsedTime / duration);
             t = t * t * (3f - 2f * t);
 
-            this.gameObject.transform.localPosition = Vector3.Lerp(startLocalPos, targetLocalPos, t);
+            transform.localPosition = Vector3.Lerp(startLocalPos, targetLocalPos, t);
             cam.transform.rotation = Quaternion.Slerp(startRot, targetRot, t);
 
             yield return null;
         }
 
-        this.gameObject.transform.localPosition = targetLocalPos;
+        transform.localPosition = targetLocalPos;
         cam.transform.rotation = targetRot;
         moveCamCoroutine = null;
     }
@@ -358,6 +486,7 @@ public class PlayerController : MonoBehaviour
     }
     public void pipetPlace()
     {
+        if (pipetController == null || selected == null) return;
         readyToDispense = pipetController.heldVolumeMl > 0;
         if (!readyToDispense)
         {
@@ -369,7 +498,7 @@ public class PlayerController : MonoBehaviour
         {
             BeakerController beakerController = FindAnyObjectByType<BeakerController>();
             GameObject beaker = beakerController != null ? beakerController.gameObject : null;
-
+            if (beaker == null) return;
 
             Vector3 temp = beaker.gameObject.transform.position;
             Vector3 pos = new Vector3(temp.x-0.03f, temp.y + 0.2f, temp.z);

@@ -30,14 +30,6 @@ public partial class ChemistryHUD : MonoBehaviour
         slots.Clear();
         LoadCustomSprites();
         uiFont = GetUiFont();
-        if (uiFont == null && Application.isPlaying)
-            Debug.LogWarning("[ChemistryHUD] No builtin font found, HUD text will be missing.");
-
-        Vector3 ls = transform.lossyScale;
-        if (ls.x != 1f || ls.y != 1f || ls.z != 1f)
-            Debug.LogWarning("[ChemistryHUD] The object carrying the HUD is scaled (" + ls +
-                ") - the UI can render distorted. Keep the HUD on an unscaled object " +
-                "(the menu item creates exactly that).");
 
         // Everything lives under a HUDCanvas child of THIS object, so the
         // whole HUD moves, duplicates, prefabs and hides as one unit.
@@ -278,12 +270,6 @@ public partial class ChemistryHUD : MonoBehaviour
     [ContextMenu("Reset Layout To Defaults")]
     private void ResetLayout()
     {
-        if (canvas == null)
-        {
-            Debug.LogWarning("[ChemistryHUD] No UI built yet - use Build UI first.");
-            return;
-        }
-
         for (int i = 0; i < slots.Count; i++)
             if (slots[i] != null && slots[i].rect != null)
                 slots[i].rect.anchoredPosition = new Vector2((i - 1) * 98f, 12f);
@@ -299,8 +285,6 @@ public partial class ChemistryHUD : MonoBehaviour
             RectTransform rt = hintText.transform as RectTransform;
             if (rt != null) rt.anchoredPosition = new Vector2(16f, 16f);
         }
-        if (Application.isPlaying) CaptureRestPositions();   // animations follow the new positions
-        Debug.Log("[ChemistryHUD] Layout reset to the defaults.");
     }
 
 #if UNITY_EDITOR

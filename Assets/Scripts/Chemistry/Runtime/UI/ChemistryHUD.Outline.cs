@@ -219,11 +219,7 @@ private void UpdateHoverOutline(Component c)
             minX = Mathf.Min(minX, local.x); maxX = Mathf.Max(maxX, local.x);
             minY = Mathf.Min(minY, local.y); maxY = Mathf.Max(maxY, local.y);
         }
-        float pad = 8f, len = 22f, thick = 4f;
-        PositionBracket(bracketRects[0], minX - pad, maxY + pad, 1, 1);   // top-left
-        PositionBracket(bracketRects[1], maxX + pad, maxY + pad, -1, 1);  // top-right
-        PositionBracket(bracketRects[2], minX - pad, minY - pad, 1, -1); // bottom-left
-        PositionBracket(bracketRects[3], maxX + pad, minY - pad, -1, -1);// bottom-right
+
     }
 
     // Places one corner bracket Image (an L shape made of two thin Images).

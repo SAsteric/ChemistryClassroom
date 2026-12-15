@@ -152,7 +152,6 @@ public class BottleController : MonoBehaviour
             {
                 mat.color = liquidColor;
             }
-            Debug.Log($"Màu hiện tại là " + liquidColor + " Material hien tai la" + mat);
         }
     }
 
