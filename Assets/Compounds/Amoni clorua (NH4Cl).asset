@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Ammonium chloride
   vietnameseName: Amoni clorua
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 53.5
   color: {r: 0.95686275, g: 0.95686275, b: 0.95686275, a: 1}
   formula: NH4Cl

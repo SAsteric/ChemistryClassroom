@@ -17,7 +17,9 @@ public abstract class SubstanceData : ScriptableObject
     [Tooltip("Không màu? (khí, dung dịch trong...)")]
     public bool isColorless;
 
-    public bool isLiquid;
+    public bool isSolid;
+
+    public bool isGas;
 
     public float molarMass;
 

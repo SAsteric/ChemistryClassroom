@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Silver chloride
   vietnameseName: "B\u1EA1c clorua"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 143.5
   color: {r: 0.9764706, g: 0.9764706, b: 0.9764706, a: 1}
   formula: AgCl

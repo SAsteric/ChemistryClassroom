@@ -6,7 +6,10 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
-    public float speed = 5f;
+    public float walking = 3f;
+    public float running = 5f;
+    private float currentSpeed;
+    private CapsuleCollider playerCollider;
 
     [Header("Camera Look")]
     public Camera cam;
@@ -22,6 +25,8 @@ public class PlayerController : MonoBehaviour
     private BeakerPosOnTable BeakerPos;
     private PipetController pipetController;
     private bool readyToDispense;
+    private bool isRunning;
+    private bool isCrouching;
     private SelectBottle selected;
     [Header("Table Cam Setting")]
     public Vector3 tablePosition1;
@@ -78,6 +83,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        playerCollider = GetComponent<CapsuleCollider>();
         input = new InputSystem_Actions();
         inventory = FindAnyObjectByType<InventoryManager>();
         blockDisplay = GameObject.FindGameObjectWithTag("BlockDisplay");
@@ -85,6 +91,9 @@ public class PlayerController : MonoBehaviour
         pipetController = FindAnyObjectByType<PipetController>();
         BeakerPos = FindAnyObjectByType<BeakerPosOnTable>();
         selected = FindAnyObjectByType<SelectBottle>();
+        isRunning = false;
+        isCrouching = false;
+        currentSpeed = walking;
         if (rb != null)
         {
             rb.freezeRotation = true;
@@ -121,6 +130,11 @@ public class PlayerController : MonoBehaviour
         input.Player.Exit.performed += OnExitTable;
         input.Player.OnScreenLeft.performed += OnSwitchSideLeft;
         input.Player.OnScreenRight.performed += OnSwitchSideRight;
+        isRunning = input.Player.Run.IsPressed();
+        input.Player.Run.performed += OnPressShift;
+        input.Player.Run.canceled += OnPressShift;
+
+        input.Player.Crouch.performed += OnPressCtl;
     }
 
     private void OnDisable()
@@ -129,6 +143,12 @@ public class PlayerController : MonoBehaviour
         input.Player.Interact.performed -= OnInteract;
         input.Player.OnScreenLeft.performed -= OnSwitchSideLeft;
         input.Player.OnScreenRight.performed -= OnSwitchSideRight;
+
+        input.Player.Run.performed -= OnPressShift;
+        input.Player.Run.canceled -= OnPressShift;
+        isRunning = false;
+
+        input.Player.Crouch.performed -= OnPressCtl;
         input.Disable();
         CancelCameraMove();
         // Nếu controller bị tắt giữa chừng, không để lại Rigidbody bị khóa.
@@ -155,16 +175,26 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void SetSpeed(bool runningState)
+    {
+        isRunning = runningState;
+    }
+
     private void PlayerMove(Vector2 movement)
     {
         if (rb == null || rb.isKinematic) return;
         Vector3 moveDirection = transform.right * movement.x + transform.forward * movement.y;
         moveDirection.Normalize(); // Đảm bảo di chuyển chéo không bị nhanh hơn
-
+        currentSpeed = isRunning && !isCrouching ? running : walking;
         Vector3 currentVelocity = rb.linearVelocity;
-        rb.linearVelocity = new Vector3(moveDirection.x * speed, currentVelocity.y, moveDirection.z * speed);
+        rb.linearVelocity = new Vector3(moveDirection.x * currentSpeed, currentVelocity.y, moveDirection.z * currentSpeed);
     }
-
+    private void PlayerCrouch()
+    {
+        if (rb == null || rb.isKinematic) return;
+        isCrouching = !isCrouching;
+        playerCollider.height = isCrouching ? (1.8f * 1 / 2) : 1.8f;
+    }
     private void ProcessLook(Vector2 inputLook)
     {
         if (cam == null) return;
@@ -178,6 +208,11 @@ public class PlayerController : MonoBehaviour
         cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
         transform.Rotate(Vector3.up * mouseX);
+    }
+    private void OnPressCtl(InputAction.CallbackContext context) { PlayerCrouch(); }
+    private void OnPressShift(InputAction.CallbackContext context)
+    {
+        SetSpeed(context.ReadValueAsButton());
     }
     private void OnInteract(InputAction.CallbackContext context)
     {

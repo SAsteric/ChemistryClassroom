@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Barium chloride
   vietnameseName: Bari clorua
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 208
   color: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
   formula: BaCl2
