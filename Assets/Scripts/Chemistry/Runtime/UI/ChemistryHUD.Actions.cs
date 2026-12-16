@@ -112,9 +112,7 @@ private static void WireChildButton(RectTransform parent, string childName,
         {
             if (!soundWarned)
             {
-                soundWarned = true;
-                Debug.LogWarning("[ChemistryHUD] Playing the '" + what + "' sound failed - probably " +
-                    "an unassigned clip on the AudioManager. HUD sounds are off until the next Play.");
+                soundWarned = true;;
             }
             playSounds = false;
         }

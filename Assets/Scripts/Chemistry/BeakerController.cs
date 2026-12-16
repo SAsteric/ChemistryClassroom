@@ -9,13 +9,12 @@ public class BeakerController : MonoBehaviour
 
     [Header("Cấu hình Thể Tích (ml)")]
     [SerializeField] private float maxCapacityMl = 250f;
-
     [Tooltip("Lượng dung dịch mặc định cho mỗi lần rót/click (ml)")]
     [SerializeField] private float defaultPourAmountMl = 50f;
 
     [Header("Hiển thị & Visuals")]
-    [SerializeField] private Renderer liquidRenderer;        // MeshRenderer chất lỏng
-    [SerializeField] private Transform liquidTransform;       // Transform mực nước (Scale Y)
+    [SerializeField] private Renderer liquidRenderer;
+    [SerializeField] private Transform liquidTransform;
     [SerializeField] private Transform vfxSpawnPoint;
 
     [Header("Cấu hình nghiêng đổ nước")]
@@ -37,14 +36,30 @@ public class BeakerController : MonoBehaviour
     [SerializeField] private float comboSpeedBonus = 1.5f;
 
     [Header("Trạng thái hiện tại (Read Only)")]
-    [SerializeField] private float currentVolumeMl = 0f;      // Tổng thể tích hiện tại (ml)
+    [SerializeField] private float currentVolumeMl = 0f;
     [SerializeField] private ReactionCondition currentCondition = ReactionCondition.None;
 
     private readonly Dictionary<SubstanceData, float> substanceVolumes = new Dictionary<SubstanceData, float>();
-
-    // Phản ứng đang chạy từ từ (null = không có phản ứng nào đang chạy)
     private Coroutine reactionCoroutine;
     private Rigidbody rb;
+
+    // Dữ liệu nhiệm vụ: đọc trực tiếp dung dịch và ghi nhận phản ứng thực tế.
+    public IReadOnlyDictionary<SubstanceData, float> Contents => substanceVolumes;
+    public bool IsReactionRunning => reactionCoroutine != null;
+    public ReactionData LastProducedReaction { get; private set; }
+    public ReactionCondition LastProducedConditions { get; private set; }
+
+    public void RecordProducedReaction(ReactionData reaction, ReactionCondition conditions)
+    {
+        LastProducedReaction = reaction;
+        LastProducedConditions = conditions;
+    }
+
+    public void ForgetReactionEvidence()
+    {
+        LastProducedReaction = null;
+        LastProducedConditions = ReactionCondition.None;
+    }
 
     public bool isAtSinkArea;
     private void Awake()
@@ -57,38 +72,39 @@ public class BeakerController : MonoBehaviour
         UpdateVisuals();
     }
 
-    /// <summary>
-    /// Cho phép Người dùng chọn trước lượng dung dịch muốn rót
-    /// </summary>
+    // Unity dừng coroutine khi cốc bị tắt (ví dụ khi đưa vào túi đồ).
+    // Xóa cờ chạy để không chặn nộp nhiệm vụ hoặc phản ứng tiếp theo.
+    // Giữ nguyên thành phần và bằng chứng phản ứng đã tạo được.
+    private void OnDisable()
+    {
+        if (reactionCoroutine != null)
+        {
+            StopCoroutine(reactionCoroutine);
+            reactionCoroutine = null;
+        }
+    }
+
+    /// <summary>Cho phép Người dùng chọn trước lượng dung dịch muốn rót</summary>
     public void SetPourAmount(float amountMl)
     {
-        defaultPourAmountMl = Mathf.Max(1f, amountMl); // nếu ko chọn thì rót 1ml
+        defaultPourAmountMl = Mathf.Max(1f, amountMl);
         Debug.Log($"Đã chọn lượng rót: {defaultPourAmountMl} ml");
     }
 
-    /// <summary>
-    /// Thêm chất lỏng vào cốc theo thể tích chỉ định (ml).
-    /// Nếu không truyền volumeMl, sẽ lấy mặc định từ defaultPourAmountMl.
-    /// </summary>
+    /// <summary>Thêm chất lỏng vào cốc theo thể tích chỉ định (ml).</summary>
     public void AddSubstance(SubstanceData newSubstance, float volumeMl = -1f)
     {
         if (newSubstance == null) return;
-
-        // Nếu không truyền thể tích cụ thể, lấy thể tích mặc định người dùng đã chọn
         float amountToAdd = (volumeMl > 0f) ? volumeMl : defaultPourAmountMl;
-
-        // Kiểm tra xem cốc có bị tràn không
         if (currentVolumeMl + amountToAdd > maxCapacityMl)
         {
-            amountToAdd = maxCapacityMl - currentVolumeMl; // Chỉ thêm phần còn trống
+            amountToAdd = maxCapacityMl - currentVolumeMl;
             if (amountToAdd <= 0f)
             {
                 Debug.LogWarning("Đã đầy! Không thể thêm dung dịch vào.");
                 return;
             }
         }
-
-        // 1. Thêm hoặc cộng dồn thể tích của chất vào Dictionary
         if (substanceVolumes.ContainsKey(newSubstance))
         {
             substanceVolumes[newSubstance] += amountToAdd;
@@ -97,22 +113,13 @@ public class BeakerController : MonoBehaviour
         {
             substanceVolumes.Add(newSubstance, amountToAdd);
         }
-
-        // Cập nhật thể tích
         currentVolumeMl += amountToAdd;
-
-        // Cập nhật hiển thị (Scale mực nước & Trộn màu)
         UpdateVisuals();
-
-        // Trộn riêng KHÔNG tự phản ứng nữa: phản ứng chỉ bắt đầu khi một
-        // điều kiện đang BẬT. Đổ chất cuối vào khi đèn đang bật -> phản
-        // ứng bắt đầu ngay; đổ khi chưa bật gì -> đứng yên, chờ khuấy/đun.
+        // Reactions begin only while at least one condition is active.
         TryStartReaction();
     }
 
-    /// <summary>
-    /// Xóa dung dịch trong cốc
-    /// </summary>
+    /// <summary>Xóa dung dịch trong cốc</summary>
     public void ClearBeaker()
     {
         if (reactionCoroutine != null)
@@ -120,6 +127,7 @@ public class BeakerController : MonoBehaviour
             StopCoroutine(reactionCoroutine);
             reactionCoroutine = null;
         }
+        ForgetReactionEvidence();
         substanceVolumes.Clear();
         currentVolumeMl = 0f;
         UpdateVisuals();
@@ -128,13 +136,14 @@ public class BeakerController : MonoBehaviour
     {
         if (!isAtSinkArea)
             return;
-        if(!isCleaning)
+        if (!isCleaning)
         {
             Debug.Log("Bạn chưa bật nước!");
             return;
-        }    
+        }
         if (pourRoutine != null)
             StopCoroutine(pourRoutine);
+
         pourRoutine = StartCoroutine(PourRoutine());
         ClearBeaker();
     }
@@ -150,7 +159,6 @@ public class BeakerController : MonoBehaviour
 
         Vector3 startPos = useLocalSpace ? transform.localPosition : transform.position;
         Vector3 liftedPos = startPos + Vector3.up * liftHeight;
-
         Quaternion startRot = transform.localRotation;
         Quaternion targetRot = startRot * Quaternion.Euler(0f, 0f, tiltAngleZ);
 
@@ -161,10 +169,8 @@ public class BeakerController : MonoBehaviour
             t += Time.deltaTime;
             float smooth = Mathf.SmoothStep(0f, 1f, t / liftDuration);
             Vector3 currentPos = Vector3.Lerp(startPos, liftedPos, smooth);
-
             if (useLocalSpace) transform.localPosition = currentPos;
             else transform.position = currentPos;
-
             yield return null;
         }
         if (useLocalSpace) transform.localPosition = liftedPos;
@@ -180,7 +186,6 @@ public class BeakerController : MonoBehaviour
             yield return null;
         }
         transform.localRotation = targetRot;
-
         if (holdDuration > 0f)
             yield return new WaitForSeconds(holdDuration);
 
@@ -202,20 +207,16 @@ public class BeakerController : MonoBehaviour
             t += Time.deltaTime;
             float smooth = Mathf.SmoothStep(0f, 1f, t / liftDuration);
             Vector3 currentPos = Vector3.Lerp(liftedPos, startPos, smooth);
-
             if (useLocalSpace) transform.localPosition = currentPos;
             else transform.position = currentPos;
-
             yield return null;
         }
         if (useLocalSpace) transform.localPosition = startPos;
         else transform.position = startPos;
-
         if (rb != null)
         {
             rb.isKinematic = previousKinematic;
         }
-
         pourRoutine = null;
     }
 
@@ -223,20 +224,12 @@ public class BeakerController : MonoBehaviour
     {
         if (active) currentCondition |= condition;
         else currentCondition &= ~condition;
-
-        // Bật một điều kiện = cò kích hoạt phản ứng. Tắt điều kiện không
-        // cần xử lý gì thêm: phản ứng đang chạy sẽ tự tạm dừng ở tick kế
-        // tiếp khi currentCondition rỗng (màu giữ nguyên giữa chừng, bật
-        // lại thì tiếp tục chuyển hóa phần còn lại).
         if (active) TryStartReaction();
     }
 
-    //Logic Phản Ứng & Hiển Thị (Visuals)
     public void SetHoldPouring(bool isPouring)
     {
         isHoldPouringInProgress = isPouring;
-
-        // Khi vừa thả nút (bơm xong), kiểm tra và kích hoạt phản ứng nếu đủ điều kiện
         if (!isHoldPouringInProgress)
         {
             TryStartReaction();
@@ -247,79 +240,53 @@ public class BeakerController : MonoBehaviour
         if (isHoldPouringInProgress) return;
         if (reactionCoroutine != null) return;
         if (reactionDatabase == null || substanceVolumes.Count == 0) return;
-
         var presentSubstances = new HashSet<SubstanceData>(substanceVolumes.Keys);
         ReactionData bestReaction = reactionDatabase.FindBest(presentSubstances, currentCondition);
         if (bestReaction == null) return;
-
         float startScale = GetLimitingReactionScale(bestReaction);
         if (startScale <= 0f || startScale == float.MaxValue) return;
-
         reactionCoroutine = StartCoroutine(ProgressiveReaction(bestReaction, startScale));
     }
 
     private IEnumerator ProgressiveReaction(ReactionData reaction, float startScale)
     {
-        // Nhường một frame để phép gán reactionCoroutine ở TryStartReaction
-        // hoàn tất trước khi logic chạy (tránh kẹt cờ nếu phản ứng kết thúc
-        // ngay trong tick đầu tiên).
         yield return null;
-
-        // Giữ nguyên dòng log này: HUD đang nghe đúng dòng này để bắn toast.
+        // HUD listens to this exact log message.
         Debug.Log("Phản ứng đang xảy ra!");
-
         while (true)
         {
-            // Hết điều kiện (khuấy xong, tắt đèn): tạm dừng. Màu giữ nguyên
-            // giữa chừng; lần bật điều kiện kế tiếp sẽ tiếp tục phần còn lại.
             if (currentCondition == ReactionCondition.None) break;
             if (substanceVolumes.Count == 0) break;
-
-            // Nhiều điều kiện cùng lúc (đun + khuấy) -> nhanh hơn.
             int activeBits = CountActiveConditionBits();
             float speed = 1f + (comboSpeedBonus - 1f) * (activeBits - 1);
-
             float step = (Time.deltaTime / Mathf.Max(0.5f, reactionDuration)) * speed;
             if (step <= 0f) { yield return null; continue; }
-
-            // Lượng tối đa CÒN LẠI chuyển hóa được ở tick này (chất đã hao
-            // bớt từ các tick trước, hoặc người chơi vừa đổ thêm).
             float limit = GetLimitingReactionScale(reaction);
-            if (limit <= 0f || limit == float.MaxValue) break;   // hết reactant
-
+            if (limit <= 0f || limit == float.MaxValue) break;
             float tickScale = Mathf.Min(startScale * step, limit);
             if (tickScale <= 0f) { yield return null; continue; }
-
             bool exhausted = ApplyReactionSlice(reaction, tickScale);
-
+            RecordProducedReaction(reaction, currentCondition);
+            // Capture evidence only when the engine actually produces material.
             RecalculateTotalVolume();
-            UpdateVisuals();   // << mỗi tick màu lại tiến thêm một bước về màu sản phẩm
-
-            if (exhausted) break;   // hết chất tham gia -> hoàn tất
-
+            UpdateVisuals();
+            if (exhausted) break;
             yield return null;
         }
-
         reactionCoroutine = null;
         Debug.Log("Phản ứng hoàn tất!");
     }
 
-    // Tiêu hao `scale` của mỗi reactant và sinh sản phẩm theo đúng tỉ lệ
-    // hệ số (cùng công thức với ExecuteReaction cũ, nhưng chỉ MỘT PHẦN).
-    // Trả về true nếu sau lát này đã cạn chất tham gia.
     private bool ApplyReactionSlice(ReactionData reaction, float scale)
     {
         bool exhausted = false;
         List<SubstanceData> keysToRemove = new List<SubstanceData>();
-
         foreach (var reactant in reaction.reactants)
         {
             SubstanceData sub = reactant.substance;
             if (sub == null) continue;
-
             int coef = Mathf.Max(1, reactant.count);
             float consumedMass = CalculateMassFromMoles(sub, scale * coef);
-
             if (substanceVolumes.ContainsKey(sub))
             {
                 substanceVolumes[sub] -= consumedMass;
@@ -331,22 +298,18 @@ public class BeakerController : MonoBehaviour
             }
             else
             {
-                exhausted = true;   // chất biến mất giữa chừng
+                exhausted = true;
             }
         }
-
         foreach (var key in keysToRemove)
         {
             substanceVolumes.Remove(key);
         }
-
         foreach (var product in reaction.products)
         {
             if (product.substance == null) continue;
-
             int coef = Mathf.Max(1, product.count);
             float producedMass = CalculateMassFromMoles(product.substance, scale * coef);
-
             if (substanceVolumes.ContainsKey(product.substance))
             {
                 substanceVolumes[product.substance] += producedMass;
@@ -356,7 +319,6 @@ public class BeakerController : MonoBehaviour
                 substanceVolumes.Add(product.substance, producedMass);
             }
         }
-
         return exhausted;
     }
 
@@ -369,54 +331,43 @@ public class BeakerController : MonoBehaviour
 
     private void UpdateVisuals()
     {
-        // 1. Scale chiều cao mực nước chính xác theo tỉ lệ ml / maxCapacityMl
         if (liquidTransform != null)
         {
             float fillRatio = currentVolumeMl / maxCapacityMl;
             liquidTransform.gameObject.SetActive(fillRatio > 0f);
-
             Vector3 scale = liquidTransform.localScale;
             scale.y = fillRatio;
             liquidTransform.localScale = scale;
         }
-
-        // 2. Trộn màu sắc dựa trên TỈ LỆ THỂ TÍCH (Weighted Average)
         if (liquidRenderer != null && substanceVolumes.Count > 0)
         {
             Color blendedColor = Color.clear;
             float totalColoredVolume = 0f;
-
             foreach (var kvp in substanceVolumes)
             {
                 SubstanceData substance = kvp.Key;
                 float volume = kvp.Value;
-
                 if (!substance.isColorless)
                 {
-                    // Trộn màu theo tỉ lệ thể tích chất đó chiếm trong cốc
                     blendedColor += substance.color * volume;
                     totalColoredVolume += volume;
                 }
             }
-
             if (totalColoredVolume == 0f)
             {
-                blendedColor = new Color(0.9f, 0.95f, 1f, 0.3f); // Màu nước trong suốt
+                blendedColor = new Color(0.9f, 0.95f, 1f, 0.3f);
             }
             else
             {
-                blendedColor /= totalColoredVolume; // Chia cho tổng thể tích các chất có màu
+                blendedColor /= totalColoredVolume;
                 blendedColor.a = 0.85f;
             }
-
             liquidRenderer.material.color = blendedColor;
         }
     }
     private float CalculateMassFromMoles(SubstanceData substance, float moles)
     {
         if (substance == null || moles <= 0f) return 0f;
-
-        // m = n * M
         return moles * Mathf.Max(1f, substance.molarMass);
     }
     private void RecalculateTotalVolume()
@@ -430,19 +381,14 @@ public class BeakerController : MonoBehaviour
     private float GetLimitingReactionScale(ReactionData reaction)
     {
         float maxReactionScale = float.MaxValue;
-
         foreach (var reactant in reaction.reactants)
         {
             if (reactant.substance == null) continue;
-
             if (substanceVolumes.TryGetValue(reactant.substance, out float volumeMl))
             {
-                // Tính số mol từ thể tích ml (Giả định D = 1g/ml -> m = V)
                 float moles = CalculateMoles(reactant.substance, volumeMl);
                 int coef = Mathf.Max(1, reactant.count);
-
                 float possibleScale = moles / coef;
-
                 if (possibleScale < maxReactionScale)
                 {
                     maxReactionScale = possibleScale;
@@ -450,22 +396,19 @@ public class BeakerController : MonoBehaviour
             }
             else
             {
-                return 0f; // Thiếu chất tham gia
+                return 0f;
             }
         }
-
         return (maxReactionScale == float.MaxValue) ? 0f : maxReactionScale;
     }
     private float CalculateMoles(SubstanceData substance, float volumeOrMass)
     {
         if (substance == null || volumeOrMass <= 0f) return 0f;
-
         if (substance.molarMass <= 0f)
         {
             Debug.LogWarning($"Chất {substance.DisplayName} chưa được cấu hình molarMass (M)!");
             return 0f;
         }
-
         float massGrams = volumeOrMass;
         return massGrams / substance.molarMass;
     }
@@ -473,17 +416,14 @@ public class BeakerController : MonoBehaviour
     {
         if (electrolysis == null)
             electrolysis = FindAnyObjectByType<ElectrolysisVisual>();
-
         if (electrolysis == null || substanceVolumes.Count == 0)
             return;
-
         if (reactionCoroutine != null)
         {
             StopCoroutine(reactionCoroutine);
             reactionCoroutine = null;
         }
-
-        electrolysis.ReceiveSolution(substanceVolumes);
+        electrolysis.ReceiveSolution(substanceVolumes, LastProducedReaction, LastProducedConditions);
         ClearBeaker();
     }
     private void OnTriggerExit(Collider other)

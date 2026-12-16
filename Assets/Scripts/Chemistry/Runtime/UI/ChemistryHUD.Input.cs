@@ -340,8 +340,6 @@ public partial class ChemistryHUD : MonoBehaviour
             GameObject go = new GameObject("EventSystem");
             es = go.AddComponent<EventSystem>();
             AddModuleForActiveInputBackend(go);
-            Debug.Log("[ChemistryHUD] No EventSystem in the scene - created one with the "
-                + ActiveInputBackendName() + " module (UI clicks work now).");
             return;
         }
 
@@ -417,9 +415,6 @@ private static bool EventSystemHasWorkingModule()
             Destroy(legacy);
             if (esGO.GetComponent(newInputModule) == null && newInputModule != null)
                 esGO.AddComponent(newInputModule);
-            Debug.Log("[ChemistryHUD] EventSystem had a legacy StandaloneInputModule on an "
-                + "Input-System-only project - every UI click was dead. Swapped in "
-                + "InputSystemUIInputModule (same GameObject).");
         }
         else if (newInputModule != null && esGO.GetComponent(newInputModule) == null)
             esGO.AddComponent(newInputModule);
@@ -431,14 +426,10 @@ private static bool EventSystemHasWorkingModule()
             if (bad != null && bad is Behaviour) Destroy(bad);
             if (esGO.GetComponent<StandaloneInputModule>() == null)
                 esGO.AddComponent<StandaloneInputModule>();
-            Debug.Log("[ChemistryHUD] EventSystem was running InputSystemUIInputModule while the "
-                + "project runs on the LEGACY Input Manager - every UI click was dead. Swapped in "
-                + "StandaloneInputModule (same GameObject).");
         }
         else if (esGO.GetComponent<StandaloneInputModule>() == null)
         {
             esGO.AddComponent<StandaloneInputModule>();
-            Debug.Log("[ChemistryHUD] EventSystem had no input module - added StandaloneInputModule.");
         }
 #endif
     }

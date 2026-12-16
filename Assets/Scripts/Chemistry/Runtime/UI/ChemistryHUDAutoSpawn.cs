@@ -57,8 +57,5 @@ public static class ChemistryHudAutoSpawn
 
         GameObject go = new GameObject("ChemistryHUD (auto)");
         go.AddComponent<ChemistryHUD>();
-        Debug.Log("[ChemistryHUD] Auto-spawned in scene '" +
-            SceneManager.GetActiveScene().name + "'. Prefer adding the HUD by hand? " +
-            "Set ChemistryHudAutoSpawn.Enabled back to false.");
     }
 } 

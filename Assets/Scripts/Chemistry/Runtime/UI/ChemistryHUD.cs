@@ -359,9 +359,6 @@ public partial class ChemistryHUD : MonoBehaviour
 
         if (winner != this)
         {
-            Debug.LogWarning("[ChemistryHUD] Second HUD on '" + gameObject.name +
-                "' - disabling it so the UI does not appear twice. Delete the extra " +
-                "ChemistryHUD object from the scene to silence this.");
             enabled = false;                       // this component never builds or runs
             if (canvas != null) canvas.gameObject.SetActive(false);
         }
@@ -524,7 +521,6 @@ private void Start()
         HideOneTeamWindow(gameManager.SuckFromBottleUI);
         HideOneTeamWindow(gameManager.DispenseFromPipetUI);
         HideOneTeamWindow(gameManager.ControlUI);
-        Debug.Log("[ChemistryHUD] Team lab windows hidden - the HUD table panel replaces them.");
     }
     private static void HideOneTeamWindow(GameObject window)
     {
@@ -580,10 +576,6 @@ private void Start()
             foreach (GameObject go in legacyUiToHide)
                 if (go != null) go.SetActive(false);
         }
-
-        Debug.Log("[ChemistryHUD] Old inventory UI hidden (runtime only). " +
-            "If any old boxes are still on screen, drag them into " +
-            "'Legacy Ui To Hide' on the ChemistryHUD component.");
     }
     #endregion
 
@@ -602,8 +594,6 @@ private void Start()
         if ((fInventory == null || fEquipped == null) && !reflectionWarned)
         {
             reflectionWarned = true;
-            Debug.LogWarning("[ChemistryHUD] Could not read InventoryManager's private slot fields " +
-                "(renamed?). Equip/drop buttons still work, but the HUD cannot show what you carry.");
         }
     }
 

@@ -185,7 +185,7 @@ public partial class ChemistryHUD : MonoBehaviour
         Type t = Type.GetType(className + ", Assembly-CSharp");
         if (t == null)
         {
-            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (var asm in UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies())
             {
                 t = asm.GetType(className);
                 if (t != null) break;

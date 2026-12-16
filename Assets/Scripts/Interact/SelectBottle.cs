@@ -6,32 +6,37 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class SelectBottle : MonoBehaviour
-{   
+{
     private BottleController bottleController;
     private PipetController pipetController;
     private BeakerController beakerController;
     private PlayerController player;
     private InventoryManager inventory;
     private Camera cam;
-
     private InputSystem_Actions input;
-
-    private bool wasOnTable;   // FIX: edge detection for leaving the table
+    private bool wasOnTable;
 
     [Header("Định lượng dung dịch và nút")]
-
     [SerializeField] private InputField amountInputField;
-
     [SerializeField] private GameObject pipet;
-
     private ClickChangePos click;
+
+    [Header("Bình khí tại bàn giữa")]
+    [SerializeField] private Vector3 gasTablePosition = new Vector3(-4.109f, 1.18023f, 10.336f);
+    [Tooltip("Khoảng cách tối đa từ vị trí đặt bình khí trước khi coi bình đã rời bàn.")]
+    [SerializeField] private float gasStationTolerance = 0.45f;
+    private BottleController readyGasBottle;
+    private BottleController pouringGasBottle;
+    private bool gasStationOccupiedByUs;
+
+    // Giữ danh tính bình thật, không phụ thuộc vào lựa chọn chuột sau đó.
+    public BottleController ReadyGasBottle => IsGasAtStation(readyGasBottle) ? readyGasBottle : null;
+    public bool IsGasPouring => pouringGasBottle != null;
+    public bool IsGasStationAvailable => click != null && !click.hasMiniGas;
 
     private void Awake()
     {
-        if (cam == null)
-        {
-            cam = Camera.main;
-        }
+        if (cam == null) cam = Camera.main;
         pipetController = FindAnyObjectByType<PipetController>();
         beakerController = FindAnyObjectByType<BeakerController>();
         player = FindAnyObjectByType<PlayerController>();
@@ -49,20 +54,16 @@ public class SelectBottle : MonoBehaviour
     }
     private void OnDisable()
     {
-        // FIX: this line was "+=" - every enable/disable cycle added ANOTHER
-        // copy of the handler, so one click could fire the selection several
-        // times after a few toggles.
+        StopPour();
         input.Player.Attack.performed -= OnSelectBottle;
         input.Player.Take.performed -= OnGetBottle;
         input.Disable();
     }
-
     private void Update()
     {
-        // FIX: the old script never cleared its selection. Once a bottle was
-        // clicked it stayed "selected" forever - the Take key still picked
-        // it up minutes later and the pipet stayed parked on it. Leaving the
-        // table now releases the selection.
+        // Giải phóng đúng bình ở trạm khi nó bị nhặt lên, phá hủy hoặc di chuyển.
+        if (gasStationOccupiedByUs && !IsGasAtStation(readyGasBottle)) ReleaseGasStation();
+        if (pouringGasBottle != null && !CanPumpReadyGas()) StopPour();
         if (player == null) return;
         bool onTable = player.isOnTable;
         if (!onTable && wasOnTable && bottleController != null)
@@ -72,32 +73,28 @@ public class SelectBottle : MonoBehaviour
         }
         wasOnTable = onTable;
     }
-
-    // Clicks that land on ANY UI (the HUD, the team's panels) must not
-    // raycast through the buttons into the world and select a bottle that
-    // sits behind the interface.
     private bool PointerOverUi()
     {
         return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
-
     private void OnSelectBottle(InputAction.CallbackContext context)
     {
-        if (player.isOnTable)
-            SelectInfront();
+        if (player != null && player.isOnTable) SelectInfront();
     }
     private void OnGetBottle(InputAction.CallbackContext context)
     {
-        if (player.isOnTable && bottleController != null)
-            PickUp();
+        if (player != null && player.isOnTable && bottleController != null) PickUp();
     }
     public void OnSuckButtonClicked()
     {
-        // FIX: guards - the old code passed a null bottle / a missing pipet
-        // straight into PipetController and crashed or silently did nothing.
         if (bottleController == null)
         {
             Debug.Log("Chưa chọn chai để hút!");
+            return;
+        }
+        if (bottleController.CompareTag("GasBottle"))
+        {
+            Debug.Log("Hãy chuyển bình khí đến bàn giữa để bơm khí.");
             return;
         }
         if (pipetController == null)
@@ -107,21 +104,14 @@ public class SelectBottle : MonoBehaviour
             Debug.LogError("Không tìm thấy PipetController!");
             return;
         }
-
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
-
         float amount;
-        if (string.IsNullOrEmpty(inputText))
-        {
-            // Nếu người chơi để trống ô nhập -> dùng giá trị mặc định của Pipet
-            amount = pipetController.defaultSuckAmount;
-        }
+        if (string.IsNullOrEmpty(inputText)) amount = pipetController.defaultSuckAmount;
         else if (!float.TryParse(inputText, out amount) || amount <= 0f)
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
             return;
         }
-
         ExecuteSuckFromBottle(bottleController, amount);
     }
     public void OnDispenseButtonClicked()
@@ -140,161 +130,146 @@ public class SelectBottle : MonoBehaviour
             Debug.LogError("Không tìm thấy BeakerController!");
             return;
         }
-
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
-
         float amount;
-        if (string.IsNullOrEmpty(inputText))
-        {
-            amount = pipetController.defaultSuckAmount;
-        }
+        if (string.IsNullOrEmpty(inputText)) amount = pipetController.defaultSuckAmount;
         else if (!float.TryParse(inputText, out amount))
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
             return;
         }
-        else if (amount <= 0f)
-        {
-            // 0 hoặc số âm -> dùng giá trị mặc định, giống hành vi cũ
-            amount = pipetController.defaultSuckAmount;
-        }
-
+        else if (amount <= 0f) amount = pipetController.defaultSuckAmount;
         ExecuteDispenseToBeaker(beakerController, amount);
     }
-
-    /// <summary>
-    /// Hàm điều phối rút dung dịch từ Bottle truyền sang Pipet
-    /// </summary>
     private void ExecuteSuckFromBottle(BottleController bottle, float amount)
     {
         pipetController.SuckFromBottle(bottle, amount);
-
-        if (amountInputField != null)
-            amountInputField.text = "";
+        if (amountInputField != null) amountInputField.text = "";
     }
-    /// <summary>
-    /// Hàm điều phối bơm dung dịch từ Pipet truyền sang Beaker
-    /// </summary>
     private void ExecuteDispenseToBeaker(BeakerController beaker, float amount)
     {
         pipetController.DispenseToBeaker(beaker, amount);
-
         Debug.Log($"Đã bơm {amount}ml từ ống bơm vào bình pha chế.");
-
-        if (amountInputField != null)
-            amountInputField.text = "";
+        if (amountInputField != null) amountInputField.text = "";
     }
-    /// <summary>
-    /// Chọn bottle theo hướng chuột
-    /// </summary>
     private void SelectInfront()
     {
-        if (Mouse.current == null) return;
-        if (PointerOverUi()) return;   // FIX: a click on a UI button is not a world click
-
+        if (Mouse.current == null || PointerOverUi()) return;
+        if (cam == null) cam = Camera.main;
+        if (cam == null) return;
         Vector2 mousePosition = Mouse.current.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(mousePosition);
         RaycastHit hit;
-
         if (Physics.Raycast(ray, out hit))
         {
             BottleController bottle = hit.collider.GetComponentInParent<BottleController>();
-
             if (bottle != null && (bottle.CompareTag("Bottle") || bottle.CompareTag("GasBottle")))
             {
                 bottleController = bottle;
-                if(bottleController.CompareTag("GasBottle"))
-                {
-                    player.pipetPlace();
-                }
+                if (bottle.CompareTag("GasBottle")) player.pipetPlace();
                 Debug.Log($"Đã chọn bottle {bottle.name}");
-
                 if (bottle.CompareTag("Bottle"))
                 {
                     Vector3 bottlePos = bottle.transform.position;
                     Vector3 pipetPos = new Vector3(bottlePos.x - 0.02f, bottlePos.y + 0.3f, bottlePos.z - 0.02f);
                     Vector3 pipetRotation = new Vector3(0f, -45f, 120f);
-                    if (player.isOnDisplayRackSide)
-                        SetPipetPos(pipetPos, pipetRotation);
+                    if (player.isOnDisplayRackSide) SetPipetPos(pipetPos, pipetRotation);
                 }
             }
-            else
-            {
-                if (bottleController != null) ResetSelectBottle();
-            }
+            else if (bottleController != null) ResetSelectBottle();
         }
-        else
-        {
-            // FIX: clicked empty space -> release the old selection
-            if (bottleController != null) ResetSelectBottle();
-        }
+        else if (bottleController != null) ResetSelectBottle();
     }
-    public void SetPipetPos(Vector3 pos, Vector3 rotation) 
+    public void SetPipetPos(Vector3 pos, Vector3 rotation)
     {
+        if (pipet == null) return;
         pipet.transform.position = pos;
         pipet.transform.eulerAngles = rotation;
     }
-    private void ResetSelectBottle()
+    private void ResetSelectBottle() { bottleController = null; }
+    public void PickUp()
     {
-        bottleController = null;
-    }
-    /// <summary>
-    /// Nhặt bottle đã chọn
-    /// </summary>
-    public void PickUp() 
-    {
-        // FIX: null guard (public method - callers other than OnGetBottle
-        // could arrive here without a selection)
         if (bottleController == null)
         {
             Debug.Log("Chưa chọn vật phẩm cần lấy!");
             return;
         }
-
-        if(bottleController.CompareTag("GasBottle"))
+        BottleController selected = bottleController;
+        PickupItem itemToPick = selected.GetComponent<PickupItem>();
+        if (itemToPick != null && inventory != null)
         {
-            click.hasMiniGas = false;
-            click.AirConduct_Normal();
-        }
-
-        PickupItem itemToPick = bottleController.GetComponent<PickupItem>();
-        if (itemToPick != null) 
-        { 
+            if (selected == pouringGasBottle) StopPour();
             inventory.AddItem(itemToPick);
+            // AddItem trả void. Chỉ giải phóng trạm nếu bình thực sự vào túi.
+            if (selected.gameObject.activeInHierarchy) return;
+            if (selected == readyGasBottle) ReleaseGasStation();
             ResetSelectBottle();
-            Vector3 pos = new Vector3(-3.55f, 1.197f, 9.8615f);
-            Vector3 rot = new Vector3(0, -90, -19.058f);
-            SetPipetPos(pos, rot);
+            SetPipetPos(new Vector3(-3.55f, 1.197f, 9.8615f), new Vector3(0, -90, -19.058f));
             return;
         }
         Debug.Log("Chưa chọn vật phẩm cần lấy!");
     }
-    public void ChangePosToTable()
+
+    // Giữ chữ ký cũ để các UnityEvent trong scene vẫn hợp lệ.
+    public void ChangePosToTable() { TryChangePosToTable(bottleController); }
+
+    // HUD truyền chính xác bình đã chọn, không tìm toàn bộ MiniGas trong scene.
+    public bool TryChangePosToTable(BottleController selected)
     {
-        if (bottleController == null)
-            return;
-        if (bottleController.gameObject.CompareTag("GasBottle"))
+        if (player == null || !player.isOnTable || !player.isOnDisplayRackSide || player.isUsingSink ||
+            selected == null || !selected.isActiveAndEnabled || !selected.CompareTag("GasBottle")) return false;
+        if (click == null) click = FindAnyObjectByType<ClickChangePos>();
+        if (gasStationOccupiedByUs && !IsGasAtStation(readyGasBottle)) ReleaseGasStation();
+        if (click == null || click.hasMiniGas)
         {
-            if (click != null && !click.hasMiniGas)
-            {
-                click.AirConduct_ReadyPos();
-                Vector3 pos = new Vector3(-4.109f, 1.18023f, 10.336f);
-                bottleController.transform.position = pos;
-                click.hasMiniGas = true;
-            }
-            else
-                Debug.Log("Đã có MiniGas tại điểm ready, vui lòng lấy về trước khi chuyển bình!");
+            Debug.Log("Đã có MiniGas tại điểm ready, vui lòng lấy về trước khi chuyển bình!");
+            return false;
         }
+        bottleController = selected;
+        click.AirConduct_ReadyPos();
+        selected.transform.position = gasTablePosition;
+        readyGasBottle = selected;
+        gasStationOccupiedByUs = true;
+        click.hasMiniGas = true;
         player.SwitchToCamTable1();
+        return true;
     }
-    public void StartPour()
+    private bool IsGasAtStation(BottleController bottle)
     {
-        if(bottleController != null)
-            bottleController.StartHoldPour();
+        return bottle != null && bottle.isActiveAndEnabled && bottle.CompareTag("GasBottle") &&
+            Vector3.Distance(bottle.transform.position, gasTablePosition) <= Mathf.Max(0.01f, gasStationTolerance);
+    }
+    private void ReleaseGasStation()
+    {
+        StopPour();
+        readyGasBottle = null;
+        gasStationOccupiedByUs = false;
+        if (click != null)
+        {
+            click.hasMiniGas = false;
+            click.AirConduct_Normal();
+        }
+    }
+    public bool CanPumpReadyGas()
+    {
+        BottleController bottle = ReadyGasBottle;
+        return isActiveAndEnabled && player != null && player.isOnTable && player.onCam1 &&
+            !player.isOnDisplayRackSide && !player.isUsingSink && !player.onEquipment &&
+            bottle != null && bottle.Substance != null && bottle.CurrentVolume > 0f;
+    }
+    public void StartPour() { TryStartReadyGasPour(); }
+    public bool TryStartReadyGasPour()
+    {
+        if (pouringGasBottle != null || !CanPumpReadyGas()) return false;
+        pouringGasBottle = readyGasBottle;
+        pouringGasBottle.StartHoldPour();
+        return true;
     }
     public void StopPour()
     {
-        if (bottleController != null)
-            bottleController.StopHoldPour();
+        // Không dùng bottleController ở đây: người chơi có thể đã chọn chai khác.
+        BottleController bottle = pouringGasBottle;
+        pouringGasBottle = null;
+        if (bottle != null) bottle.StopHoldPour();
     }
 }
