@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Existing HUD only: no equipment panel, no new Canvas, no disabling the old UI.
+// Existing HUD only: no new Canvas or replacement equipment panel.
 public partial class ChemistryHUD : MonoBehaviour
 {
     [Header("Tương tác thiết bị và tủ")]
@@ -19,7 +19,7 @@ public partial class ChemistryHUD : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Keep all three original HUD extension calls and their order.
+        // Preserve the original HUD extension calls and their order.
         try { UpdateExitInteractionButton(); }
         finally
         {
@@ -41,47 +41,41 @@ public partial class ChemistryHUD : MonoBehaviour
 
     private void UpdateExistingEquipmentButtons()
     {
+        // Preserve the existing mobile fallback. Selection itself is guarded
+        // against double processing by BeakerPosOnTable.CanSelect().
         if (player != null && player.onCam2 && player.isOnTable && !player.onEquipment &&
             !player.isUsingSink && IsTouchDevice && PrimaryPointerPressedThisFrame(out Vector2 tap))
         {
-            // Some mobile Attack bindings only include the mouse. Use the same existing selection path.
             BeakerPosOnTable selector = FindAnyObjectByType<BeakerPosOnTable>();
             if (selector != null) selector.TrySelectAtScreenPoint(tap);
         }
         if (conditionPanelRect == null || canvas == null) return;
         Transform old = conditionPanelRect.Find("BtnElectrolysis");
-        if (old == null) return;
-        Button power = old.GetComponent<Button>();
-        if (power == null) return;
-        if (existingElectricButton != power)
+        Button power = old != null ? old.GetComponent<Button>() : null;
+        if (power != null && existingElectricButton != power)
         {
-            if (existingElectricButton != null) existingElectricButton.onClick.RemoveListener(OnExistingMachinePowerClicked);
+            if (existingElectricButton != null)
+                existingElectricButton.onClick.RemoveListener(OnExistingMachinePowerClicked);
             existingElectricButton = power;
-            // Preserve the original button and art. Only change what its existing click does.
-            power.onClick.RemoveListener(OnConditionElectrolysisClicked);
-            power.onClick.RemoveListener(OnExistingMachinePowerClicked);
-            power.onClick.AddListener(OnExistingMachinePowerClicked);
+            // Idempotent binding, including the persistent scene listener.
+            WireConditionControl("BtnElectrolysis", OnExistingMachinePowerClicked);
         }
+
         ElectrolysisVisual visual = SelectedMachine();
         bool show = showCollectProducts && !dormant && visual != null && root != null;
-        if (show)
+        if (show && (sampleCollectionRow == null || sampleCollectionRow.parent != root))
         {
-            if (sampleCollectionRow == null || sampleCollectionRow.parent != root)
-            {
-                if (sampleCollectionRow != null) Destroy(sampleCollectionRow.gameObject);
-                sampleCollectionRow = (RectTransform)new GameObject("SampleCollectionRow", typeof(RectTransform)).transform;
-                sampleCollectionRow.SetParent(root, false);
-                sampleCollectionRow.anchorMin = sampleCollectionRow.anchorMax = new Vector2(1f, 0f);
-                sampleCollectionRow.pivot = new Vector2(1f, 0f);
-                float size = Mathf.Clamp(actionButtonSize, 40f, 160f);
-                float gap = Mathf.Max(6f, actionButtonGap);
-                sampleCollectionRow.sizeDelta = new Vector2(size * 2f + gap, size);
-                // Exactly the rack extraction panel's bottom-right anchor and offset.
-                sampleCollectionRow.anchoredPosition = tablePanelRect != null ? tablePanelRect.anchoredPosition : new Vector2(-20f, 92f);
-                collectSolidRect = BuildSampleCollectionButton(sampleCollectionRow, "BtnCollectSolid", "THU RẮN", 0, OnCollectSolidClicked, out collectSolidButton);
-                collectGasRect = BuildSampleCollectionButton(sampleCollectionRow, "BtnCollectGas", "THU KHÍ", 1, OnCollectGasClicked, out collectGasButton);
-            }
-            sampleCollectionRow.gameObject.SetActive(true);
+            if (sampleCollectionRow != null) Destroy(sampleCollectionRow.gameObject);
+            sampleCollectionRow = (RectTransform)new GameObject("SampleCollectionRow", typeof(RectTransform)).transform;
+            sampleCollectionRow.SetParent(root, false);
+            sampleCollectionRow.anchorMin = sampleCollectionRow.anchorMax = new Vector2(1f, 0f);
+            sampleCollectionRow.pivot = new Vector2(1f, 0f);
+            float size = Mathf.Clamp(actionButtonSize, 40f, 160f);
+            float gap = Mathf.Max(6f, actionButtonGap);
+            sampleCollectionRow.sizeDelta = new Vector2(size * 2f + gap, size);
+            sampleCollectionRow.anchoredPosition = tablePanelRect != null ? tablePanelRect.anchoredPosition : new Vector2(-20f, 92f);
+            collectSolidRect = BuildSampleCollectionButton(sampleCollectionRow, "BtnCollectSolid", "THU RẮN", 0, OnCollectSolidClicked, out collectSolidButton);
+            collectGasRect = BuildSampleCollectionButton(sampleCollectionRow, "BtnCollectGas", "THU KHÍ", 1, OnCollectGasClicked, out collectGasButton);
         }
         if (sampleCollectionRow != null) sampleCollectionRow.gameObject.SetActive(show);
         if (collectSolidRect != null)
@@ -96,9 +90,7 @@ public partial class ChemistryHUD : MonoBehaviour
         }
     }
 
-    // Same text-only rounded action-button style as the original HÚT / BƠM
-    // buttons in BuildSquareActionButton. Do not call that helper here:
-    // it assigns the original pourButtonImage and wires OnPourClicked.
+    // Match the original HÚT / BƠM action-button style.
     private RectTransform BuildSampleCollectionButton(RectTransform existing,
         string objectName, string caption, int column,
         UnityEngine.Events.UnityAction action, out Button button)
@@ -137,51 +129,44 @@ public partial class ChemistryHUD : MonoBehaviour
 
     private void OnExistingMachinePowerClicked()
     {
-        if (SelectedMachine() == null)
+        ElectrolysisVisual machine = SelectedMachine();
+        ElectrolysisController controller = machine != null
+            ? ElectrolysisController.ForVisual(machine)
+            : FindAnyObjectByType<ElectrolysisController>();
+        ClearBottleSelection();
+        ClearBeakerSelection();
+        if (controller == null)
         {
-            // Original behavior everywhere except the electrolysis close-up.
-            OnConditionElectrolysisClicked();
+            ShowTextToast("Chưa tìm thấy bộ điều khiển điện phân.");
             return;
         }
-        ElectrolysisController controller = FindAnyObjectByType<ElectrolysisController>();
-        if (controller == null) { ShowTextToast("Chưa tìm thấy bộ điều khiển điện phân."); return; }
-        if (!controller.IsElectrolysisOn)
+        // The controller configures the feed and updates the condition once.
+        if (!controller.SetPower(!controller.IsElectrolysisOn))
         {
-            ElectrolysisVisual machine = SelectedMachine();
-            if (machine != null) machine.ConfigureModeForCurrentFeed();
+            ShowTextToast("Không thể bật máy điện phân.");
+            return;
         }
-        controller.TurnElectricApplication();
         ShowTextToast(controller.IsElectrolysisOn ? "Đã bật điện phân" : "Đã tắt điện phân");
         if (audio != null) PlaySound(audio.ButtonClick, "condition");
     }
 
-    private static float SampleAmount(string tag)
-    {
-        GameObject obj = GameObject.FindWithTag(tag);
-        SampleReceive sample = obj != null ? obj.GetComponent<SampleReceive>() : null;
-        return sample != null ? sample.currentVolumeMl : 0f;
-    }
+    private void OnCollectSolidClicked() { CollectMachineProduct(false); }
 
-    private void OnCollectSolidClicked()
-    {
-        ElectrolysisVisual visual = SelectedMachine();
-        if (visual == null || visual.IsReactionRunning) return;
-        float before = SampleAmount("SampleDish");
-        visual.AddSolidToSample();
-        ShowTextToast(SampleAmount("SampleDish") > before + .0001f
-            ? "Đã thu chất rắn." : "Không thu được chất rắn. Kiểm tra khay mẫu.");
-        if (audio != null) PlaySound(audio.ButtonClick, "collect-solid");
-    }
+    private void OnCollectGasClicked() { CollectMachineProduct(true); }
 
-    private void OnCollectGasClicked()
+    private void CollectMachineProduct(bool gas)
     {
+        Debug.Log("[Electrolysis HUD] Collection clicked: " + (gas ? "gas" : "solid"), this);
         ElectrolysisVisual visual = SelectedMachine();
-        if (visual == null || visual.IsReactionRunning) return;
-        float before = SampleAmount("SampleGasBottle");
-        visual.AddGasToSample();
-        ShowTextToast(SampleAmount("SampleGasBottle") > before + .0001f
-            ? "Đã thu khí." : "Không thu được khí. Kiểm tra bình mẫu khí.");
-        if (audio != null) PlaySound(audio.ButtonClick, "collect-gas");
+        if (visual == null)
+        {
+            Debug.LogWarning("[Electrolysis HUD] No selected electrolysis machine.", this);
+            ShowTextToast("Chưa chọn máy điện phân.");
+            return;
+        }
+        bool success = visual.TryCollectProduct(gas, out string message);
+        ShowTextToast(message);
+        if (success && audio != null) PlaySound(audio.ButtonClick, gas ? "collect-gas" : "collect-solid");
     }
 
     private bool CanUseCabinetPrompt()
@@ -221,7 +206,7 @@ public partial class ChemistryHUD : MonoBehaviour
         cabinetPromptRect.anchorMin = cabinetPromptRect.anchorMax = cabinetPromptRect.pivot = new Vector2(.5f,.5f);
         cabinetPromptRect.sizeDelta = new Vector2(Mathf.Clamp(cabinetIndicatorSize.x, 36f, 60f), Mathf.Clamp(cabinetIndicatorSize.y, 36f, 60f));
         Image img = go.GetComponent<Image>();
-        img.color = Color.clear; // invisible hit area, not a visible button background
+        img.color = Color.clear;
         img.raycastTarget = true;
         cabinetButton = go.GetComponent<Button>(); cabinetButton.targetGraphic = img;
         cabinetButton.transition = Selectable.Transition.None;
@@ -283,11 +268,9 @@ public partial class ChemistryHUD : MonoBehaviour
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(root,screen,uiCam,out Vector2 local))
         { cabinetPromptRect.gameObject.SetActive(false); return; }
         cabinetPromptRect.anchoredPosition = local - root.rect.center;
-        // The visible glyph remains E in both open and closed states, on PC and mobile.
         cabinetPromptRect.gameObject.SetActive(true);
         bool locked = !IsTouchDevice && Cursor.lockState == CursorLockMode.Locked;
         cabinetButton.enabled = !locked;
-        // The existing PlayerController already handles E on a tagged door. Only fall back if it did not.
         if (!IsTouchDevice && CabinetKeyPressed())
         {
             bool handled = false;

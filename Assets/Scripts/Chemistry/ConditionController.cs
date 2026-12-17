@@ -20,8 +20,14 @@ public class ConditionController : MonoBehaviour
     private void ResolveBeaker()
     {
         if (beaker == null)
+        {
             beaker = FindAnyObjectByType<BeakerController>();
+        }
     }
+
+    // ==========================================
+    // HEATING
+    // ==========================================
 
     public void SetConditionHeat()
     {
@@ -35,11 +41,17 @@ public class ConditionController : MonoBehaviour
         isHeat = active;
 
         if (beaker != null)
+        {
             beaker.SetCondition(
                 ReactionCondition.Heat,
                 active
             );
+        }
     }
+
+    // ==========================================
+    // ELECTROLYSIS
+    // ==========================================
 
     public void SetConditionElectrolysis()
     {
@@ -62,11 +74,17 @@ public class ConditionController : MonoBehaviour
         isElectrolysis = active;
 
         if (beaker != null)
+        {
             beaker.SetCondition(
                 ReactionCondition.Electricity,
                 active
             );
+        }
     }
+
+    // ==========================================
+    // STIRRING
+    // ==========================================
 
     public void SetConditionStir()
     {
@@ -80,9 +98,11 @@ public class ConditionController : MonoBehaviour
         isStir = active;
 
         if (beaker != null)
+        {
             beaker.SetCondition(
                 ReactionCondition.Stir,
                 active
             );
+        }
     }
 }

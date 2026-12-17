@@ -24,6 +24,7 @@ public class BeakerPosOnTable : MonoBehaviour
     public Vector3 HeatPos;
     public Vector3 MatPos1;
     public Vector3 MatPos2;
+    [SerializeField, Min(0.1f)] private float equipmentClickDistance = 3f;
 
     private void Awake() { input = new InputSystem_Actions(); }
     private void Start() { ResolvePlayer(); }
@@ -36,6 +37,7 @@ public class BeakerPosOnTable : MonoBehaviour
     {
         input.Player.Attack.performed -= OnTouch;
         input.Disable();
+        ClearSelection();
     }
     private void OnDestroy()
     {
@@ -53,6 +55,37 @@ public class BeakerPosOnTable : MonoBehaviour
         return player != null && player.isOnTable && player.onCam2 &&
                !player.onEquipment && !player.isUsingSink;
     }
+    private void ClearSelection()
+    {
+        if (ActiveSelection == this) ActiveSelection = null;
+        SelectedEquipment = EquipmentView.None;
+        SelectedElectrolysis = null;
+        SelectedHeatLamp = null;
+    }
+    private void Update()
+    {
+        if (ActiveSelection == this && (player == null || !player.onEquipment))
+        {
+            // PlayerController has already restored the beaker on exit.
+            // Stop the old machine display as well as its reaction.
+            ElectrolysisController controller = ElectrolysisController.ForVisual(SelectedElectrolysis);
+            if (controller != null) controller.SetPower(false);
+            ClearSelection();
+        }
+        // Pointer fallback for bindings that do not map Attack on every device.
+        // A successful selection immediately sets onEquipment, so the action
+        // callback and this polling route cannot select twice.
+        if (!CanSelect()) return;
+        Touchscreen touch = Touchscreen.current;
+        if (touch != null && touch.primaryTouch.press.wasPressedThisFrame)
+        {
+            TrySelectAtScreenPoint(touch.primaryTouch.position.ReadValue());
+            return;
+        }
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+            TrySelectAtScreenPoint(mouse.position.ReadValue());
+    }
     private bool PointerOverUi(Vector2 position)
     {
         if (EventSystem.current == null) return false;
@@ -60,36 +93,71 @@ public class BeakerPosOnTable : MonoBehaviour
         uiHits.Clear();
         EventSystem.current.RaycastAll(pointer, uiHits);
         foreach (var hit in uiHits)
-            if (hit.module is GraphicRaycaster)
-            {
-                Button b = hit.gameObject.GetComponentInParent<Button>();
-                if (b != null && b.isActiveAndEnabled && b.IsInteractable()) return true;
-                InputField field = hit.gameObject.GetComponentInParent<InputField>();
-                if (field != null && field.isActiveAndEnabled && field.IsInteractable()) return true;
-            }
+        {
+            if (!(hit.module is GraphicRaycaster)) continue;
+            // Disabled controls also occupy UI space; do not click through them.
+            Selectable selectable = hit.gameObject.GetComponentInParent<Selectable>();
+            if (selectable != null && selectable.gameObject.activeInHierarchy) return true;
+        }
         return false;
     }
     private void OnTouch(InputAction.CallbackContext context)
     {
         if (!CanSelect() || cam == null) return;
-        Vector2 position;
-        var touch = Touchscreen.current;
+        // Only pointer actions have a meaningful screen position here.
+        if (context.control != null && !(context.control.device is Pointer)) return;
+        Touchscreen touch = Touchscreen.current;
         if (touch != null && touch.primaryTouch.press.isPressed)
-            position = touch.primaryTouch.position.ReadValue();
+            TrySelectAtScreenPoint(touch.primaryTouch.position.ReadValue());
         else if (Mouse.current != null)
-            position = Mouse.current.position.ReadValue();
-        else return;
-        TrySelectAtScreenPoint(position);
+            TrySelectAtScreenPoint(Mouse.current.position.ReadValue());
+    }
+    private static Transform TaggedAncestor(Transform start, string tag)
+    {
+        for (Transform t = start; t != null; t = t.parent)
+            if (t.CompareTag(tag)) return t;
+        return null;
     }
     // Same entry point for HUD taps and the project's existing Attack binding.
     public bool TrySelectAtScreenPoint(Vector2 position)
     {
         if (!CanSelect() || cam == null || PointerOverUi(position)) return false;
-        if (!Physics.Raycast(cam.ScreenPointToRay(position), out var hit, 3f)) return false;
-        if (hit.collider.CompareTag("HeatLamp"))
-            return SelectHeatLamp(hit.collider.GetComponentInParent<HeatLamp>());
-        if (hit.collider.CompareTag("ElectrolysisMachine"))
-            return SelectElectrolysis(hit.collider.GetComponentInParent<ElectrolysisVisual>());
+        // Machine mesh colliders in Map.unity are solid. Ignore table/area triggers.
+        if (!Physics.Raycast(cam.ScreenPointToRay(position), out RaycastHit hit,
+            equipmentClickDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return false;
+        Collider collider = hit.collider;
+        if (collider == null) return false;
+
+        ElectrolysisVisual visual = collider.GetComponentInParent<ElectrolysisVisual>();
+        ElectrolysisController controller = collider.GetComponentInParent<ElectrolysisController>();
+        Transform electricRoot = TaggedAncestor(collider.transform, "ElectrolysisMachine");
+        if (visual != null || controller != null || electricRoot != null)
+        {
+            if (visual == null && controller != null) visual = controller.MachineVisual;
+            if (visual == null && electricRoot != null)
+            {
+                // The clicked mesh and Electrolysis VFX may be sibling children.
+                for (Transform t = electricRoot; t != null && t.CompareTag("ElectrolysisMachine"); t = t.parent)
+                {
+                    visual = t.GetComponentInChildren<ElectrolysisVisual>(true);
+                    if (visual != null) break;
+                }
+            }
+            if (visual == null)
+            {
+                Debug.LogWarning("[Equipment] Không tìm thấy ElectrolysisVisual của máy đã chọn.", collider);
+                return false;
+            }
+            return SelectElectrolysis(visual);
+        }
+
+        HeatLamp lamp = collider.GetComponentInParent<HeatLamp>();
+        Transform heatRoot = TaggedAncestor(collider.transform, "HeatLamp");
+        if (lamp != null || heatRoot != null)
+        {
+            if (lamp == null && heatRoot != null) lamp = heatRoot.GetComponentInChildren<HeatLamp>(true);
+            return SelectHeatLamp(lamp);
+        }
         return false;
     }
     private T FindNearby<T>() where T : Component
@@ -121,16 +189,27 @@ public class BeakerPosOnTable : MonoBehaviour
     {
         if (!CanSelect()) return false;
         if (visual == null) visual = FindNearby<ElectrolysisVisual>();
+        if (visual == null || !visual.isActiveAndEnabled) return false;
         BeakerController source = GetComponent<BeakerController>();
         if (source == null) source = FindNearby<BeakerController>();
-        if (visual == null || source == null || !source.isActiveAndEnabled ||
-            source.IsReactionRunning || visual.IsReactionRunning) return false;
+        // An empty beaker is not a reason to prevent inspection of a machine.
+        bool hasFeed = source != null && source.Contents.Count > 0;
+        if (hasFeed && (!source.isActiveAndEnabled || source.IsReactionRunning || visual.IsReactionRunning))
+        {
+            Debug.LogWarning("[Electrolysis] Hãy chờ phản ứng kết thúc trước khi chuyển dung dịch.", this);
+            return false;
+        }
         SelectedElectrolysis = visual;
         SelectedHeatLamp = null;
         SelectedEquipment = EquipmentView.Electrolysis;
         ActiveSelection = this;
         player.SwitchToEquipmentView(MatCamPos2, MatCamRot2);
-        source.TransferAllToElectrolysis(visual);
+        if (hasFeed)
+        {
+            source.TransferAllToElectrolysis(visual);
+            ElectrolysisController controller = ElectrolysisController.ForVisual(visual);
+            if (controller != null) controller.RefreshAfterFeed();
+        }
         return true;
     }
     public void MoveBeakerTo(Vector3 pos) { transform.position = pos; }

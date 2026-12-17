@@ -65,7 +65,6 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     {
         if(incomingSubstances==null)return;
         StopElectrolysisReaction();
-        // Replacing the feed invalidates prior electrolysis evidence; fresh product must be generated.
         lastProducedReaction=incomingReaction;lastProducedConditions=incomingConditions;
         foreach(var kvp in incomingSubstances)
         {
@@ -86,36 +85,101 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     {
         return substance!=null&&lastProducedReaction!=null&&lastProducedReaction.products!=null&&(lastProducedConditions&ReactionCondition.Electricity)!=0&&lastProducedReaction.products.Exists(p=>p!=null&&p.substance==substance);
     }
-    public void AddGasToSample()
+
+    // Original UnityEvent entry points are preserved.
+    public void AddGasToSample() { TryCollectProduct(true, out _); }
+    public void AddSolidToSample() { TryCollectProduct(false, out _); }
+
+    // Returns a real transfer result, not a guessed difference in one object's volume.
+    public bool TryCollectProduct(bool gas, out string message)
     {
-        GameObject sample=GameObject.FindWithTag("SampleGasBottle");if(sample==null)return;
-        SampleReceive targetSample=sample.GetComponent<SampleReceive>();if(targetSample==null||solutionVolumes.Count==0)return;
-        // Wait for the reaction rather than prematurely stopping it when the player tries to collect.
-        if(IsReactionRunning){Debug.LogWarning("Phản ứng điện phân đang diễn ra. Hãy chờ hoàn tất.");return;}
-        SubstanceData selectedGas=null;float maxVolume=0f;
-        foreach(var kvp in solutionVolumes){SubstanceData sub=kvp.Key;float vol=kvp.Value;if(sub!=null&&vol>maxVolume&&sub.isGas&&IsProducedElectrolysisProduct(sub)){maxVolume=vol;selectedGas=sub;}}
-        if(selectedGas==null)return;
-        if(!targetSample.TryReceiveProducedSample(selectedGas,maxVolume,lastProducedReaction,lastProducedConditions)){Debug.LogWarning("Không thể thu mẫu khí. Kiểm tra mẫu hiện tại.");return;}
-        solutionVolumes.Remove(selectedGas);if(particles!=null)particles.StopEmission();RefreshSolutionVisuals();Debug.Log("Đã chuyển chất khí sang bình!");
+        string phase = gas ? "khí" : "rắn";
+        string tag = gas ? "SampleGasBottle" : "SampleDish";
+        if (IsReactionRunning)
+            return CollectionFailed("Phản ứng đang diễn ra. Hãy chờ hoàn tất.", out message);
+        if (lastProducedReaction == null || (lastProducedConditions & ReactionCondition.Electricity) == 0)
+            return CollectionFailed("Chưa có sản phẩm điện phân hợp lệ.", out message);
+
+        var products = new List<KeyValuePair<SubstanceData,float>>();
+        foreach (var kvp in solutionVolumes)
+        {
+            SubstanceData sub = kvp.Key;
+            if (sub == null || kvp.Value <= 0f || float.IsNaN(kvp.Value) || float.IsInfinity(kvp.Value)) continue;
+            if ((gas ? sub.isGas : sub.isSolid && !sub.isGas) && IsProducedElectrolysisProduct(sub))
+                products.Add(kvp);
+        }
+        if (products.Count == 0)
+            return CollectionFailed($"Không còn sản phẩm {phase} để thu.", out message);
+        products.Sort((a,b) => b.Value.CompareTo(a.Value));
+
+        GameObject[] containers;
+        try { containers = GameObject.FindGameObjectsWithTag(tag); }
+        catch (UnityException)
+        { return CollectionFailed($"Thiếu tag {tag} trong Project Settings.", out message); }
+        var receivers = new List<SampleReceive>();
+        bool foundTagged = false;
+        foreach (GameObject container in containers)
+        {
+            if (container == null || container.scene != gameObject.scene) continue;
+            foundTagged = true;
+            // Prefer the tagged object, then its own children. Do not search unrelated scene roots.
+            foreach (SampleReceive receiver in container.GetComponentsInChildren<SampleReceive>(false))
+                if (receiver != null && receiver.isActiveAndEnabled && !receivers.Contains(receiver))
+                    receivers.Add(receiver);
+        }
+        if (!foundTagged)
+            return CollectionFailed($"Không tìm thấy {tag} đang hoạt động. Đặt bình/chén mẫu ra bàn.", out message);
+        if (receivers.Count == 0)
+            return CollectionFailed($"{tag} thiếu SampleReceive hoặc component đang tắt. Kiểm tra Inspector.", out message);
+
+        // Prefer an existing compatible sample, then an empty receiver; never mix different
+        // products or overwrite mission provenance to force a collection.
+        for (int pass = 0; pass < 2; pass++)
+        foreach (var product in products)
+        foreach (SampleReceive receiver in receivers)
+        {
+            bool occupied = receiver.currentVolumeMl > 0f;
+            if ((pass == 0 && !occupied) || (pass == 1 && occupied)) continue;
+            if (occupied && (receiver.substanceData != product.Key ||
+                receiver.ProducedReaction != lastProducedReaction ||
+                receiver.ProducedConditions != lastProducedConditions)) continue;
+            if (!receiver.TryReceiveProducedSample(product.Key, product.Value, lastProducedReaction, lastProducedConditions)) continue;
+
+            // Remove only after the receiver accepted the sample.
+            solutionVolumes.Remove(product.Key);
+            if (gas)
+            {
+                if (particles != null) particles.StopEmission();
+            }
+            else if (electrodes != null)
+            {
+                bool remainingSolid = false;
+                foreach (var item in solutionVolumes)
+                    if (item.Key != null && item.Key.isSolid && !item.Key.isGas && item.Value > 0f && IsProducedElectrolysisProduct(item.Key))
+                    { remainingSolid = true; break; }
+                if (!remainingSolid)
+                {
+                    electrodes.SetMetalDeposit(Pole.Cathode,0f); electrodes.SetMetalDeposit(Pole.Anode,0f);
+                    electrodes.SetCrystalGrowth(Pole.Cathode,0f); electrodes.SetCrystalGrowth(Pole.Anode,0f);
+                }
+            }
+            RefreshSolutionVisuals();
+            message = $"Đã thu {phase}: {product.Key.Formula} ({product.Value:0.###}).";
+            Debug.Log($"[Electrolysis collection] {message} -> {receiver.name}; sample total={receiver.currentVolumeMl:0.###}", receiver);
+            return true;
+        }
+        return CollectionFailed($"Bình/chén mẫu không tương thích với sản phẩm {phase}. Dùng mẫu trống phù hợp.", out message);
     }
-    public void AddSolidToSample()
+
+    private bool CollectionFailed(string reason, out string message)
     {
-        GameObject sample=GameObject.FindWithTag("SampleDish");if(sample==null)return;
-        SampleReceive targetSample=sample.GetComponent<SampleReceive>();if(targetSample==null||solutionVolumes.Count==0)return;
-        if(IsReactionRunning){Debug.LogWarning("Phản ứng điện phân đang diễn ra. Hãy chờ hoàn tất.");return;}
-        SubstanceData selectedSolid=null;float solidAmount=0f;
-        foreach(var kvp in solutionVolumes){SubstanceData sub=kvp.Key;float amount=kvp.Value;if(sub!=null&&amount>solidAmount&&sub.isSolid&&IsProducedElectrolysisProduct(sub)){solidAmount=amount;selectedSolid=sub;}}
-        if(selectedSolid==null)return;
-        if(!targetSample.TryReceiveProducedSample(selectedSolid,solidAmount,lastProducedReaction,lastProducedConditions)){Debug.LogWarning("Không thể thu mẫu rắn. Kiểm tra mẫu hiện tại.");return;}
-        solutionVolumes.Remove(selectedSolid);
-        if(electrodes!=null){electrodes.SetMetalDeposit(Pole.Cathode,0f);electrodes.SetMetalDeposit(Pole.Anode,0f);electrodes.SetCrystalGrowth(Pole.Cathode,0f);electrodes.SetCrystalGrowth(Pole.Anode,0f);}
-        RefreshSolutionVisuals();Debug.Log("Đã chuyển chất rắn sang chén!");
+        message = reason;
+        Debug.LogWarning("[Electrolysis collection] " + reason, this);
+        return false;
     }
+
     // Virtual molten mode; wire an existing UI Toggle to this public method if required.
     public void SetMoltenMode(bool enabled){if(IsReactionRunning)return;electrolysisCondition=enabled?ReactionCondition.Heat|ReactionCondition.Electricity:ReactionCondition.Electricity;}
-    // For curriculum salts that require a molten simulation: use Heat|Electricity
-    // only when the machine holds the exact reactant set of a molten recipe.
-    // No extra HUD switch or invented melting simulation.
     public void ConfigureModeForCurrentFeed()
     {
         if(IsReactionRunning)return;
@@ -165,6 +229,9 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         }
         if(producesSolid){SetMetalDeposit(Pole.Cathode,1f);SetCrystalGrowth(Pole.Cathode,1f);}
         electrolysisCoroutine=null;Debug.Log("Phản ứng điện phân hoàn tất.");
+        foreach(var item in solutionVolumes)
+            if(item.Key != null && item.Value > 0f && IsProducedElectrolysisProduct(item.Key))
+                Debug.Log($"[Electrolysis product] {item.Key.Formula}: {item.Value:0.###}; solid={item.Key.isSolid}; gas={item.Key.isGas}",this);
     }
     private bool ApplyReactionSlice(ReactionData reaction,float scale)
     {
