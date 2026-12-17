@@ -18,6 +18,7 @@ TagManager:
   - GasBottle
   - SampleGasBottle
   - SampleDish
+  - Spoon
   layers:
   - Default
   - TransparentFX
