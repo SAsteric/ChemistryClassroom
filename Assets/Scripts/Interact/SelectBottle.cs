@@ -53,8 +53,15 @@ public class SelectBottle : MonoBehaviour
         inventory = FindAnyObjectByType<InventoryManager>();
         pipet = GameObject.FindGameObjectWithTag("Pipet");
         spoon = GameObject.FindGameObjectWithTag("Spoon");
-        if (pipet != null) pipetController = pipet.GetComponent<PipetController>();
-        if (spoon != null) spoonController = spoon.GetComponent<PipetController>();
+        if (pipet != null)
+            pipetController = pipet.GetComponent<PipetController>()
+                              ?? pipet.GetComponentInChildren<PipetController>(true);
+
+        if (spoon != null)
+            spoonController = spoon.GetComponent<PipetController>()
+                              ?? spoon.GetComponentInChildren<PipetController>(true);
+
+        Debug.Log($"[Awake] pipet={pipet} | pipetCtrl={pipetController} | spoon={spoon} | spoonCtrl={spoonController}");
         activeToolController = pipetController;
         click = FindAnyObjectByType<ClickChangePos>();
     }
@@ -253,7 +260,8 @@ public class SelectBottle : MonoBehaviour
             if (selected.gameObject.activeInHierarchy) return;
             if (selected == readyGasBottle) ReleaseGasStation();
             ResetSelectBottle();
-            SetPipetPos(new Vector3(-3.55f, 1.197f, 9.8615f), new Vector3(0, -90, -19.058f));
+            SetPipetPos(defaultPipetPos, defaultPipetRot);
+            SetSpoonPos(defaultSpoonPos, defaultSpoonRot);
             return;
         }
         Debug.Log("Chưa chọn vật phẩm cần lấy!");
