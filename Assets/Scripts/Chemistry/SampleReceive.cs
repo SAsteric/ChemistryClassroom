@@ -8,6 +8,13 @@ public class SampleReceive : MonoBehaviour
     [Header("Hiển thị Visuals")]
     [SerializeField] private Renderer liquidRenderer; 
     [SerializeField] private Transform liquidTransform;
+
+    [Header("Điểm neo trên TableSide2")]
+    [SerializeField] private Transform gasBottleSpot;
+    [SerializeField] private Transform sampleDishSpot;
+    [SerializeField] private float snapDuration = 0.35f;
+
+    private Coroutine snapRoutine;
     private void Start()
     {
         ClearSample();
@@ -40,5 +47,45 @@ public class SampleReceive : MonoBehaviour
         substanceData = null;
         currentVolumeMl = 0f;
         UpdateVisuals();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("TableSide2"))
+            return;
+
+        Transform targetSpot = null;
+        if (CompareTag("SampleGasBottle"))
+        {
+            targetSpot = gasBottleSpot;
+        }
+        else if (CompareTag("SampleDish"))
+        {
+            targetSpot = sampleDishSpot;
+        }
+
+        if (targetSpot == null)
+            return;
+
+        if (transform.parent != null)
+        {
+            transform.SetParent(null, true);
+        }
+
+        transform.SetPositionAndRotation(targetSpot.position, targetSpot.rotation);
+
+        if (TryGetComponent<Rigidbody>(out Rigidbody rb))
+        {
+            if (!rb.isKinematic)
+            {
+                #if UNITY_6000_0_OR_NEWER
+                rb.linearVelocity = Vector3.zero;
+                #else
+                rb.velocity = Vector3.zero;
+                #endif
+                rb.angularVelocity = Vector3.zero;
+            }
+            rb.isKinematic = true;
+        }
     }
 }

@@ -15,6 +15,6 @@ public class PickupItem : MonoBehaviour
     public Vector3 holdRotation = new Vector3(0, 0, 0);
     private void Awake()
     {
-        originalScale = transform.localScale;
+        originalScale = transform.lossyScale;
     }
 }
