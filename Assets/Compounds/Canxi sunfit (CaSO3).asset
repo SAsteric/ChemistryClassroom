@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Calcium sulfite
   vietnameseName: Canxi sunfit
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 120
   color: {r: 0.95686275, g: 0.9529412, b: 0.93333334, a: 1}
   formula: CaSO3

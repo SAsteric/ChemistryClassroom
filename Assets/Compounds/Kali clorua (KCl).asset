@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Potassium chloride
   vietnameseName: Kali clorua
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 74.5
   color: {r: 0.96862745, g: 0.96862745, b: 0.9647059, a: 1}
   formula: KCl

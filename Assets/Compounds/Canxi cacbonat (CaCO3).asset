@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Calcium carbonate
   vietnameseName: Canxi cacbonat
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 100
   color: {r: 0.95686275, g: 0.94509804, b: 0.91764706, a: 1}
   formula: CaCO3

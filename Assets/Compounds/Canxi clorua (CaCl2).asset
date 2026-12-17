@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Calcium chloride
   vietnameseName: Canxi clorua
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 111
   color: {r: 0.9647059, g: 0.9647059, b: 0.9647059, a: 1}
   formula: CaCl2

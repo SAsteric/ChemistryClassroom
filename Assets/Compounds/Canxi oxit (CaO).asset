@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Calcium oxide
   vietnameseName: Canxi oxit
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 56
   color: {r: 0.9372549, g: 0.91764706, b: 0.8862745, a: 1}
   formula: CaO
