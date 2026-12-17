@@ -2,15 +2,43 @@ using UnityEngine;
 
 public class SampleReceive : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] public SubstanceData substanceData;
+    [SerializeField] public float currentVolumeMl ;
 
-    // Update is called once per frame
-    void Update()
+    [Header("Hiển thị Visuals")]
+    [SerializeField] private Renderer liquidRenderer; 
+    [SerializeField] private Transform liquidTransform;
+    private void Start()
     {
-        
+        ClearSample();
+    }
+    public void UpdateVisuals()
+    {
+        if (liquidRenderer != null && substanceData != null)
+        {
+            Color displayColor = substanceData.isColorless ? new Color(0.9f, 0.95f, 1f, 0.3f)
+                                : substanceData.color;
+
+            if (substanceData.isSolid)
+            {
+                displayColor.a = 1f; // Đảm bảo chất rắn đục hoàn toàn
+            }
+
+            Material mat = liquidRenderer.material;
+            if (mat.HasProperty("_BaseColor"))
+            {
+                mat.SetColor("_BaseColor", displayColor);
+            }
+            if (mat.HasProperty("_Color"))
+            {
+                mat.color = displayColor;
+            }
+        }
+    }
+    public void ClearSample()
+    {
+        substanceData = null;
+        currentVolumeMl = 0f;
+        UpdateVisuals();
     }
 }

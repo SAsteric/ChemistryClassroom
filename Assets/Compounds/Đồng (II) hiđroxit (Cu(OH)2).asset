@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Copper(II) hydroxide
   vietnameseName: "\u0110\u1ED3ng (II) hi\u0111roxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 98
   color: {r: 0.25882354, g: 0.61960787, b: 0.92156863, a: 1}
   formula: Cu(OH)2

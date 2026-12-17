@@ -15,7 +15,8 @@ MonoBehaviour:
   englishName: Copper
   vietnameseName: "\u0110\u1ED3ng"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
   molarMass: 64
   color: {r: 0.72156864, g: 0.4509804, b: 0.2, a: 1}
   atomicNumber: 29

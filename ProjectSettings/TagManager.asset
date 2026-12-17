@@ -16,6 +16,8 @@ TagManager:
   - BottleInSink
   - Bottle
   - GasBottle
+  - SampleGasBottle
+  - SampleDish
   layers:
   - Default
   - TransparentFX

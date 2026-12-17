@@ -198,19 +198,145 @@ public sealed class ElectrolysisVisual : MonoBehaviour
             beaker = FindAnyObjectByType<BeakerController>();
         if (beaker == null || solutionVolumes.Count == 0)
             return;
+
         StopElectrolysisReaction();
         var snapshot = new List<KeyValuePair<SubstanceData, float>>(solutionVolumes);
+        bool transferredAny = false;
+
         foreach (var kvp in snapshot)
         {
-            if (kvp.Key != null && kvp.Value > 0f)
-            {
-                beaker.AddSubstance(kvp.Key, kvp.Value);
-            }
+            SubstanceData substance = kvp.Key;
+            float amount = kvp.Value;
+
+            if (substance == null || amount <= 0f)
+                continue;
+
+            if (substance.isGas)
+                continue;
+
+            beaker.AddSubstance(substance, amount);
+            transferredAny = true;
         }
-        beaker.RecordProducedReaction(lastProducedReaction, lastProducedConditions);
+
+        if (transferredAny)
+        {
+            beaker.RecordProducedReaction(lastProducedReaction, lastProducedConditions);
+        }
+
         ClearSolution();
     }
+    /// <summary>
+    /// Đẩy chất khí (isGas) thu được từ quá trình điện phân sang SampleReceive.
+    /// </summary>
+    /// <summary>
+    /// Đẩy chất khí (isGas) thu được từ quá trình điện phân sang SampleReceive mang tag SampleGas.
+    /// </summary>
+    public void AddGasToSample()
+    {
+        GameObject sample = GameObject.FindWithTag("SampleGasBottle");
+        if (sample == null)
+            return;
 
+        SampleReceive targetSample = sample.GetComponent<SampleReceive>();
+        if (targetSample == null || solutionVolumes.Count == 0)
+            return;
+
+        StopElectrolysisReaction();
+
+        // Tìm chất khí có thể tích lớn nhất trong bình điện phân
+        SubstanceData selectedGas = null;
+        float maxVolume = 0f;
+
+        foreach (var kvp in solutionVolumes)
+        {
+            SubstanceData sub = kvp.Key;
+            float vol = kvp.Value;
+
+            if (sub != null && vol > 0f && sub.isGas)
+            {
+                if (vol > maxVolume)
+                {
+                    maxVolume = vol;
+                    selectedGas = sub;
+                }
+            }
+        }
+
+        if (selectedGas == null)
+            return;
+
+        // Nếu ống thu khí đang chứa chất khác thì không trộn đè
+        if (targetSample.substanceData != null && targetSample.currentVolumeMl > 0f && targetSample.substanceData != selectedGas)
+            return;
+
+        targetSample.substanceData = selectedGas;
+        targetSample.currentVolumeMl += maxVolume;
+        targetSample.UpdateVisuals();
+
+        // Xóa chất khí đã thu khỏi bình điện phân và tắt hiệu ứng thoát khí (nếu có)
+        solutionVolumes.Remove(selectedGas);
+        if (particles != null)
+        {
+            particles.StopEmission();
+        }
+        RefreshSolutionVisuals();
+        Debug.Log("Đã chuyển chất khí sang bình!");
+    }
+
+    /// <summary>
+    /// Đẩy chất rắn (isSolid) thu được sau điện phân sang SampleReceive mang tag SampleDish.
+    /// </summary>
+    public void AddSolidToSample()
+    {
+        GameObject sample = GameObject.FindWithTag("SampleDish");
+        if (sample == null)
+            return;
+
+        SampleReceive targetSample = sample.GetComponent<SampleReceive>();
+        if (targetSample == null || solutionVolumes.Count == 0)
+            return;
+
+        StopElectrolysisReaction();
+
+        SubstanceData selectedSolid = null;
+        float solidAmount = 0f;
+
+        foreach (var kvp in solutionVolumes)
+        {
+            SubstanceData sub = kvp.Key;
+            float amount = kvp.Value;
+
+            if (sub != null && amount > 0f && sub.isSolid)
+            {
+                if (amount > solidAmount)
+                {
+                    solidAmount = amount;
+                    selectedSolid = sub;
+                }
+            }
+        }
+
+        if (selectedSolid == null)
+            return;
+
+        // Nếu khay/ống mẫu đang chứa chất khác thì không trộn đè
+        if (targetSample.substanceData != null && targetSample.currentVolumeMl > 0f && targetSample.substanceData != selectedSolid)
+            return;
+
+        targetSample.substanceData = selectedSolid;
+        targetSample.currentVolumeMl += solidAmount;
+        targetSample.UpdateVisuals();
+
+        // Xóa chất rắn đã lấy khỏi bình điện phân và reset phần kim loại bám trên điện cực
+        solutionVolumes.Remove(selectedSolid);
+        if (electrodes != null)
+        {
+            electrodes.SetMetalDeposit(Pole.Cathode, 0f);
+            electrodes.SetMetalDeposit(Pole.Anode, 0f);
+        }
+        RefreshSolutionVisuals();
+        Debug.Log("Đã chuyển chất rắn sang chén!");
+    }
     public void StartElectrolysisReaction(ReactionCondition condition)
     {
         if (electrolysisCoroutine != null)

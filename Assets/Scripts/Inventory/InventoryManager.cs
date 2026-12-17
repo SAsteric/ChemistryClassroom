@@ -141,6 +141,8 @@ public class InventoryManager : MonoBehaviour
         if (itemCollider != null) itemCollider.enabled = false;
 
         Rigidbody itemRb = currentEquippedItem.GetComponent<Rigidbody>();
+        if(itemRb == null)
+            itemRb = currentEquippedItem.GetComponentInChildren<Rigidbody>();
         if (itemRb != null) itemRb.isKinematic = true; // isKinematic = true nghĩa là vô hiệu hóa lực kéo vật lý
 
         if (itemNameText != null) itemNameText.text = currentEquippedItem.itemName;
