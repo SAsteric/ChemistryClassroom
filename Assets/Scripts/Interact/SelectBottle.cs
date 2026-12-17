@@ -144,16 +144,18 @@ public class SelectBottle : MonoBehaviour
     }
     public void OnDispenseButtonClicked()
     {
-        // Ưu tiên công cụ vừa dùng để hút/múc; nếu chưa có thì lấy theo loại chai đang chọn
-        PipetController tool = activeToolController != null
-            ? activeToolController
-            : (isLastSelectedSolid ? spoonController : pipetController);
+        PipetController tool = activeToolController;
+        if (tool == null)
+        {
+            tool = isLastSelectedSolid ? spoonController : pipetController;
+        }
 
         if (tool == null)
         {
             Debug.LogError("Không tìm thấy PipetController/SpoonController!");
             return;
         }
+
         if (beakerController == null)
             beakerController = FindAnyObjectByType<BeakerController>(FindObjectsInactive.Include);
         if (beakerController == null)
@@ -165,24 +167,25 @@ public class SelectBottle : MonoBehaviour
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
         float amount;
         if (string.IsNullOrEmpty(inputText)) amount = tool.defaultSuckAmount;
-        else if (!float.TryParse(inputText, out amount))
+        else if (!float.TryParse(inputText, out amount) || amount <= 0f)
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
             return;
         }
-        else if (amount <= 0f) amount = tool.defaultSuckAmount;
 
         ExecuteDispenseToBeaker(beakerController, tool, amount);
     }
     private void ExecuteSuckFromBottle(BottleController bottle, PipetController tool, float amount)
     {
+        Debug.Log($"[Before Suck] Tool={tool.name} | Bottle={bottle.name} | Sub={bottle.Substance?.DisplayName} | Solid={bottle.Substance?.isSolid} | BottleVol={bottle.CurrentVolume} | ReqAmount={amount}");
         tool.SuckFromBottle(bottle, amount);
+        Debug.Log($"[After Suck] Tool={tool.name} | BottleVolNow={bottle.CurrentVolume}");
         if (amountInputField != null) amountInputField.text = "";
     }
     private void ExecuteDispenseToBeaker(BeakerController beaker, PipetController tool, float amount)
     {
+        Debug.Log($"[Before Dispense] Tool={tool.name} | Beaker={beaker.name} | ReqAmount={amount}");
         tool.DispenseToBeaker(beaker, amount);
-        Debug.Log($"Đã thêm {amount} vào bình pha chế bằng {(tool == spoonController ? "Spoon" : "Pipet")}.");
         if (amountInputField != null) amountInputField.text = "";
     }
     private void SelectInfront()
@@ -205,6 +208,7 @@ public class SelectBottle : MonoBehaviour
                 {
                     bool isSolid = bottle.Substance != null && bottle.Substance.isSolid;
                     isLastSelectedSolid = isSolid;
+                    activeToolController = isSolid ? spoonController : pipetController;
 
                     Vector3 bottlePos = bottle.transform.position;
                     Vector3 toolPos = new Vector3(bottlePos.x - 0.02f, bottlePos.y + 0.3f, bottlePos.z - 0.02f);

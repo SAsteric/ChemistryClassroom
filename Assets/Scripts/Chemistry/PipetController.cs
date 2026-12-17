@@ -61,24 +61,30 @@ public class PipetController : MonoBehaviour
     /// </summary>
     public void DispenseToBeaker(BeakerController beaker, float amountToDispenseMl)
     {
-        if (beaker == null || heldSubstance == null || heldVolumeMl <= 0f) return;
+        if (beaker == null)
+        {
+            Debug.LogWarning($"[{name}] DispenseToBeaker thất bại: beaker bị null.");
+            return;
+        }
 
-        // Xả lượng ml theo yêu cầu hoặc xả hết nếu lượng còn lại ít hơn
+        if (heldSubstance == null || heldVolumeMl <= 0f)
+        {
+            Debug.LogWarning($"[{name}] DispenseToBeaker thất bại: công cụ đang rỗng (heldVolumeMl={heldVolumeMl}).");
+            return;
+        }
+
         float actualDispensed = Mathf.Min(amountToDispenseMl, heldVolumeMl);
-
-        // Đưa dung dịch vào BeakerController
         beaker.AddSubstance(heldSubstance, actualDispensed);
 
-        // Trừ thể tích còn lại trong Pipet
         heldVolumeMl -= actualDispensed;
-
-        if (heldVolumeMl <= 0f)
+        if (heldVolumeMl <= 0.0001f)
         {
-            heldSubstance = null; // Reset về Pipet trống
+            heldVolumeMl = 0f;
+            heldSubstance = null;
         }
 
         UpdateVisuals();
-        Debug.Log($"Đã bơm {actualDispensed}ml vào cốc.");
+        Debug.Log($"[{name}] Đã bơm {actualDispensed}ml {heldSubstance?.DisplayName ?? ""} vào cốc. Còn lại: {heldVolumeMl}ml.");
     }
 
     /// <summary>
