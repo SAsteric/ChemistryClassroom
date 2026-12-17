@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 173.1
+  molarMass: 173
   color: {r: 0.7764706, g: 0.7921569, b: 0.8039216, a: 1}
   atomicNumber: 70
   symbol: Yb

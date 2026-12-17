@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 74.9
+  molarMass: 75
   color: {r: 0.41960785, g: 0.44313726, b: 0.4627451, a: 1}
   atomicNumber: 33
   symbol: As

@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 95.9
+  molarMass: 96
   color: {r: 0.6039216, g: 0.61960787, b: 0.6313726, a: 1}
   atomicNumber: 42
   symbol: Mo

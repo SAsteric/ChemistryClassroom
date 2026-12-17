@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 69.7
+  molarMass: 70
   color: {r: 0.74509805, g: 0.77254903, b: 0.8156863, a: 1}
   atomicNumber: 31
   symbol: Ga

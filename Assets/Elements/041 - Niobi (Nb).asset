@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 92.9
+  molarMass: 93
   color: {r: 0.654902, g: 0.67058825, b: 0.6901961, a: 1}
   atomicNumber: 41
   symbol: Nb

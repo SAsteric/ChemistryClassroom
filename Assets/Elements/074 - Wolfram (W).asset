@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 183.8
+  molarMass: 184
   color: {r: 0.5803922, g: 0.5882353, b: 0.6, a: 1}
   atomicNumber: 74
   symbol: W

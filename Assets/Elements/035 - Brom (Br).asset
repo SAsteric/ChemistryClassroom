@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 0
   isGas: 0
-  isTransparent: 1
-  molarMass: 80
+  molarMass: 160
   color: {r: 0.6, g: 0.17254902, b: 0.05490196, a: 1}
   atomicNumber: 35
   symbol: Br

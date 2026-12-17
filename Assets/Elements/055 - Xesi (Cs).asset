@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 132.9
+  molarMass: 133
   color: {r: 0.8509804, g: 0.7607843, b: 0.39215687, a: 1}
   atomicNumber: 55
   symbol: Cs

@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 118.7
+  molarMass: 119
   color: {r: 0.78431374, g: 0.8, b: 0.80784315, a: 1}
   atomicNumber: 50
   symbol: Sn

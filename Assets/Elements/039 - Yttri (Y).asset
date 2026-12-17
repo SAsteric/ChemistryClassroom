@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 88.9
+  molarMass: 89
   color: {r: 0.7647059, g: 0.78039217, b: 0.79607844, a: 1}
   atomicNumber: 39
   symbol: Y

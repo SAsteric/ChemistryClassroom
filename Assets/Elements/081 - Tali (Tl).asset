@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 204.4
+  molarMass: 204
   color: {r: 0.7137255, g: 0.7294118, b: 0.7529412, a: 1}
   atomicNumber: 81
   symbol: Tl

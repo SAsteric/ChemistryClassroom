@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 216.6
+  molarMass: 217
   color: {r: 0.7529412, g: 0.22352941, b: 0.16862746, a: 1}
   formula: HgO
   description: "B\u1ED9t \u0111\u1ECF cam (th\xED nghi\u1EC7m Lavoisier)"

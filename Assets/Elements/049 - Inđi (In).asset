@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 114.8
+  molarMass: 115
   color: {r: 0.7647059, g: 0.78431374, b: 0.8039216, a: 1}
   atomicNumber: 49
   symbol: In

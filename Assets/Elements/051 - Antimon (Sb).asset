@@ -17,8 +17,7 @@ MonoBehaviour:
   isColorless: 0
   isSolid: 1
   isGas: 0
-  isTransparent: 0
-  molarMass: 121.8
+  molarMass: 122
   color: {r: 0.6784314, g: 0.69803923, b: 0.7294118, a: 1}
   atomicNumber: 51
   symbol: Sb
