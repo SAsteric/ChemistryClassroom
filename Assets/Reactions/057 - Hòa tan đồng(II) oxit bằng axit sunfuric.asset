@@ -22,5 +22,5 @@ MonoBehaviour:
     count: 1
   - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
     count: 1
-  conditions: 0
+  conditions: 4
   description: "B\u1ED9t \u0111en \u0111\u1ED3ng(II) oxit tan trong axit sunfuric t\u1EA1o dung d\u1ECBch m\xE0u xanh lam"

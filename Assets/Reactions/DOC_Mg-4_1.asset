@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: DOC_Mg-4_1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 262202df026143acaffb74026c463a6c, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 6060d9e544534533ba5947f8bc910260, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 313dedab5fcda934db439e9e03a8c160, type: 2}
+    count: 1
+  conditions: 4
+  description: "M\xF4 ph\u1ECFng gi\xE1o d\u1EE5c: MgO +H2SO4 -> MgSO4 +H2O"

@@ -1245,12 +1245,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e8d4bc4a64e3c45a6aa5af9bb36479, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectBottle
+  pipetController: {fileID: 0}
+  spoonController: {fileID: 0}
   amountInputField: {fileID: 109148289}
   gasTablePosition: {x: -4.109, y: 1.18023, z: 10.336}
   defaultPipetPos: {x: -3.55, y: 1.197, z: 9.8615}
   defaultPipetRot: {x: 0, y: -90, z: -19.058}
-  defaultSpoonPos: {x: -3.45, y: 1.197, z: 9.8615}
-  defaultSpoonRot: {x: 0, y: -90, z: 0}
+  defaultSpoonPos: {x: -3.6042, y: 1.1997, z: 9.8628}
+  defaultSpoonRot: {x: 0, y: 90, z: 25}
   gasStationTolerance: 0.45
 --- !u!4 &28825508
 Transform:
@@ -1867,10 +1869,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 914930446}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -1926,6 +1924,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -2124,57 +2126,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &39656287
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 39656288}
-  - component: {fileID: 39656289}
-  m_Layer: 0
-  m_Name: Mission Viewport
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &39656288
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 39656287}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1572922559}
-  m_Father: {fileID: 956415335}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.13, y: 0.08}
-  m_AnchorMax: {x: 0.87, y: 0.92}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &39656289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 39656287}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
 --- !u!1 &44928011
 GameObject:
   m_ObjectHideFlags: 0
@@ -3948,10 +3899,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1220497160}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -4427,10 +4374,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 956678791}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -4486,6 +4429,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -5274,10 +5221,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1610844364}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -6036,6 +5979,127 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 122360641}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &123505052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 123505056}
+  - component: {fileID: 123505055}
+  - component: {fileID: 123505054}
+  - component: {fileID: 123505053}
+  m_Layer: 0
+  m_Name: Hidden Reset
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &123505053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123505052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 123505054}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &123505054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123505052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.52, g: 0.53, b: 0.46, a: 0.5}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &123505055
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123505052}
+  m_CullTransparentMesh: 1
+--- !u!224 &123505056
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123505052}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1683602543}
+  m_Father: {fileID: 1816069801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.945, y: 0.91}
+  m_AnchorMax: {x: 0.985, y: 0.985}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &138981321
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7651,10 +7715,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1529139719}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -8258,10 +8318,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2111559135}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Amoni clorua (NH4Cl)
@@ -8370,10 +8426,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1880638744}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -8796,127 +8848,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &214516442
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 214516446}
-  - component: {fileID: 214516445}
-  - component: {fileID: 214516444}
-  - component: {fileID: 214516443}
-  m_Layer: 0
-  m_Name: Hidden Reset
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &214516443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 214516442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 214516444}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &214516444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 214516442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.52, g: 0.53, b: 0.46, a: 0.5}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &214516445
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 214516442}
-  m_CullTransparentMesh: 1
---- !u!224 &214516446
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 214516442}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 634298968}
-  m_Father: {fileID: 956415335}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.945, y: 0.91}
-  m_AnchorMax: {x: 0.985, y: 0.985}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &216164779
 GameObject:
   m_ObjectHideFlags: 0
@@ -9134,6 +9065,42 @@ Transform:
   - {fileID: 609301243}
   m_Father: {fileID: 497348154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &224883319
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 224883320}
+  m_Layer: 0
+  m_Name: Slide Content
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &224883320
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224883319}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 661926037}
+  m_Father: {fileID: 920561178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &225641645 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 45475566949228150, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
@@ -10766,6 +10733,7 @@ MonoBehaviour:
   DoorRight: {fileID: 955756025}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &246292291
 GameObject:
@@ -12176,10 +12144,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 121841130}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -12505,10 +12469,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 741329291}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -12564,6 +12524,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -12770,10 +12734,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603794767}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -12829,6 +12789,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -13232,10 +13196,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1695244569}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "B\u1EA1c nitrat (AgNO3)"
@@ -16184,10 +16144,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 223307037}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -16253,6 +16209,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
   m_PrefabInstance: {fileID: 357241794}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &362726574
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491858541}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05099994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0861
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0193
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.4095692
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.57641405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4095691
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.57641405
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 109.209
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_Name
+      value: Lab_Powder_Scoop
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+--- !u!4 &362726575 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eb2c84388b2c44940af508cd6172e887, type: 3}
+  m_PrefabInstance: {fileID: 362726574}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &365444174
 GameObject:
@@ -16348,10 +16370,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1576076070}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Magie oxit (MgO)
@@ -16426,10 +16444,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1117742094}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -16571,127 +16585,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -4, y: -4}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &374842582
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 374842583}
-  - component: {fileID: 374842585}
-  - component: {fileID: 374842584}
-  - component: {fileID: 374842586}
-  m_Layer: 0
-  m_Name: Next Mission
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &374842583
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 374842582}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1774419001}
-  m_Father: {fileID: 956415335}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.89980495, y: 0.38}
-  m_AnchorMax: {x: 0.975, y: 0.62}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &374842584
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 374842582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.9, g: 0.9, b: 0.8, a: 0.18}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &374842585
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 374842582}
-  m_CullTransparentMesh: 1
---- !u!114 &374842586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 374842582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 374842584}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &375369997
 GameObject:
   m_ObjectHideFlags: 0
@@ -17285,10 +17178,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1683972173}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -17445,10 +17334,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1930140001}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -17500,10 +17385,6 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
-      objectReference: {fileID: 0}
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -18390,10 +18271,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1735352719}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -18468,10 +18345,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1412969350}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Bari clorua (BaCl2)
@@ -18973,10 +18846,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1300759900}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -20180,10 +20049,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 799153482}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Phenolphtalein (C20H14O4)
@@ -20426,10 +20291,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1918494263}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Kali nitrat (KNO3)
@@ -21054,6 +20915,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481443496}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &482791396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 482791397}
+  - component: {fileID: 482791399}
+  - component: {fileID: 482791398}
+  m_Layer: 0
+  m_Name: Board Surface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &482791397
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 482791396}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1816069801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &482791398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 482791396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.065, g: 0.18, b: 0.13, a: 0.92}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &482791399
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 482791396}
+  m_CullTransparentMesh: 1
 --- !u!1 &482813906
 GameObject:
   m_ObjectHideFlags: 0
@@ -22065,12 +22001,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1392871215909987928, guid: 80125558c23b69f4f8a18ce593a3c718, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 362726575}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 80125558c23b69f4f8a18ce593a3c718, type: 3}
 --- !u!4 &491858540 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 80125558c23b69f4f8a18ce593a3c718, type: 3}
+  m_PrefabInstance: {fileID: 491858539}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &491858541 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1392871215909987928, guid: 80125558c23b69f4f8a18ce593a3c718, type: 3}
   m_PrefabInstance: {fileID: 491858539}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &492708277
@@ -22998,6 +22942,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Chemical_Cabinet_01 (1) - Baz\u01A1"
       objectReference: {fileID: 0}
+    - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
+      objectReference: {fileID: 0}
     - target: {fileID: 6608538198064076004, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -23505,10 +23453,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1310697756}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -23704,10 +23648,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2051275807}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -23962,10 +23902,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 783561103}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Magie oxit (MgO)
@@ -24196,9 +24132,8 @@ MonoBehaviour:
   currentVolumeMl: 0
   liquidRenderer: {fileID: 0}
   liquidTransform: {fileID: 0}
-  gasBottleSpot: {fileID: 0}
-  sampleDishSpot: {fileID: 0}
-  snapDuration: 0.35
+  <ProducedReaction>k__BackingField: {fileID: 0}
+  <ProducedConditions>k__BackingField: 0
 --- !u!1 &544403644 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9000000000000000030, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
@@ -25070,10 +25005,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9599689}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -25316,6 +25247,29 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7636078515329145317, guid: 513546a837bb5d44cbbb2f9939336861, type: 3}
   m_PrefabInstance: {fileID: 558309147}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &559890326 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+  m_PrefabInstance: {fileID: 1639159603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &559890328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559890326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04275cea8d6d68f4a86e982befed0747, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PipetController
+  maxPipetteCapacityMl: 10
+  heldSubstance: {fileID: 0}
+  heldVolumeMl: 0
+  defaultSuckAmount: 1
+  pipetteLiquidRenderer: {fileID: 1066108334}
+  pipetteLiquidTransform: {fileID: 1066108333}
 --- !u!1 &562063399
 GameObject:
   m_ObjectHideFlags: 0
@@ -25503,10 +25457,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 30139301}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -25682,10 +25632,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1019201067}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Magie oxit (MgO)
@@ -25760,10 +25706,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 790637418}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri cacbonat (Na2CO3)
@@ -29568,7 +29510,7 @@ GameObject:
   - component: {fileID: 610719098}
   m_Layer: 0
   m_Name: Shelf_05
-  m_TagString: Untagged
+  m_TagString: Bottle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31221,143 +31163,6 @@ Transform:
   - {fileID: 1924197802}
   m_Father: {fileID: 2031039841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &634298967
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 634298968}
-  - component: {fileID: 634298970}
-  - component: {fileID: 634298969}
-  m_Layer: 0
-  m_Name: Symbol
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &634298968
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 634298967}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 214516446}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &634298969
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 634298967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: '-'
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4292933109
-  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 21
-  m_fontSizeBase: 36
-  m_fontWeight: 400
-  m_enableAutoSizing: 1
-  m_fontSizeMin: 6
-  m_fontSizeMax: 25
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 0
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &634298970
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 634298967}
-  m_CullTransparentMesh: 1
 --- !u!1001 &636828996
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31435,10 +31240,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 320130469}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Axit citric (C6H8O7)
@@ -32195,6 +31996,143 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1926930902}
   m_SourcePrefab: {fileID: 100100000, guid: 015d07e8f9746c94eb8cd53e5b0964ab, type: 3}
+--- !u!1 &661926034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661926037}
+  - component: {fileID: 661926036}
+  - component: {fileID: 661926035}
+  m_Layer: 0
+  m_Name: Mission Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &661926035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661926034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "<b>Tutorial \u2014 T-01 (01/06)</b>   <color=#F0D48A><b>CH\u01AFA HO\xC0N TH\xC0NH</b></color>\n\u0110\xE3 n\u1ED9p: 0/1\n\n<b>CuSO4 + 2NaOH \u2192 Cu(OH)2 + Na2SO4</b>\nC\u01A1 ch\u1EBF: Khu\u1EA5y\n\n<b>Hi\u1EC7n t\u01B0\u1EE3ng:</b> D\xF9ng pipet h\xFAt CuSO4 (xanh lam) v\xE0 NaOH(kh\xF4ng m\xE0u) nh\u1ECF v\xE0o c\u1ED1c, khu\u1EA5y t\u1EA1o k\u1EBFt t\u1EE7a xanh lam.\n\n<b>S\u1EA3n ph\u1EA9m y\xEAu c\u1EA7u:</b>\n[ ] Cu(OH)2 \u2014 C\u1ED1c th\xED nghi\u1EC7m\n\nTh\u1EA3 m\u1EABu v\xE0o v\xF9ng n\u1ED9p s\u1EA3n ph\u1EA9m."
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4292933109
+  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 17.6
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 6
+  m_fontSizeMax: 64
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &661926036
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661926034}
+  m_CullTransparentMesh: 1
+--- !u!224 &661926037
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661926034}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 224883320}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &664745269
 GameObject:
   m_ObjectHideFlags: 0
@@ -32296,7 +32234,7 @@ GameObject:
   - component: {fileID: 669101031}
   m_Layer: 0
   m_Name: Shelf_04
-  m_TagString: Untagged
+  m_TagString: Bottle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -32688,6 +32626,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Chemical_Cabinet_03 - Mu\u1ED1i"
       objectReference: {fileID: 0}
+    - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
+      objectReference: {fileID: 0}
     - target: {fileID: 6608538198064076004, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -32921,7 +32863,7 @@ GameObject:
   - component: {fileID: 691354191}
   m_Layer: 0
   m_Name: Shelf_03
-  m_TagString: Untagged
+  m_TagString: Bottle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -33044,10 +32986,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 992398779}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -33104,6 +33042,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bottle_1000ml
       objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
+      objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
       value: 
@@ -33118,81 +33060,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
   m_PrefabInstance: {fileID: 695907426}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &696741590
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 696741591}
-  - component: {fileID: 696741593}
-  - component: {fileID: 696741592}
-  m_Layer: 0
-  m_Name: Board Surface
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &696741591
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 696741590}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 956415335}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &696741592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 696741590}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.065, g: 0.18, b: 0.13, a: 0.92}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &696741593
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 696741590}
-  m_CullTransparentMesh: 1
 --- !u!1 &699057251
 GameObject:
   m_ObjectHideFlags: 0
@@ -33997,10 +33864,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 963530036}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -34342,10 +34205,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1647489085}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -35000,10 +34859,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1167313367}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri cacbonat (Na2CO3)
@@ -35944,6 +35799,143 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1787237664548889320, guid: 820eb138b931c5e428d3fba6a0c81a0c, type: 3}
   m_PrefabInstance: {fileID: 772564962}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &776214091
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 776214092}
+  - component: {fileID: 776214094}
+  - component: {fileID: 776214093}
+  m_Layer: 0
+  m_Name: Symbol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &776214092
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776214091}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1117586940}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &776214093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776214091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: '>'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4292933109
+  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 64
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 6
+  m_fontSizeMax: 64
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &776214094
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776214091}
+  m_CullTransparentMesh: 1
 --- !u!1001 &778121604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36143,6 +36135,7 @@ MonoBehaviour:
   DoorRight: {fileID: 380274454}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &787203831
 GameObject:
@@ -39827,10 +39820,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2095776661}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -42725,10 +42714,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1782097438}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -42973,10 +42958,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 238656313}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -44005,10 +43986,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1466831827}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -44622,10 +44599,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 205781874}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "B\u1EA1c nitrat (AgNO3)"
@@ -45337,143 +45310,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 906677691}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &907329600
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 907329601}
-  - component: {fileID: 907329603}
-  - component: {fileID: 907329602}
-  m_Layer: 0
-  m_Name: Symbol
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &907329601
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 907329600}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1888324555}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &907329602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 907329600}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: <
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4292933109
-  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 64
-  m_fontSizeBase: 36
-  m_fontWeight: 400
-  m_enableAutoSizing: 1
-  m_fontSizeMin: 6
-  m_fontSizeMax: 64
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 0
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &907329603
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 907329600}
-  m_CullTransparentMesh: 1
 --- !u!1 &908527341
 GameObject:
   m_ObjectHideFlags: 0
@@ -47352,107 +47188,6 @@ Transform:
   - {fileID: 38682890}
   m_Father: {fileID: 1568501998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &916736227
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -3.6042
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.1997
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 9.8628
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.6903456
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.15304591
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.6903456
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.15304591
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_Name
-      value: Spoon
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_TagString
-      value: Spoon
-      objectReference: {fileID: 0}
-    - target: {fileID: 1766995344871828444, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 916736231}
-  m_SourcePrefab: {fileID: 100100000, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
---- !u!1 &916736228 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-  m_PrefabInstance: {fileID: 916736227}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &916736229 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 184972477333551507, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-  m_PrefabInstance: {fileID: 916736227}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &916736230 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1766995344871828444, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
-  m_PrefabInstance: {fileID: 916736227}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &916736231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 916736228}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04275cea8d6d68f4a86e982befed0747, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PipetController
-  maxPipetteCapacityMl: 10
-  heldSubstance: {fileID: 0}
-  heldVolumeMl: 0
-  defaultSuckAmount: 1
-  pipetteLiquidRenderer: {fileID: 916736230}
-  pipetteLiquidTransform: {fileID: 916736229}
 --- !u!1 &919182530
 GameObject:
   m_ObjectHideFlags: 0
@@ -47577,6 +47312,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 919502141}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &920561177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 920561178}
+  - component: {fileID: 920561179}
+  m_Layer: 0
+  m_Name: Mission Viewport
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &920561178
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920561177}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 224883320}
+  m_Father: {fileID: 1816069801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.13, y: 0.08}
+  m_AnchorMax: {x: 0.87, y: 0.92}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &920561179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920561177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &922648059
 GameObject:
   m_ObjectHideFlags: 0
@@ -47780,10 +47566,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1940044707}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri clorua (NaCl)
@@ -48516,6 +48298,127 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &950405384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 950405385}
+  - component: {fileID: 950405387}
+  - component: {fileID: 950405386}
+  - component: {fileID: 950405388}
+  m_Layer: 0
+  m_Name: Previous Mission
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &950405385
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950405384}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1540713352}
+  m_Father: {fileID: 1816069801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.025, y: 0.38}
+  m_AnchorMax: {x: 0.10019504, y: 0.62}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &950405386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950405384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.9, g: 0.9, b: 0.8, a: 0.18}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &950405387
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950405384}
+  m_CullTransparentMesh: 1
+--- !u!114 &950405388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950405384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 950405386}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &951306035
 GameObject:
   m_ObjectHideFlags: 0
@@ -48555,89 +48458,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1068838139126224823, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
   m_PrefabInstance: {fileID: 226605758}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &956415334
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 956415335}
-  - component: {fileID: 956415337}
-  - component: {fileID: 956415336}
-  m_Layer: 0
-  m_Name: Mission Board UI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &956415335
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956415334}
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.55}
-  m_LocalScale: {x: 0.00094999996, y: 0.0029363635, z: 0.080749996}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 696741591}
-  - {fileID: 39656288}
-  - {fileID: 1888324555}
-  - {fileID: 374842583}
-  - {fileID: 214516446}
-  m_Father: {fileID: 1380215858}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1000, y: 313.31268}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &956415336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956415334}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 2
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
---- !u!223 &956415337
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956415334}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 1326768976}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 0
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 25
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-  m_TargetDisplay: 0
 --- !u!1 &956678790
 GameObject:
   m_ObjectHideFlags: 0
@@ -49588,10 +49408,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 913177005}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Silic \u0111ioxit (SiO2)"
@@ -50400,10 +50216,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 10191226}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -50556,10 +50368,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2057608894}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Kali pemanganat (KMnO4)
@@ -51059,10 +50867,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1948707942}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi oxit (CaO)
@@ -52067,10 +51871,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1409066648}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi oxit (CaO)
@@ -52674,10 +52474,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1463437150}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi oxit (CaO)
@@ -53671,10 +53467,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 56411271}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Bari clorua (BaCl2)
@@ -54103,6 +53895,16 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!4 &1066108333 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 184972477333551507, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+  m_PrefabInstance: {fileID: 1639159603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1066108334 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1766995344871828444, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+  m_PrefabInstance: {fileID: 1639159603}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1066471948
 GameObject:
   m_ObjectHideFlags: 0
@@ -55471,10 +55273,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 147909334}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Qu\u1EF3 t\xEDm"
@@ -55838,10 +55636,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 732028809}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Metyl da cam (C14H14N3NaO3S)
@@ -55916,10 +55710,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 343295082}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -57034,6 +56824,127 @@ Transform:
   - {fileID: 674442264}
   m_Father: {fileID: 8000000000000000004}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1117586939
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1117586940}
+  - component: {fileID: 1117586942}
+  - component: {fileID: 1117586941}
+  - component: {fileID: 1117586943}
+  m_Layer: 0
+  m_Name: Next Mission
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1117586940
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117586939}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 776214092}
+  m_Father: {fileID: 1816069801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.89980495, y: 0.38}
+  m_AnchorMax: {x: 0.975, y: 0.62}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1117586941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117586939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.9, g: 0.9, b: 0.8, a: 0.18}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1117586942
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117586939}
+  m_CullTransparentMesh: 1
+--- !u!114 &1117586943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117586939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 0
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1117586941}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1117742093
 GameObject:
   m_ObjectHideFlags: 0
@@ -59427,10 +59338,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 492708278}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri clorua (NaCl)
@@ -59886,10 +59793,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 790335762}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Kali nitrat (KNO3)
@@ -59991,10 +59894,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1686188138}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -61083,6 +60982,7 @@ MonoBehaviour:
   DoorRight: {fileID: 1882841965}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &1225171632
 GameObject:
@@ -61843,7 +61743,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1241458593}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2090981210}
+        m_TargetAssemblyTypeName: ChemistryHUD, Assembly-CSharp
+        m_MethodName: OnSuckClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1241458592
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -62565,10 +62477,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 324062830}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Axit citric (C6H8O7)
@@ -67900,10 +67808,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1459365268}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Metyl da cam (C14H14N3NaO3S)
@@ -68123,143 +68027,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!1 &1327747666
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1327747669}
-  - component: {fileID: 1327747668}
-  - component: {fileID: 1327747667}
-  m_Layer: 0
-  m_Name: Mission Text
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1327747667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1327747666}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: "<b>NHI\u1EC6M V\u1EE4 01 / 16</b>   <color=#F0D48A><b>CH\u01AFA HO\xC0N TH\xC0NH</b></color>\n\u0110\u1ED9 kh\xF3: D\u1EC5   |   \u0110\xE3 n\u1ED9p: 0/1\n\n<b>2Cu + _____ = 2CuO</b>\nTr\u1ED9n ch\u1EA5t + \u0110un n\xF3ng\nS\u1EA3n ph\u1EA9m 1/1\n<color=#E0E0D4>Th\u1EA3 c\u1ED1c v\xE0o v\xF9ng n\u1ED9p s\u1EA3n ph\u1EA9m.</color>"
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4292933109
-  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 32.8
-  m_fontSizeBase: 36
-  m_fontWeight: 400
-  m_enableAutoSizing: 1
-  m_fontSizeMin: 6
-  m_fontSizeMax: 64
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &1327747668
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1327747666}
-  m_CullTransparentMesh: 1
---- !u!224 &1327747669
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1327747666}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1572922559}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1328633292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69265,10 +69032,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1122887138}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -69325,6 +69088,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bottle_1000ml
       objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
+      objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
       value: 
@@ -69347,10 +69114,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 328023522}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -69406,6 +69169,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -69507,10 +69274,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 157664574}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -69566,6 +69329,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -70707,10 +70474,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 375369998}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -70876,6 +70639,10 @@ PrefabInstance:
     - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Name
       value: "Chemical_Cabinet_03 (1) - Kim lo\u1EA1i"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 6608538198064076004, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Mesh
@@ -71093,6 +70860,7 @@ MonoBehaviour:
   DoorRight: {fileID: 639558599}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &1376227673
 GameObject:
@@ -71181,7 +70949,7 @@ Transform:
   m_LocalScale: {x: 8.5, y: 2.75, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 956415335}
+  - {fileID: 1816069801}
   m_Father: {fileID: 460062751}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &1380215859
@@ -71276,139 +71044,736 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionBoard
   database: {fileID: 11400000, guid: 636e747ad5e359f43944ca32fcca4c58, type: 2}
   reactionMissions:
-  - id: "db_010 - Nung \u0111\u1ED3ng trong oxi"
-    difficulty: Easy
+  - id: T-01
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "D\xF9ng pipet h\xFAt CuSO4 (xanh lam) v\xE0 NaOH(kh\xF4ng m\xE0u) nh\u1ECF v\xE0o c\u1ED1c, khu\u1EA5y t\u1EA1o k\u1EBFt t\u1EE7a xanh lam."
     objectives:
-    - reaction: {fileID: 11400000, guid: 89b39fea0e5c7d948bd87b1ba04e5020, type: 2}
+    - reaction: {fileID: 11400000, guid: e88ae0405d9048cf856f2824509d08b4, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: df11036ad2cd4621ae6edc45f871aea9, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_020 - \u0110i\u1EC7n ph\xE2n n\u01B0\u1EDBc"
-    difficulty: Medium
+  - id: T-02
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "T\u1EA1o ch\u1EA5t r\u1EAFn m\xE0u l\u1EE5c nh\u1EA1t"
     objectives:
-    - reaction: {fileID: 11400000, guid: 2afd35cd0bdd6a14e92aad71af5bdde6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_001 - T\xF4i v\xF4i (CaO t\xE1c d\u1EE5ng n\u01B0\u1EDBc)"
-    difficulty: Easy
-    objectives:
-    - reaction: {fileID: 11400000, guid: bc59ac4da59fc1242b453b84e168d67b, type: 2}
+    - reaction: {fileID: 11400000, guid: d96ac78cc3e82b549bb3dbc43067d7de, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7a2940f83c433a94bac216821c1ab110, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_002 - K\u1EBDm tan trong axit sinh hidro"
-    difficulty: Easy
+  - id: T-03
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "Chuy\u1EC3n m\u1EABu Cu(OH)2 l\xEAn \u0111\xE8n c\u1ED3n, \u0111un cho \u0111\u1EBFn khi r\u1EAFn chuy\u1EC3n h\u1EB3n sang m\xE0u \u0111en CuO."
     objectives:
-    - reaction: {fileID: 11400000, guid: 16ee3e943b8750a47a1229f830b199f7, type: 2}
+    - reaction: {fileID: 11400000, guid: f5e63d2971bb0e644a88b12c1e783f3b, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_003 - S\u1EAFt \u0111\u1EA9y \u0111\u1ED3ng ra kh\u1ECFi mu\u1ED1i \u0111\u1ED3ng"
-    difficulty: Easy
+  - id: T-04
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "Dung d\u1ECBch nh\u1EA1t d\u1EA7n th\xE0nh kh\xF4ng m\xE0u"
+    objectives:
+    - reaction: {fileID: 11400000, guid: f7774006e5828db498929a9b758cd28f, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 577ba56e5d9a4464daec646292c67a2d, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: T-05
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "\u0110\u1ED5 dung d\u1ECBch CuSO4 v\xE0 H2O v\xE0o m\xE1y \u0111i\u1EC7n ph\xE2n, b\u1EADt ngu\u1ED3n. Ho\xE0n th\xE0nh khi r\u1EAFn Cu \u0111\u1ECF \u0111\u1ED3ng b\xE1m c\u1EF1c \xE2m \u0111\u01B0\u1EE3c chuy\u1EC3n v\xE0o SampleDish v\xE0 kh\xED O2 chuy\u1EC3n v\xE0o SampleGasBottle."
+    objectives:
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: T-06
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "Cho dd FeCl2 v\xE0o m\xE1y \u0111i\u1EC7n ph\xE2n. Khi b\u1EADt m\xE1y \u0111i\u1EC7n ph\xE2n th\xEC kim lo\u1EA1i Fe m\xE0u x\xE1m b\xE1m v\xE0o \u0111i\u1EC7n c\u1EF1c \xE2m."
+    objectives:
+    - reaction: {fileID: 11400000, guid: 7dd633d689f364145a30d6dc7aa2bfe2, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-1
+    difficulty: 
+    observation: AlCl3
+    objectives:
+    - reaction: {fileID: 11400000, guid: d0ac4095cf384dc691865b31a0871ab8, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c9bae5536544427eb391b59390fde9fb, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-2
+    difficulty: 
+    observation: NaAlO2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 83656b163f299f54f864ff9247ad52bf, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 962ab3f0e4059de4f972469936db1b0f, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-3
+    difficulty: 
+    observation: "Al(OH)3 k\u1EBFt t\u1EE7a tr\u1EAFng"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 1672162eb7a0c20489030d9955258b1f, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 61c08303de3f775418eaec2c58f00b4a, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-4
+    difficulty: 
+    observation: "Al2O3 b\u1ED9t tr\u1EAFng"
+    objectives:
+    - reaction: {fileID: 11400000, guid: a45dacbfd61b9e34aa805913b42da552, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 0e525d80d9a7ae1458bca840ae042804, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-5
+    difficulty: 
+    observation: "Thu Al tr\u1EAFng b\u1EA1c"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 3cf6264ab8644b07a068f71031de4c84, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-1
+    difficulty: 
+    observation: "FeCl2 l\u1EE5c nh\u1EA1t"
+    objectives:
+    - reaction: {fileID: 11400000, guid: f954d7c82c02415b827d184102b0319e, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7fc16051a1944fb69e3cea536db7ea8d, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-2
+    difficulty: 
+    observation: Fe(OH)2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 128d6053262cb7f4e89da5e4c550fbcd, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7a2940f83c433a94bac216821c1ab110, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-3
+    difficulty: 
+    observation: Fe(OH)3
+    objectives:
+    - reaction: {fileID: 11400000, guid: 27fe5ddedac5bb14c984babb9a5895ef, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 3a54b1da950870943bc7202692cd2aec, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-4
+    difficulty: 
+    observation: Fe2O3
+    objectives:
+    - reaction: {fileID: 11400000, guid: b28656b3e63dced44bd1d75eaeed1c84, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: dbebf716cffe701418c03e16f6574745, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-5
+    difficulty: 
+    observation: "O2 kh\xED"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 2550845df770c054ca4f45b9e0287077, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-1
+    difficulty: 
+    observation: FeSO4 + Cu
     objectives:
     - reaction: {fileID: 11400000, guid: fe2c3535c7608d3469599ff5b1b44842, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 1b2bf0958f48d564dbd3ae8e0c6d2f64, type: 2}
+      - {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_071 - \u0110i\u1EC7n ph\xE2n dung d\u1ECBch \u0111\u1ED3ng(II) clorua"
-    difficulty: Medium
+  - id: Cu-2
+    difficulty: 
+    observation: CuSO4
+    objectives:
+    - reaction: {fileID: 11400000, guid: 9e787b1619164c799c32934dcacc5279, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-3
+    difficulty: 
+    observation: CuO
+    objectives:
+    - reaction: {fileID: 11400000, guid: f5e63d2971bb0e644a88b12c1e783f3b, type: 2}
+      previousReaction: {fileID: 11400000, guid: e88ae0405d9048cf856f2824509d08b4, type: 2}
+      requiredProducts:
+      - {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-4
+    difficulty: 
+    observation: Cl2
     objectives:
     - reaction: {fileID: 11400000, guid: 6c07a9783797418eaae36341231588d6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_005 - \u0110\u1ED1t hidro trong oxi"
-    difficulty: Medium
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-5
+    difficulty: 
+    observation: Cu + O2
     objectives:
-    - reaction: {fileID: 11400000, guid: 20fef3abec45c7a448b16273d93c5dcd, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_016 - Hidro kh\u1EED \u0111\u1ED3ng oxit"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-1
+    difficulty: 
+    observation: AgCl
     objectives:
-    - reaction: {fileID: 11400000, guid: a9549d7b886243542b648117149a7643, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_062 - Nhi\u1EC7t ph\xE2n baking soda"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 9d21b47b695f431a869d85670221c397, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: ea07287c4afb4896903a88905040d0f8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-2
+    difficulty: 
+    observation: "Ag d\u01B0\u1EDBi \u0111\xE1y"
     objectives:
-    - reaction: {fileID: 11400000, guid: 9b37489bb5ce4bae89fadc06ce57a052, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_006 - \u0110\u1ED1t than"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 7d579cea2e389c04faca6fea0e7acd45, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-3
+    difficulty: 
+    observation: Ag2O
     objectives:
-    - reaction: {fileID: 11400000, guid: b9c646cd5dbd4ad409ed96c544017311, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_007 - \u0110\u1ED1t l\u01B0u hu\u1EF3nh"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 6c9dc0592ae4d34428f1d59b38bfe679, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: ddc80717951473a4f88b939d309b64a5, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-4
+    difficulty: 
+    observation: Ag
     objectives:
-    - reaction: {fileID: 11400000, guid: 7792109fee4888342b0b02584f47b9cf, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_008 - \u0110\u1ED1t magie"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 9b2237e750b43a040ae7d0263146e224, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-5
+    difficulty: 
+    observation: Ag + O2
     objectives:
-    - reaction: {fileID: 11400000, guid: e84c6be49521f2a419176c6abdfb521a, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "multi_010 - Nung \u0111\u1ED3ng trong oxi"
-    difficulty: Hard
+    - reaction: {fileID: 11400000, guid: 52db0938b00da564cb61b2640bd4d9b2, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: 52db0938b00da564cb61b2640bd4d9b2, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-1
+    difficulty: 
+    observation: KOH
     objectives:
-    - reaction: {fileID: 11400000, guid: 89b39fea0e5c7d948bd87b1ba04e5020, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 2afd35cd0bdd6a14e92aad71af5bdde6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "multi_001 - T\xF4i v\xF4i (CaO t\xE1c d\u1EE5ng n\u01B0\u1EDBc)"
-    difficulty: Hard
+    - reaction: {fileID: 11400000, guid: b167b82b924449ba9e2b800cf154dfbb, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52daefb10124cf58640038f3eab7385, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-2
+    difficulty: 
+    observation: "Ch\u1EA5t r\u1EAFn t\xEDm chuy\u1EC3n sang xanh l\u1EE5c \u0111en K2MnO4 + MnO2"
     objectives:
-    - reaction: {fileID: 11400000, guid: bc59ac4da59fc1242b453b84e168d67b, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 16ee3e943b8750a47a1229f830b199f7, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "multi_003 - S\u1EAFt \u0111\u1EA9y \u0111\u1ED3ng ra kh\u1ECFi mu\u1ED1i \u0111\u1ED3ng"
-    difficulty: Hard
+    - reaction: {fileID: 11400000, guid: a6d2357fac1e40dcb7192f07f001094a, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: a3580b79032145eb8dd0e4fba1b7d36b, type: 2}
+      - {fileID: 11400000, guid: 26418279dcd24c7391685a735a0ee7f4, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-3
+    difficulty: 
+    observation: "K\u1EBFt t\u1EE7a AgCl"
     objectives:
-    - reaction: {fileID: 11400000, guid: fe2c3535c7608d3469599ff5b1b44842, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 6c07a9783797418eaae36341231588d6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "triple_005 - \u0110\u1ED1t hidro trong oxi"
-    difficulty: Expert
+    - reaction: {fileID: 11400000, guid: 48a0eeccb749d9f419502248a343205a, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: ea07287c4afb4896903a88905040d0f8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-4
+    difficulty: 
+    observation: KNO2
     objectives:
-    - reaction: {fileID: 11400000, guid: 20fef3abec45c7a448b16273d93c5dcd, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: a9549d7b886243542b648117149a7643, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 9b37489bb5ce4bae89fadc06ce57a052, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
+    - reaction: {fileID: 11400000, guid: a202d33af90c435287eef95be5d1216b, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7636d6bdce9e419598f00250369cbd38, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-5
+    difficulty: 
+    observation: Cl2 + K
+    objectives:
+    - reaction: {fileID: 11400000, guid: ff587bdbb4af06e4fafa9ab1e75d70c1, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: ff587bdbb4af06e4fafa9ab1e75d70c1, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-1
+    difficulty: 
+    observation: NaOH
+    objectives:
+    - reaction: {fileID: 11400000, guid: 5e91d98ad23448738423b2ac23f1b457, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-2
+    difficulty: 
+    observation: "Cu(OH)2 k\u1EBFt t\u1EE7a xanh"
+    objectives:
+    - reaction: {fileID: 11400000, guid: e88ae0405d9048cf856f2824509d08b4, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: df11036ad2cd4621ae6edc45f871aea9, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-3
+    difficulty: 
+    observation: Fe(OH)3
+    objectives:
+    - reaction: {fileID: 11400000, guid: 27fe5ddedac5bb14c984babb9a5895ef, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 3a54b1da950870943bc7202692cd2aec, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-4
+    difficulty: 
+    observation: "M\xE0u v\xE0ng nh\u1EA1t"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 160902058c8e6ab4d8260e2f532f3d96, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 104e09d59e92f5b40901c76cfadb5001, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-5
+    difficulty: 
+    observation: Na + Cl
+    objectives:
+    - reaction: {fileID: 11400000, guid: 319d520efa874cc78560cd234616ef22, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: 319d520efa874cc78560cd234616ef22, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-1
+    difficulty: 
+    observation: MgCl2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 19d131da169b47bbb76daed8dcaf80b5, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e2a9ba7dfee24ba4a099bc7c617d0b76, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-2
+    difficulty: 
+    observation: Mg(OH)2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 2b19fc78c2a249746925a132351422fd, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-3
+    difficulty: 
+    observation: MgO
+    objectives:
+    - reaction: {fileID: 11400000, guid: bd62ead1f4454ad89e74860a46e6b428, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-4
+    difficulty: 
+    observation: "Dd trong su\u1ED1t MgSO4"
+    objectives:
+    - reaction: {fileID: 11400000, guid: c876c5f9252022947934b8324058e621, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 6060d9e544534533ba5947f8bc910260, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-5
+    difficulty: 
+    observation: Mg
+    objectives:
+    - reaction: {fileID: 11400000, guid: ac470d232c5a45b0a496502c174bfbed, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-1
+    difficulty: 
+    observation: "T\u1EEB dung d\u1ECBch xanh lam th\xE0nh ZnSO4 ko m\xE0u"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 5b77e1f3ab5a0d542a827e6c9e8763d5, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 89070f5bf4d346879165d3b8f1f35ffe, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-2
+    difficulty: 
+    observation: "Dd ko m\xE0u sang m\xE0u x\xE1m \u0111\u1EE5c do c\xF3 Ag"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 142dfd8d0a29a244ab50b71e5b5a1187, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-3
+    difficulty: 
+    observation: "K\u1EBFt t\u1EE7a ZN(OH)2"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 0e21d6ea124ccb34fa27b7e31bb3c977, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 8281cbba876c3ae4fa03bbaa4fbff01e, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-4
+    difficulty: 
+    observation: ZnO
+    objectives:
+    - reaction: {fileID: 11400000, guid: f34fc9d388d0abc40b6047757530a0ba, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: a9ffbff94ab6bd64393a1ff22c9e7f8a, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-5
+    difficulty: 
+    observation: Zn + O2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 15f4eb2e129f50b4c8e739bc139508fe, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: 15f4eb2e129f50b4c8e739bc139508fe, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-1
+    difficulty: 
+    observation: "HAuCl4 m\xE0u cam"
+    objectives:
+    - reaction: {fileID: 11400000, guid: afe17d0ef870e5d47857d8958ae65d54, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 139269193e4b2ce4e935b0849162ef4f, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-2
+    difficulty: 
+    observation: "M\xE0u v\xE0ng th\xE0nh ko m\xE0u, thu Au"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 8596b11d2e8153e4ca1538b7dd83b719, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e4ff40e4335167144a68283daf18b089, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-3
+    difficulty: 
+    observation: "Dd m\xE0u cam th\xE0nh m\xE0u v\xE0ng n\xE2u"
+    objectives:
+    - reaction: {fileID: 11400000, guid: af1844d141c4b0a41946b3215be8084f, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: b49cab95558e543499ab7eb0e0e71a6f, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-4
+    difficulty: 
+    observation: Au
+    objectives:
+    - reaction: {fileID: 11400000, guid: d461020165a42634d90a06083201596b, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e4ff40e4335167144a68283daf18b089, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-5
+    difficulty: 
+    observation: Au + Cl2
+    objectives:
+    - reaction: {fileID: 11400000, guid: fd8beb1640754ef4ba2c90a515cf3660, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e4ff40e4335167144a68283daf18b089, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: fd8beb1640754ef4ba2c90a515cf3660, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
   saveSlot: classroom
+  documentCurriculumVersion: 1
   face: 0
   widthFit: 0.95
   heightFit: 0.92
@@ -71428,15 +71793,14 @@ MonoBehaviour:
   slideDuration: 0.28
   visibleResetScrew: 1
   enableHiddenReset: 1
-  submissionTable: {fileID: 0}
-  requireReactionConditions: 0
-  generatedCanvas: {fileID: 956415337}
-  generatedRaycaster: {fileID: 956415336}
-  slideContent: {fileID: 1572922559}
-  boardText: {fileID: 1327747667}
-  leftButton: {fileID: 1888324558}
-  rightButton: {fileID: 374842586}
-  hiddenResetButton: {fileID: 214516443}
+  submissionTable: {fileID: 22380755}
+  generatedCanvas: {fileID: 1816069803}
+  generatedRaycaster: {fileID: 1816069802}
+  slideContent: {fileID: 224883320}
+  boardText: {fileID: 661926035}
+  leftButton: {fileID: 950405388}
+  rightButton: {fileID: 1117586943}
+  hiddenResetButton: {fileID: 123505053}
 --- !u!1 &1380802954
 GameObject:
   m_ObjectHideFlags: 0
@@ -72680,10 +73044,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 107136072}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111rocacbonat (NaHCO3)"
@@ -72758,10 +73118,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1421137711}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi cacbonat (CaCO3)
@@ -73268,10 +73624,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 595835928}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111rocacbonat (NaHCO3)"
@@ -74539,7 +74891,7 @@ GameObject:
   - component: {fileID: 1448255928}
   m_Layer: 0
   m_Name: Shelf_01
-  m_TagString: Untagged
+  m_TagString: Bottle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -74688,10 +75040,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 973783298}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Silic \u0111ioxit (SiO2)"
@@ -75427,10 +75775,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1469357852}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Silic \u0111ioxit (SiO2)"
@@ -76172,10 +76516,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1585484604}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -76250,10 +76590,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1727488181}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -77641,10 +77977,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 909026101}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Phenolphtalein (C20H14O4)
@@ -78102,10 +78434,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 235701021}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Axit citric (C6H8O7)
@@ -79077,6 +79405,143 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1540713351
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1540713352}
+  - component: {fileID: 1540713354}
+  - component: {fileID: 1540713353}
+  m_Layer: 0
+  m_Name: Symbol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1540713352
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540713351}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 950405385}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1540713353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540713351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: <
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4292933109
+  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 64
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 6
+  m_fontSizeMax: 64
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1540713354
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540713351}
+  m_CullTransparentMesh: 1
 --- !u!1 &1546302580
 GameObject:
   m_ObjectHideFlags: 0
@@ -79494,7 +79959,7 @@ GameObject:
   - component: {fileID: 1568501998}
   m_Layer: 0
   m_Name: Shelf_02
-  m_TagString: Untagged
+  m_TagString: Bottle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79700,42 +80165,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -9037851627997230718, guid: 7574508a01296294494774e205c15232, type: 3}
---- !u!1 &1572922558
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1572922559}
-  m_Layer: 0
-  m_Name: Slide Content
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1572922559
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572922558}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1327747669}
-  m_Father: {fileID: 39656288}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1573763090
 GameObject:
   m_ObjectHideFlags: 0
@@ -80749,10 +81178,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1255126761}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Qu\u1EF3 t\xEDm"
@@ -82266,10 +82691,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1134032624}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Mangan \u0111ioxit (MnO2)"
@@ -82400,10 +82821,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2071247177}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -83099,6 +83516,78 @@ Transform:
   - {fileID: 385744687}
   m_Father: {fileID: 721607964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1639159603
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.6464
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.2257
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.0595
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 184972477333551507, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_Name
+      value: Lab_Powder_Scoop_Filled
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_TagString
+      value: Spoon
+      objectReference: {fileID: 0}
+    - target: {fileID: 5327976538461935555, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 559890328}
+  m_SourcePrefab: {fileID: 100100000, guid: dd29a433db817de4fb9143bd4d24617b, type: 3}
 --- !u!1 &1639166290
 GameObject:
   m_ObjectHideFlags: 0
@@ -83143,10 +83632,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1402441942}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Mangan \u0111ioxit (MnO2)"
@@ -84671,6 +85156,143 @@ Transform:
   - {fileID: 83495017}
   m_Father: {fileID: 8000000000000000008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1683602542
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1683602543}
+  - component: {fileID: 1683602545}
+  - component: {fileID: 1683602544}
+  m_Layer: 0
+  m_Name: Symbol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1683602543
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683602542}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 123505056}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1683602544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683602542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: '-'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4292933109
+  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 21
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 6
+  m_fontSizeMax: 25
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 0
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1683602545
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683602542}
+  m_CullTransparentMesh: 1
 --- !u!1 &1683972172
 GameObject:
   m_ObjectHideFlags: 0
@@ -86031,10 +86653,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 498422256}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -87296,10 +87914,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1822823520}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -87355,6 +87969,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -87769,143 +88387,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8147169095362625088, guid: 5946c1452d879cf4bb19e57f7179e519, type: 3}
   m_PrefabInstance: {fileID: 1771866332}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1774419000
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1774419001}
-  - component: {fileID: 1774419003}
-  - component: {fileID: 1774419002}
-  m_Layer: 0
-  m_Name: Symbol
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1774419001
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774419000}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 374842583}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1774419002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774419000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: '>'
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4292933109
-  m_fontColor: {r: 0.96, g: 0.96, b: 0.88, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 64
-  m_fontSizeBase: 36
-  m_fontWeight: 400
-  m_enableAutoSizing: 1
-  m_fontSizeMin: 6
-  m_fontSizeMax: 64
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 0
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &1774419003
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774419000}
-  m_CullTransparentMesh: 1
 --- !u!1 &1777265480
 GameObject:
   m_ObjectHideFlags: 0
@@ -88041,10 +88522,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1178593812}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -88100,6 +88577,10 @@ PrefabInstance:
     - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: m_Name
       value: Bottle_1000ml
+      objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
@@ -88244,6 +88725,10 @@ PrefabInstance:
     - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Name
       value: "Chemical_Cabinet_03 (4) - Ch\u1EA5t ch\u1EC9 th\u1ECB v\xE0 dung d\u1ECBch"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 6608538198064076004, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Mesh
@@ -88449,6 +88934,7 @@ MonoBehaviour:
   DoorRight: {fileID: 1306855157}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1001 &1787209249
 PrefabInstance:
@@ -88845,10 +89331,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1469649297}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri sunfat (Na2SO4)
@@ -89010,6 +89492,10 @@ PrefabInstance:
     - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Name
       value: Chemical_Cabinet_03 (2) - Oxit
+      objectReference: {fileID: 0}
+    - target: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
       objectReference: {fileID: 0}
     - target: {fileID: 6608538198064076004, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_Mesh
@@ -89223,6 +89709,7 @@ MonoBehaviour:
   DoorRight: {fileID: 793567260}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1001 &1801449224
 PrefabInstance:
@@ -89232,10 +89719,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419701071}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -89943,10 +90426,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 588996926}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -90003,6 +90482,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bottle_1000ml
       objectReference: {fileID: 0}
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: Bottle
+      objectReference: {fileID: 0}
     - target: {fileID: 7979066136420323519, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: substanceData
       value: 
@@ -90051,6 +90534,89 @@ Transform:
   - {fileID: 71568513}
   m_Father: {fileID: 1597688312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1816069800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1816069801}
+  - component: {fileID: 1816069803}
+  - component: {fileID: 1816069802}
+  m_Layer: 0
+  m_Name: Mission Board UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1816069801
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816069800}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.55}
+  m_LocalScale: {x: 0.00094999996, y: 0.0029363635, z: 0.080749996}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 482791397}
+  - {fileID: 920561178}
+  - {fileID: 950405385}
+  - {fileID: 1117586940}
+  - {fileID: 123505056}
+  m_Father: {fileID: 1380215858}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1000, y: 313.31268}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1816069802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816069800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 2
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &1816069803
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816069800}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 1326768976}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1816201848 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9000000000000000010, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
@@ -91037,10 +91603,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 552661510}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi cacbonat (CaCO3)
@@ -91394,7 +91956,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1844447550}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2090981210}
+        m_TargetAssemblyTypeName: ChemistryHUD, Assembly-CSharp
+        m_MethodName: OnPourClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &1844447549
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -93446,127 +94020,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &1888324554
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1888324555}
-  - component: {fileID: 1888324557}
-  - component: {fileID: 1888324556}
-  - component: {fileID: 1888324558}
-  m_Layer: 0
-  m_Name: Previous Mission
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1888324555
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1888324554}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 907329601}
-  m_Father: {fileID: 956415335}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.025, y: 0.38}
-  m_AnchorMax: {x: 0.10019504, y: 0.62}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1888324556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1888324554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.9, g: 0.9, b: 0.8, a: 0.18}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1888324557
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1888324554}
-  m_CullTransparentMesh: 1
---- !u!114 &1888324558
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1888324554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1888324556}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1891287591
 GameObject:
   m_ObjectHideFlags: 0
@@ -94593,10 +95046,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 633600233}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -96901,10 +97350,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 247740700}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Metyl da cam (C14H14N3NaO3S)
@@ -97237,10 +97682,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 18421259}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Phenolphtalein (C20H14O4)
@@ -98951,22 +99392,6 @@ PrefabInstance:
       propertyPath: openAngle
       value: 100
       objectReference: {fileID: 0}
-    - target: {fileID: 9000000000000000010, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9000000000000000020, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9000000000000000030, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9000000000000000040, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 9000000000000000050, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -99074,6 +99499,7 @@ MonoBehaviour:
   DoorRight: {fileID: 800851684}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &2003340291
 GameObject:
@@ -100549,10 +100975,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 899483530}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt(III) clorua (FeCl3)"
@@ -101024,10 +101446,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 889566861}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -101192,10 +101610,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1950183025}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Mangan \u0111ioxit (MnO2)"
@@ -101355,10 +101769,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 100310204}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -101641,6 +102051,10 @@ MonoBehaviour:
   gasPumpSprite: {fileID: 0}
   hideLegacyGasControls: 1
   legacyGasControls: []
+  showCollectProducts: 1
+  showCabinetIndicator: 1
+  cabinetInteractDistance: 3
+  cabinetIndicatorSize: {x: 150, y: 42}
   showExitInteractionButton: 1
   exitInteractionButtonSize: {x: 44, y: 44}
   exitInteractionButtonPosition: {x: -16, y: -16}
@@ -101655,6 +102069,8 @@ MonoBehaviour:
   sinkWashButtonSprite: {fileID: 0}
   hideLegacySinkWashButtons: 1
   legacySinkWashControls: []
+  sinkZoneOverride: {fileID: 0}
+  sinkItemSpacing: 0.1
   cardHoldTime: 3.5
   showKeyHints: 1
   accentColor: {r: 0.3, g: 0.88, b: 0.8, a: 1}
@@ -102458,10 +102874,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 327355953}
     m_Modifications:
-    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
-      propertyPath: m_TagString
-      value: Bottle
-      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Qu\u1EF3 t\xEDm"
@@ -106565,7 +106977,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8100000000000000029
 Transform:
   m_ObjectHideFlags: 0
@@ -106594,4 +107006,4 @@ SceneRoots:
   - {fileID: 113575700}
   - {fileID: 8100000000000000027}
   - {fileID: 8100000000000000029}
-  - {fileID: 916736227}
+  - {fileID: 1639159603}

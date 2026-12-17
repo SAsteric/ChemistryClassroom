@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: DOC_Ag-2_1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 4a1e236d3f7d4f278d9efe2367569817, type: 2}
+    count: 2
+  products:
+  - substance: {fileID: 11400000, guid: e3a736b82f694acb9a6b1fc519daf55a, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+    count: 2
+  conditions: 4
+  description: "M\xF4 ph\u1ECFng gi\xE1o d\u1EE5c: Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag"

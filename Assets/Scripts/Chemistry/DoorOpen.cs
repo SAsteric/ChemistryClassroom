@@ -6,20 +6,21 @@ public class DoorOpen : MonoBehaviour
     [Header("Cánh cửa")]
     public GameObject DoorLeft;
     public GameObject DoorRight;
-
     [Header("Cấu hình góc & thời gian xoay")]
     [SerializeField] private float openAngleY = 120f;
     [SerializeField] private float duration = 0.6f;
+    [Header("Vị trí nút tương tác (tùy chọn)")]
+    [Tooltip("Bỏ trống để tự lấy tâm của hai cánh cửa khi đóng.")]
+    [SerializeField] private Transform interactionAnchor;
 
-    private Transform leftTrans;
-    private Transform rightTrans;
-    private Quaternion leftClosedRot;
-    private Quaternion rightClosedRot;
-    private Quaternion leftOpenRot;
-    private Quaternion rightOpenRot;
+    private Transform leftTrans, rightTrans;
+    private Quaternion leftClosedRot, rightClosedRot, leftOpenRot, rightOpenRot;
     private Coroutine rotateRoutine;
-
+    private Vector3 localInteractionCenter;
     public bool isOpen;
+    public int LastInteractionFrame { get; private set; } = -1;
+    public Vector3 InteractionCenter => interactionAnchor != null
+        ? interactionAnchor.position : transform.TransformPoint(localInteractionCenter);
 
     private void Awake()
     {
@@ -30,67 +31,65 @@ public class DoorOpen : MonoBehaviour
             leftClosedRot = leftTrans.localRotation;
             leftOpenRot = leftClosedRot * Quaternion.Euler(0f, openAngleY, 0f);
         }
-
         if (DoorRight != null)
         {
             rightTrans = DoorRight.transform;
             rightClosedRot = rightTrans.localRotation;
             rightOpenRot = rightClosedRot * Quaternion.Euler(0f, -openAngleY, 0f);
         }
-    }
-
-    public void Open()
-    {
-        StartRotate(leftOpenRot, rightOpenRot);
-        isOpen = !isOpen;
-    }
-
-    public void Close()
-    {
-        StartRotate(leftClosedRot, rightClosedRot);
-        isOpen = !isOpen;
-    }
-
-    private void StartRotate(Quaternion targetLeft, Quaternion targetRight)
-    {
-        if (rotateRoutine != null)
+        Bounds bounds = new Bounds(transform.position, Vector3.zero);
+        bool found = false;
+        foreach (GameObject door in new[] { DoorLeft, DoorRight })
         {
-            StopCoroutine(rotateRoutine);
+            if (door == null) continue;
+            foreach (Renderer renderer in door.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is ParticleSystemRenderer) continue;
+                if (!found) { bounds = renderer.bounds; found = true; }
+                else bounds.Encapsulate(renderer.bounds);
+            }
         }
-
-        rotateRoutine = StartCoroutine(RotateDoorsRoutine(targetLeft, targetRight));
+        if (!found && leftTrans != null && rightTrans != null)
+            bounds.center = (leftTrans.position + rightTrans.position) * .5f;
+        localInteractionCenter = transform.InverseTransformPoint(bounds.center);
     }
 
+    // Old UnityEvents and PlayerController continue calling Open and Close.
+    // Explicit states + a frame guard prevent the E key and HUD from toggling twice.
+    public void Open() { SetOpen(true); }
+    public void Close() { SetOpen(false); }
+    public void Toggle() { SetOpen(!isOpen); }
+    private void SetOpen(bool value)
+    {
+        if (!isActiveAndEnabled || value == isOpen || LastInteractionFrame == Time.frameCount) return;
+        LastInteractionFrame = Time.frameCount;
+        isOpen = value;
+        if (rotateRoutine != null) StopCoroutine(rotateRoutine);
+        rotateRoutine = StartCoroutine(RotateDoorsRoutine(
+            value ? leftOpenRot : leftClosedRot,
+            value ? rightOpenRot : rightClosedRot));
+    }
     private IEnumerator RotateDoorsRoutine(Quaternion targetLeft, Quaternion targetRight)
     {
         Quaternion startLeft = leftTrans != null ? leftTrans.localRotation : Quaternion.identity;
         Quaternion startRight = rightTrans != null ? rightTrans.localRotation : Quaternion.identity;
-
-        float elapsed = 0f;
-        float safeDuration = Mathf.Max(0.01f, duration);
-
+        float elapsed = 0f, safeDuration = Mathf.Max(.01f, duration);
         while (elapsed < safeDuration)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / safeDuration);
-
-            float smoothT = t * t * (3f - 2f * t);
-
-            if (leftTrans != null)
-                leftTrans.localRotation = Quaternion.Lerp(startLeft, targetLeft, smoothT);
-
-            if (rightTrans != null)
-                rightTrans.localRotation = Quaternion.Lerp(startRight, targetRight, smoothT);
-
+            t = t * t * (3f - 2f * t);
+            if (leftTrans != null) leftTrans.localRotation = Quaternion.Lerp(startLeft, targetLeft, t);
+            if (rightTrans != null) rightTrans.localRotation = Quaternion.Lerp(startRight, targetRight, t);
             yield return null;
         }
-
-        if (leftTrans != null)
-            leftTrans.localRotation = targetLeft;
-
-        if (rightTrans != null)
-            rightTrans.localRotation = targetRight;
-
+        if (leftTrans != null) leftTrans.localRotation = targetLeft;
+        if (rightTrans != null) rightTrans.localRotation = targetRight;
+        rotateRoutine = null;
+    }
+    private void OnDisable()
+    {
+        if (rotateRoutine != null) StopCoroutine(rotateRoutine);
         rotateRoutine = null;
     }
 }

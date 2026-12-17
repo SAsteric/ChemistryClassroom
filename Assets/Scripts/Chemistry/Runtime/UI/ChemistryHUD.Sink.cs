@@ -1,91 +1,92 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Phần mở rộng của ChemistryHUD hiện có. Không thêm Canvas hay MonoBehaviour mới.
-// Không cần tạo lại HUD; nút được tạo một lần trong Root khi vào bồn rửa.
 public partial class ChemistryHUD : MonoBehaviour
 {
-    [Header("Bồn rửa / Rửa cốc")]
+    // Existing inspector fields are retained for compatibility.
+    [Header("Bồn rửa / Rửa dụng cụ")]
     [SerializeField] private bool showSinkWashButton = true;
-    [Tooltip("Bỏ trống để tự chọn vòi gần người chơi nhất trong chế độ bồn rửa.")]
     [SerializeField] private LabTapWater sinkTapOverride;
-    [Tooltip("Bỏ trống để tự chọn cốc thật đang trong vùng BottleInSink.")]
     [SerializeField] private BeakerController sinkBeakerOverride;
     [SerializeField] private Vector2 sinkWashButtonSize = new Vector2(168f, 64f);
     [SerializeField] private Vector2 sinkWashButtonPosition = new Vector2(-20f, 92f);
     [SerializeField] private Sprite sinkWashButtonSprite;
     [SerializeField] private bool hideLegacySinkWashButtons = true;
-    [Tooltip("Nếu nút rửa cũ được gán bằng code thay vì UnityEvent, kéo GameObject của nó vào đây.")]
     [SerializeField] private GameObject[] legacySinkWashControls;
+    [Tooltip("Bỏ trống để tự tìm vùng trigger BottleInSink gần vòi nước.")]
+    [SerializeField] private Collider sinkZoneOverride;
+    [Tooltip("Khoảng cách tối thiểu giữa các dụng cụ khi đặt xuống (m).")]
+    [SerializeField, Min(.05f)] private float sinkItemSpacing = .10f;
 
     private RectTransform sinkWashPanel;
-    private Button sinkWashButton;
+    private Button sinkDropAll, sinkWashButton, sinkPickupAll;
     private Text sinkWashLabel;
-    private Text sinkWashStatus;
     private LabTapWater sinkActiveTap;
-    private BeakerController sinkActiveBeaker;
-    private bool sinkWasOpen;
-    private bool sinkWasWashing;
+    private Collider sinkZone;
+    private bool sinkWasOpen, sinkBatchWashing, sinkAwaitingWash;
     private float sinkNextScan;
-    private float sinkSuccessUntil;
+    private readonly List<PickupItem> sinkItems = new List<PickupItem>();
+    private readonly Queue<Component> sinkWashQueue = new Queue<Component>();
+    private int sinkWashedCount, sinkSkippedCount;
 
-    // Được gọi từ ChemistryHUD.Lifecycle.cs. Chỉ xử lý chức năng rửa cốc.
+    private bool SinkMode => showSinkWashButton && player != null && player.isUsingSink && !dormant;
+    private bool SinkBusy => sinkBatchWashing || (sinkActiveTap != null && sinkActiveTap.IsWashing);
     private void UpdateSinkControls()
     {
-        bool inSink = showSinkWashButton && player != null && player.isUsingSink && !dormant;
-        if (!inSink || canvas == null)
+        // Complete an in-progress rinse even if the player exits the view;
+        // cancel the remaining queue rather than washing unattended items.
+        if (!SinkMode || canvas == null)
         {
-            if (sinkWashPanel != null && sinkWashPanel.gameObject.activeSelf)
-                sinkWashPanel.gameObject.SetActive(false);
+            if (sinkWashPanel != null) sinkWashPanel.gameObject.SetActive(false);
             sinkWasOpen = false;
-            sinkWasWashing = false;
+            sinkWashQueue.Clear();
+            sinkBatchWashing = false;
+            sinkAwaitingWash = false;
             return;
         }
-
         Transform parent = root != null ? (Transform)root : canvas.transform;
-        if (sinkWashPanel == null || sinkWashPanel.parent != parent)
-            BuildSinkWashButton(parent);
+        if (sinkWashPanel == null || sinkWashPanel.parent != parent) BuildSinkWashButton(parent);
         if (sinkWashPanel == null) return;
-
         if (!sinkWasOpen)
         {
             sinkWasOpen = true;
             sinkNextScan = 0f;
-            sinkSuccessUntil = 0f;
             if (hideLegacySinkWashButtons) HideOldSinkWashButtons();
         }
-
         if (Time.unscaledTime >= sinkNextScan)
         {
-            sinkNextScan = Time.unscaledTime + 0.25f;
-            ResolveSinkWashTargets();
+            sinkNextScan = Time.unscaledTime + .2f;
+            if (!SinkBusy) ResolveSinkWashTargets();
+            ScanSinkItems();
         }
-
-        bool washing = sinkActiveTap != null && sinkActiveTap.IsWashing;
-        if (sinkWasWashing && !washing && sinkActiveTap != null && sinkActiveTap.LastWashSucceeded)
-            sinkSuccessUntil = Time.unscaledTime + 2f;
-        sinkWasWashing = washing;
-
-        bool tapReady = sinkActiveTap != null && sinkActiveTap.isActiveAndEnabled && sinkActiveTap.IsConfigured;
-        bool beakerReady = sinkActiveBeaker != null && sinkActiveBeaker.isActiveAndEnabled && sinkActiveBeaker.isAtSinkArea;
-        sinkWashButton.interactable = tapReady && beakerReady && !washing;
-        SetSinkText(sinkWashLabel, washing ? "ĐANG RỬA..." : "RỬA CỐC");
-        SetSinkText(sinkWashStatus, washing ? "Đang làm sạch cốc" :
-            !tapReady ? "Chưa tìm thấy vòi nước" :
-            !beakerReady ? "Đặt cốc vào bồn rửa" :
-            Time.unscaledTime < sinkSuccessUntil ? "Đã rửa cốc" : "");
+        TickSinkBatch();
+        int carried = CountCarriedSinkItems();
+        int washable = 0;
+        foreach (PickupItem item in sinkItems) if (WashableItem(item) != null) washable++;
+        // The existing scene also supports stationary beakers in the sink.
+        foreach (BeakerController candidate in FindObjectsByType<BeakerController>())
+            if (candidate != null && candidate.gameObject.scene == gameObject.scene &&
+                candidate.isAtSinkArea && candidate.GetComponentInParent<PickupItem>() == null &&
+                IsContainerInSink(candidate,sinkZone)) washable++;
+        bool ready = sinkZone != null;
+        bool busy = SinkBusy;
+        if (busy && PickupPopupIsOpen) ClosePickupPopup();
+        sinkDropAll.interactable = ready && !busy && carried > 0;
+        sinkWashButton.interactable = ready && !busy && sinkActiveTap != null &&
+            sinkActiveTap.IsConfigured && washable > 0;
+        sinkPickupAll.interactable = ready && !busy && sinkItems.Count > 0 && InventoryHasSpace();
+        sinkWashLabel.text = busy ? "ĐANG RỬA..." : "RỬA TẤT CẢ";
+        // No inventory/sink counters and no extra status box.
+        // Only the original button labels remain; errors use the existing toast.
         if (!sinkWashPanel.gameObject.activeSelf) sinkWashPanel.gameObject.SetActive(true);
     }
-
-    private static void SetSinkText(Text label, string value)
-    {
-        if (label != null && label.text != value) label.text = value;
-    }
-
     private void BuildSinkWashButton(Transform parent)
     {
         if (uiFont == null) uiFont = GetUiFont();
         if (uiFont == null) return;
+        if (sinkWashPanel != null) Destroy(sinkWashPanel.gameObject);
+        // Preserve the old SinkWashPanel anchor, exact size and wash-button sprite.
         GameObject go = new GameObject("SinkWashPanel", typeof(RectTransform));
         sinkWashPanel = (RectTransform)go.transform;
         sinkWashPanel.SetParent(parent, false);
@@ -94,128 +95,301 @@ public partial class ChemistryHUD : MonoBehaviour
         sinkWashPanel.anchoredPosition = sinkWashButtonPosition;
         sinkWashPanel.sizeDelta = new Vector2(Mathf.Max(100f, sinkWashButtonSize.x),
             Mathf.Max(40f, sinkWashButtonSize.y));
-
-        GameObject btnGo = new GameObject("BtnWashBeaker", typeof(RectTransform), typeof(Image), typeof(Button));
-        RectTransform btnRect = (RectTransform)btnGo.transform;
-        btnRect.SetParent(sinkWashPanel, false);
-        btnRect.anchorMin = Vector2.zero;
-        btnRect.anchorMax = Vector2.one;
-        btnRect.offsetMin = btnRect.offsetMax = Vector2.zero;
-        Image bg = btnGo.GetComponent<Image>();
-        ApplySprite(bg, sinkWashButtonSprite, RoundedSprite(12), new Color(0.16f, 0.34f, 0.52f, 0.95f));
-        bg.raycastTarget = true;
-        sinkWashButton = btnGo.GetComponent<Button>();
-        sinkWashButton.targetGraphic = bg;
-        sinkWashButton.transition = Selectable.Transition.ColorTint;
-        sinkWashButton.onClick.AddListener(OnSinkWashClicked);
-        sinkWashLabel = MakeText(btnRect, "RỬA CỐC", 20, Color.white, TextAnchor.MiddleCenter);
-        if (sinkWashLabel != null)
-        {
-            sinkWashLabel.resizeTextForBestFit = true;
-            sinkWashLabel.resizeTextMinSize = 12;
-            sinkWashLabel.resizeTextMaxSize = 20;
-            sinkWashLabel.rectTransform.offsetMin = new Vector2(8f, 4f);
-            sinkWashLabel.rectTransform.offsetMax = new Vector2(-8f, -4f);
-        }
-        sinkWashStatus = MakeText(sinkWashPanel, "", 16, new Color(0.92f, 0.96f, 1f), TextAnchor.MiddleRight);
-        if (sinkWashStatus != null)
-        {
-            RectTransform t = sinkWashStatus.rectTransform;
-            t.anchorMin = t.anchorMax = new Vector2(1f, 1f);
-            t.pivot = new Vector2(1f, 0f);
-            t.anchoredPosition = new Vector2(0f, 5f);
-            t.sizeDelta = new Vector2(Mathf.Max(220f, sinkWashPanel.sizeDelta.x), 28f);
-            Outline outline = sinkWashStatus.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(0f, 0f, 0f, 0.85f);
-            outline.effectDistance = new Vector2(1f, -1f);
-        }
+        sinkWashButton = CreateSinkButton("BtnWashBeaker", "RỬA TẤT CẢ", 0f, OnSinkWashClicked, out sinkWashLabel);
+        // Two new buttons use the same sprite and colors as the existing wash button.
+        sinkDropAll = CreateSinkButton("BtnDropSinkAll", "ĐẶT TẤT CẢ", 0f, OnSinkDropAll, out _);
+        sinkPickupAll = CreateSinkButton("BtnPickupSinkAll", "NHẶT TẤT CẢ", 0f, OnSinkPickupAll, out _);
+        // A compact two-column row immediately above the original wash button.
+        RectTransform drop = (RectTransform)sinkDropAll.transform;
+        RectTransform pickup = (RectTransform)sinkPickupAll.transform;
+        float h = sinkWashPanel.sizeDelta.y;
+        drop.anchorMin = new Vector2(0f,1f); drop.anchorMax = new Vector2(.5f,1f);
+        drop.offsetMin = new Vector2(0f,6f); drop.offsetMax = new Vector2(-3f,6f+h);
+        pickup.anchorMin = new Vector2(.5f,1f); pickup.anchorMax = new Vector2(1f,1f);
+        pickup.offsetMin = new Vector2(3f,6f); pickup.offsetMax = new Vector2(0f,6f+h);
         go.SetActive(false);
     }
-
+    private Button CreateSinkButton(string name, string label, float x,
+        UnityEngine.Events.UnityAction action, out Text text)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        RectTransform rt = (RectTransform)go.transform;
+        rt.SetParent(sinkWashPanel,false);
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = new Vector2(x,0f); rt.offsetMax = new Vector2(x,0f);
+        Image bg = go.GetComponent<Image>();
+        ApplySprite(bg,sinkWashButtonSprite,RoundedSprite(12),new Color(.16f,.34f,.52f,.95f));
+        bg.raycastTarget = true;
+        Button button = go.GetComponent<Button>();
+        button.targetGraphic = bg;
+        button.transition = Selectable.Transition.ColorTint;
+        button.onClick.AddListener(action);
+        text = MakeText(rt,label,20,Color.white,TextAnchor.MiddleCenter);
+        text.resizeTextForBestFit = true;
+        text.resizeTextMinSize = 10; text.resizeTextMaxSize = 20;
+        text.rectTransform.offsetMin = new Vector2(8f,4f);
+        text.rectTransform.offsetMax = new Vector2(-8f,-4f);
+        return button;
+    }
     private void ResolveSinkWashTargets()
     {
-        // Không đổi đối tượng đang thực hiện chu trình rửa.
-        if (sinkActiveTap != null && sinkActiveTap.IsWashing) return;
+        if (player == null || SinkBusy) return;
+        Vector3 pos = player.cam != null ? player.cam.transform.position : player.transform.position;
         sinkActiveTap = sinkTapOverride;
         if (sinkActiveTap == null)
         {
-            Vector3 position = player.cam != null ? player.cam.transform.position : player.transform.position;
-            float closest = float.PositiveInfinity;
+            float best = float.PositiveInfinity;
             foreach (LabTapWater tap in FindObjectsByType<LabTapWater>())
             {
-                if (tap == null || !tap.isActiveAndEnabled || !tap.IsConfigured) continue;
-                float distance = (tap.transform.position - position).sqrMagnitude;
-                if (distance >= closest) continue;
-                closest = distance;
-                sinkActiveTap = tap;
+                if (tap == null || tap.gameObject.scene != gameObject.scene || !tap.isActiveAndEnabled || !tap.IsConfigured) continue;
+                float d = (tap.transform.position - pos).sqrMagnitude;
+                if (d < best) { best = d; sinkActiveTap = tap; }
             }
         }
-
-        sinkActiveBeaker = sinkBeakerOverride;
-        if (sinkActiveBeaker == null && sinkActiveTap != null)
+        sinkZone = sinkZoneOverride;
+        if (sinkZone == null)
         {
-            float closest = float.PositiveInfinity;
-            foreach (BeakerController candidate in FindObjectsByType<BeakerController>())
+            Vector3 target = sinkActiveTap != null ? sinkActiveTap.transform.position : pos;
+            float best = float.PositiveInfinity;
+            foreach (GameObject go in GameObject.FindGameObjectsWithTag("BottleInSink"))
             {
-                if (candidate == null || !candidate.isActiveAndEnabled || !candidate.isAtSinkArea) continue;
-                float distance = (candidate.transform.position - sinkActiveTap.transform.position).sqrMagnitude;
-                if (distance >= closest) continue;
-                closest = distance;
-                sinkActiveBeaker = candidate;
+                if (go.scene != gameObject.scene) continue;
+                foreach (Collider zone in go.GetComponentsInChildren<Collider>())
+                {
+                    if (!zone.enabled || !zone.isTrigger) continue;
+                    float d = (zone.bounds.center - target).sqrMagnitude;
+                    if (d < best) { best = d; sinkZone = zone; }
+                }
             }
         }
     }
-
+    private static bool IsContainerInSink(Component target, Collider zone)
+    {
+        if (target == null || zone == null || !zone.enabled || !target.gameObject.activeInHierarchy) return false;
+        PickupItem item = target.GetComponentInParent<PickupItem>();
+        Transform holder = item != null ? item.transform : target.transform;
+        foreach (Collider c in holder.GetComponentsInChildren<Collider>())
+        {
+            if (!c.enabled || c.isTrigger || !c.bounds.Intersects(zone.bounds)) continue;
+            // Exact overlap for the convex trigger and pickup colliders in Map.
+            if (Physics.ComputePenetration(zone,zone.transform.position,zone.transform.rotation,
+                c,c.transform.position,c.transform.rotation,out _,out _)) return true;
+        }
+        return false;
+    }
+    private static Component WashableItem(PickupItem item)
+    {
+        if (item == null) return null;
+        var bk = item.GetComponentInChildren<BeakerController>(true);
+        if (bk != null) return bk;
+        var sample = item.GetComponentInChildren<SampleReceive>(true);
+        return sample != null && (sample.CompareTag("SampleDish") || sample.CompareTag("SampleGasBottle")) ? sample : null;
+    }
+    private bool InInventory(PickupItem item)
+    {
+        PickupItem[] slots = InventorySlots();
+        if (slots == null || item == null) return false;
+        foreach (var slot in slots) if (slot == item) return true;
+        return false;
+    }
+    private int CountCarriedSinkItems()
+    {
+        int count = 0;
+        var slots = InventorySlots();
+        if (slots != null) foreach (var item in slots) if (WashableItem(item) != null) count++;
+        return count;
+    }
+    private void ScanSinkItems()
+    {
+        sinkItems.Clear();
+        if (sinkZone == null) return;
+        foreach (PickupItem item in FindObjectsByType<PickupItem>())
+        {
+            if (item == null || item.gameObject.scene != gameObject.scene || InInventory(item)) continue;
+            Component target = WashableItem(item);
+            if (target != null && IsContainerInSink(target, sinkZone)) sinkItems.Add(item);
+        }
+    }
+    private bool TryFindSinkDropPoint(List<Vector3> occupied, out Vector3 point)
+    {
+        point = Vector3.zero;
+        if (sinkZone == null) return false;
+        Bounds b = sinkZone.bounds;
+        // First try the true center of BottleInSink, then symmetric offsets.
+        // Never start at the corner of the 3x3 grid.
+        Vector3 center = b.center;
+        float dx = Mathf.Min(sinkItemSpacing, b.extents.x * .55f);
+        float dz = Mathf.Min(sinkItemSpacing, b.extents.z * .55f);
+        var offsets = new[] { Vector2.zero, new Vector2(-dx,0), new Vector2(dx,0),
+            new Vector2(0,-dz), new Vector2(0,dz), new Vector2(-dx,-dz),
+            new Vector2(dx,dz), new Vector2(-dx,dz), new Vector2(dx,-dz) };
+        foreach (Vector2 offset in offsets)
+        {
+            Vector3 p = center + new Vector3(offset.x,0f,offset.y);
+            if ((sinkZone.ClosestPoint(p)-p).sqrMagnitude > .0001f) continue;
+            bool free = true;
+            foreach (Vector3 previous in occupied)
+            {
+                Vector2 delta = new Vector2(p.x-previous.x,p.z-previous.z);
+                if (delta.sqrMagnitude < sinkItemSpacing*sinkItemSpacing*.90f) { free=false; break; }
+            }
+            if (!free) continue;
+            p.y = b.max.y + .04f; // drop just above the basin trigger, let gravity settle it
+            point = p;
+            return true;
+        }
+        return false;
+    }
+    private void OnSinkDropAll()
+    {
+        if (!SinkMode || SinkBusy || inventory == null) return;
+        ResolveSinkWashTargets();
+        ScanSinkItems();
+        if (sinkZone == null) { ShowTextToast("Chưa tìm thấy vùng bồn rửa."); return; }
+        var occupied = new List<Vector3>();
+        foreach (PickupItem item in sinkItems) occupied.Add(item.transform.position);
+        PickupItem[] slots = InventorySlots();
+        if (slots == null) return;
+        int dropped = 0;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            PickupItem item = slots[i];
+            if (WashableItem(item) == null) continue;
+            if (!TryFindSinkDropPoint(occupied, out Vector3 pos)) break;
+            // Use the existing inventory API so slot icons, hand and pickup state
+            // are updated normally, instead of mutating the private slot array.
+            if (inventory.currentEquippedIndex != i || inventory.GetEquippedGameObject() != item.gameObject)
+                inventory.EquipItem(i);
+            if (inventory.GetEquippedGameObject() != item.gameObject) continue;
+            inventory.DropCurrentItem(pos);
+            if (InInventory(item)) continue;
+            Rigidbody body = item.GetComponent<Rigidbody>();
+            if (body == null) body = item.GetComponentInChildren<Rigidbody>();
+            // Account for an off-center mesh/pivot so the actual container sits at
+            // the chosen basin point, rather than its transform origin doing so.
+            Physics.SyncTransforms();
+            Bounds bounds = new Bounds(item.transform.position, Vector3.zero);
+            bool found = false;
+            foreach (Collider c in item.GetComponentsInChildren<Collider>())
+            {
+                if (c == null || !c.enabled || c.isTrigger) continue;
+                if (!found) { bounds = c.bounds; found = true; } else bounds.Encapsulate(c.bounds);
+            }
+            if (found)
+            {
+                Vector3 shift = new Vector3(pos.x-bounds.center.x, pos.y-bounds.min.y, pos.z-bounds.center.z);
+                item.transform.position += shift;
+            }
+            if (body != null)
+            {
+                body.isKinematic = false;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+            Physics.SyncTransforms();
+            occupied.Add(pos);
+            dropped++;
+        }
+        if (dropped == 0) ShowTextToast("Bồn không còn chỗ trống.");
+        sinkNextScan = 0f;
+        ClearBottleSelection(); ClearBeakerSelection();
+        ClosePickupPopup();
+        if (audio != null) PlaySound(audio.ButtonClick,"sink-drop");
+    }
     private void OnSinkWashClicked()
     {
-        // Kiểm tra lại ngay tại thời điểm nhấn, không dùng kết quả tìm cũ.
-        if (!isActiveAndEnabled || player == null || !player.isUsingSink || !showSinkWashButton) return;
-        ResolveSinkWashTargets();
-        if (sinkActiveTap == null || sinkActiveBeaker == null || !sinkActiveBeaker.isAtSinkArea)
+        if (!SinkMode || SinkBusy) return;
+        ResolveSinkWashTargets(); ScanSinkItems();
+        if (sinkActiveTap == null || sinkZone == null || !sinkActiveTap.IsConfigured) return;
+        sinkWashQueue.Clear();
+        var unique = new HashSet<Component>();
+        foreach (PickupItem item in sinkItems)
         {
-            ShowTextToast("Đặt cốc vào bồn rửa trước!");
-            return;
+            Component target = WashableItem(item);
+            if (target != null && unique.Add(target)) sinkWashQueue.Enqueue(target);
         }
-        if (!sinkActiveTap.TryWash(sinkActiveBeaker))
-        {
-            if (!sinkActiveTap.IsWashing) ShowTextToast("Chưa thể rửa cốc lúc này.");
-            return;
-        }
-        sinkWasWashing = true;
-        sinkSuccessUntil = 0f;
-        sinkWashButton.interactable = false;
-        SetSinkText(sinkWashLabel, "ĐANG RỬA...");
-        if (audio != null) PlaySound(audio.ButtonClick, "wash");
+        if (sinkBeakerOverride != null && sinkBeakerOverride.isAtSinkArea &&
+            !InInventory(sinkBeakerOverride.GetComponentInParent<PickupItem>()) &&
+            IsContainerInSink(sinkBeakerOverride,sinkZone) && unique.Add(sinkBeakerOverride))
+            sinkWashQueue.Enqueue(sinkBeakerOverride);
+        // Keep the original support for a beaker not owned by the inventory.
+        foreach (BeakerController candidate in FindObjectsByType<BeakerController>())
+            if (candidate != null && candidate.gameObject.scene == gameObject.scene && candidate.isAtSinkArea &&
+                !InInventory(candidate.GetComponentInParent<PickupItem>()) &&
+                IsContainerInSink(candidate,sinkZone) && unique.Add(candidate)) sinkWashQueue.Enqueue(candidate);
+        if (sinkWashQueue.Count == 0) { ShowTextToast("Đặt cốc hoặc khay mẫu vào bồn trước."); return; }
+        sinkWashedCount = sinkSkippedCount = 0;
+        sinkAwaitingWash = false;
+        sinkBatchWashing = true;
+        ClosePickupPopup();
+        if (audio != null) PlaySound(audio.ButtonClick,"sink-wash");
+        TickSinkBatch();
     }
-
+    private void TickSinkBatch()
+    {
+        if (!sinkBatchWashing) return;
+        if (sinkActiveTap == null || !sinkActiveTap.isActiveAndEnabled)
+        { sinkWashQueue.Clear(); sinkBatchWashing = sinkAwaitingWash = false; ShowTextToast("Vòi nước không khả dụng."); return; }
+        if (sinkActiveTap.IsWashing) return;
+        if (sinkAwaitingWash)
+        {
+            if (sinkActiveTap.LastWashSucceeded) sinkWashedCount++; else sinkSkippedCount++;
+            sinkAwaitingWash = false;
+        }
+        while (sinkWashQueue.Count > 0)
+        {
+            Component target = sinkWashQueue.Dequeue();
+            if (target == null || !IsContainerInSink(target, sinkZone)) { sinkSkippedCount++; continue; }
+            if (target is SampleReceive dish)
+            {
+                dish.ClearSample();
+                sinkWashedCount++;
+                continue;
+            }
+            if (target is BeakerController bk && sinkActiveTap.TryWash(bk))
+            { sinkAwaitingWash = true; return; }
+            sinkSkippedCount++;
+        }
+        sinkBatchWashing = false;
+        if (sinkSkippedCount > 0) ShowTextToast("Một số dụng cụ chưa được rửa.");
+        sinkNextScan = 0f;
+    }
+    private void OnSinkPickupAll()
+    {
+        if (!SinkMode || SinkBusy || inventory == null) return;
+        ResolveSinkWashTargets(); ScanSinkItems();
+        int taken = 0;
+        foreach (PickupItem item in sinkItems.ToArray())
+        {
+            if (item == null || !InventoryHasSpace()) break;
+            if (InInventory(item)) continue;
+            inventory.AddItem(item);
+            if (InInventory(item)) taken++;
+        }
+        if (taken == 0) ShowTextToast("Túi đồ đã đầy hoặc không có dụng cụ.");
+        ClosePickupPopup(); ClearBottleSelection(); ClearBeakerSelection();
+        sinkNextScan = 0f;
+        if (audio != null) PlaySound(audio.ButtonClick,"sink-pickup");
+    }
     private void HideOldSinkWashButtons()
     {
-        // Chỉ ẩn nút được nối đúng hàm rửa cốc/tay vặn cũ trong Inspector.
-        // Không xóa GameObject, không đụng đến Collider/vòi nước thực tế.
         foreach (Button btn in FindObjectsByType<Button>(FindObjectsInactive.Include))
         {
-            if (btn == null || btn == sinkWashButton || btn.gameObject.scene != gameObject.scene) continue;
+            if (btn == null || btn.transform.IsChildOf(sinkWashPanel) || btn.gameObject.scene != gameObject.scene) continue;
             for (int i = 0; i < btn.onClick.GetPersistentEventCount(); i++)
             {
                 Object target = btn.onClick.GetPersistentTarget(i);
                 string method = btn.onClick.GetPersistentMethodName(i);
                 if ((target is BeakerController && method == "PourHorizontalTilt") ||
                     (target is LabTapWater && method == "Toggle"))
-                {
-                    // CanvasGroup giữ nút ẩn ngay cả khi script khác SetActive(true).
-                    CanvasGroup group = btn.GetComponent<CanvasGroup>();
+                { CanvasGroup group = btn.GetComponent<CanvasGroup>();
                     if (group == null) group = btn.gameObject.AddComponent<CanvasGroup>();
-                    group.alpha = 0f;
-                    group.interactable = false;
-                    group.blocksRaycasts = false;
-                    btn.gameObject.SetActive(false);
-                    break;
-                }
+                    group.alpha = 0f; group.interactable = false; group.blocksRaycasts = false;
+                    btn.gameObject.SetActive(false); break; }
             }
         }
-        if (legacySinkWashControls == null) return;
-        foreach (GameObject old in legacySinkWashControls)
-            if (old != null && old != gameObject && !sinkWashPanel.IsChildOf(old.transform))
-                old.SetActive(false);
+        if (legacySinkWashControls != null)
+            foreach (GameObject old in legacySinkWashControls)
+                if (old != null && old != gameObject && !sinkWashPanel.IsChildOf(old.transform)) old.SetActive(false);
     }
 }

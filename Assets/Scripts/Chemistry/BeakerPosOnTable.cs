@@ -1,7 +1,4 @@
-using Newtonsoft.Json.Bson;
-using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -9,10 +6,15 @@ using UnityEngine.UI;
 
 public class BeakerPosOnTable : MonoBehaviour
 {
+    public enum EquipmentView { None, HeatLamp, Electrolysis }
+    public static BeakerPosOnTable ActiveSelection { get; private set; }
+    public EquipmentView SelectedEquipment { get; private set; }
+    public ElectrolysisVisual SelectedElectrolysis { get; private set; }
+    public HeatLamp SelectedHeatLamp { get; private set; }
+
     private PlayerController player;
     private Camera cam;
     private InputSystem_Actions input;
-    private Coroutine moveRoutine;
     private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
     [Header("Position setting")]
     public Vector3 MatCamPos1;
@@ -22,75 +24,114 @@ public class BeakerPosOnTable : MonoBehaviour
     public Vector3 HeatPos;
     public Vector3 MatPos1;
     public Vector3 MatPos2;
-    private void Awake()
-    {
-        input = new InputSystem_Actions();
-    }
-    void Start()
-    {
-        player = FindAnyObjectByType<PlayerController>();
-        cam = player != null && player.cam != null ? player.cam : Camera.main;
-    }
+
+    private void Awake() { input = new InputSystem_Actions(); }
+    private void Start() { ResolvePlayer(); }
     private void OnEnable()
     {
         input.Enable();
         input.Player.Attack.performed += OnTouch;
     }
-
     private void OnDisable()
     {
         input.Player.Attack.performed -= OnTouch;
         input.Disable();
     }
-    // Raycast UI tại chính vị trí nhấn: không dựa vào cache của EventSystem
-    // từ frame trước trong callback Input System. Nút X không được đồng
-    // thời mở máy ở phía sau nút.
-    private bool PointerOverUi(Vector2 screenPosition)
+    private void OnDestroy()
     {
-        EventSystem es = EventSystem.current;
-        if (es == null) return false;
-        PointerEventData pointer = new PointerEventData(es) { position = screenPosition };
+        if (ActiveSelection == this) ActiveSelection = null;
+        input?.Dispose();
+    }
+    private void ResolvePlayer()
+    {
+        if (player == null) player = FindAnyObjectByType<PlayerController>();
+        cam = player != null && player.cam != null ? player.cam : Camera.main;
+    }
+    private bool CanSelect()
+    {
+        ResolvePlayer();
+        return player != null && player.isOnTable && player.onCam2 &&
+               !player.onEquipment && !player.isUsingSink;
+    }
+    private bool PointerOverUi(Vector2 position)
+    {
+        if (EventSystem.current == null) return false;
+        var pointer = new PointerEventData(EventSystem.current) { position = position };
         uiHits.Clear();
-        es.RaycastAll(pointer, uiHits);
-        foreach (RaycastResult hit in uiHits)
-            if (hit.module is GraphicRaycaster) return true;
+        EventSystem.current.RaycastAll(pointer, uiHits);
+        foreach (var hit in uiHits)
+            if (hit.module is GraphicRaycaster)
+            {
+                Button b = hit.gameObject.GetComponentInParent<Button>();
+                if (b != null && b.isActiveAndEnabled && b.IsInteractable()) return true;
+                InputField field = hit.gameObject.GetComponentInParent<InputField>();
+                if (field != null && field.isActiveAndEnabled && field.IsInteractable()) return true;
+            }
         return false;
     }
     private void OnTouch(InputAction.CallbackContext context)
     {
-        if (player == null) player = FindAnyObjectByType<PlayerController>();
-        if (player != null && player.isOnTable && !player.onEquipment && !player.isUsingSink)
-            IsTouchOn();
+        if (!CanSelect() || cam == null) return;
+        Vector2 position;
+        var touch = Touchscreen.current;
+        if (touch != null && touch.primaryTouch.press.isPressed)
+            position = touch.primaryTouch.position.ReadValue();
+        else if (Mouse.current != null)
+            position = Mouse.current.position.ReadValue();
+        else return;
+        TrySelectAtScreenPoint(position);
     }
-    private void IsTouchOn()
+    // Same entry point for HUD taps and the project's existing Attack binding.
+    public bool TrySelectAtScreenPoint(Vector2 position)
     {
-        cam = player != null && player.cam != null ? player.cam : Camera.main;
-        if (cam == null || player == null || !player.isOnTable || player.onEquipment || Mouse.current == null)
-            return;
-        Vector2 screenPosition = Mouse.current.position.ReadValue();
-        if (PointerOverUi(screenPosition)) return;
-
-        Ray ray = cam.ScreenPointToRay(screenPosition);
-        if (Physics.Raycast(ray, out RaycastHit hit, 3f))
+        if (!CanSelect() || cam == null || PointerOverUi(position)) return false;
+        if (!Physics.Raycast(cam.ScreenPointToRay(position), out var hit, 3f)) return false;
+        if (hit.collider.CompareTag("HeatLamp"))
+            return SelectHeatLamp(hit.collider.GetComponentInParent<HeatLamp>());
+        if (hit.collider.CompareTag("ElectrolysisMachine"))
+            return SelectElectrolysis(hit.collider.GetComponentInParent<ElectrolysisVisual>());
+        return false;
+    }
+    private T FindNearby<T>() where T : Component
+    {
+        T best = null;
+        float distance = float.PositiveInfinity;
+        foreach (T item in FindObjectsByType<T>())
         {
-            if (hit.collider.CompareTag("HeatLamp"))
-            {
-                player.SwitchToEquipmentView(MatCamPos1, MatCamRot1);
-                MoveBeakerTo(HeatPos);
-            }
-            else if (hit.collider.CompareTag("ElectrolysisMachine"))
-            {
-                ElectrolysisVisual visual = FindAnyObjectByType<ElectrolysisVisual>();
-                BeakerController beaker = GetComponent<BeakerController>();
-                if (beaker == null) beaker = FindAnyObjectByType<BeakerController>();
-                if (visual == null || beaker == null) return;
-                player.SwitchToEquipmentView(MatCamPos2, MatCamRot2);
-                beaker.TransferAllToElectrolysis(visual);
-            }
+            if (item == null || item.gameObject.scene != gameObject.scene) continue;
+            float d = (item.transform.position - transform.position).sqrMagnitude;
+            if (d < distance) { distance = d; best = item; }
         }
+        return best;
     }
-    public void MoveBeakerTo(Vector3 pos)
+    public bool SelectHeatLamp(HeatLamp lamp = null)
     {
-        this.gameObject.transform.position = pos;
+        if (!CanSelect()) return false;
+        if (lamp == null) lamp = FindNearby<HeatLamp>();
+        if (lamp == null) return false;
+        SelectedHeatLamp = lamp;
+        SelectedElectrolysis = null;
+        SelectedEquipment = EquipmentView.HeatLamp;
+        ActiveSelection = this;
+        player.SwitchToEquipmentView(MatCamPos1, MatCamRot1);
+        MoveBeakerTo(HeatPos);
+        return true;
     }
+    public bool SelectElectrolysis(ElectrolysisVisual visual = null)
+    {
+        if (!CanSelect()) return false;
+        if (visual == null) visual = FindNearby<ElectrolysisVisual>();
+        BeakerController source = GetComponent<BeakerController>();
+        if (source == null) source = FindNearby<BeakerController>();
+        if (visual == null || source == null || !source.isActiveAndEnabled ||
+            source.IsReactionRunning || visual.IsReactionRunning) return false;
+        SelectedElectrolysis = visual;
+        SelectedHeatLamp = null;
+        SelectedEquipment = EquipmentView.Electrolysis;
+        ActiveSelection = this;
+        player.SwitchToEquipmentView(MatCamPos2, MatCamRot2);
+        source.TransferAllToElectrolysis(visual);
+        return true;
+    }
+    public void MoveBeakerTo(Vector3 pos) { transform.position = pos; }
 }

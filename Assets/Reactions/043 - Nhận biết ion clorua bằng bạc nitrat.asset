@@ -22,5 +22,5 @@ MonoBehaviour:
     count: 1
   - substance: {fileID: 11400000, guid: 606d6cf763fd4013960cb6f17139686a, type: 2}
     count: 1
-  conditions: 0
+  conditions: 4
   description: "Ph\u1EA3n \u1EE9ng trao \u0111\u1ED5i t\u1EA1o k\u1EBFt t\u1EE7a tr\u1EAFng b\u1EA1c clorua"
