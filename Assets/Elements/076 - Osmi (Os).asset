@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Osmium
   vietnameseName: Osmi
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 190.2
   color: {r: 0.6627451, g: 0.72156864, b: 0.7607843, a: 1}
   atomicNumber: 76

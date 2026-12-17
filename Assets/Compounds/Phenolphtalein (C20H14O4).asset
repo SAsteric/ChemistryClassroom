@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CompoundData
   englishName: Phenolphthalein
   vietnameseName: Phenolphtalein
-  isColorless: 1
-  isLiquid: 0
+  isColorless: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 318.3
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: C20H14O4

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Plutonium
   vietnameseName: Plutoni
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 244
   color: {r: 0.70980394, g: 0.7254902, b: 0.7372549, a: 1}
   atomicNumber: 94

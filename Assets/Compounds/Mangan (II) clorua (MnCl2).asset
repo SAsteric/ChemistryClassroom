@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Manganese(II) chloride
   vietnameseName: Mangan (II) clorua
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 126
   color: {r: 0.92156863, g: 0.76862746, b: 0.80784315, a: 1}
   formula: MnCl2

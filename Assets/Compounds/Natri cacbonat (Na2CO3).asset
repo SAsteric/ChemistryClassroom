@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Sodium carbonate
   vietnameseName: Natri cacbonat
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 106
   color: {r: 0.96862745, g: 0.96862745, b: 0.96862745, a: 1}
   formula: Na2CO3

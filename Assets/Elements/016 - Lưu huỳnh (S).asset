@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Sulfur
   vietnameseName: "L\u01B0u hu\u1EF3nh"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 32
   color: {r: 1, g: 0.88235295, b: 0.27058825, a: 1}
   atomicNumber: 16

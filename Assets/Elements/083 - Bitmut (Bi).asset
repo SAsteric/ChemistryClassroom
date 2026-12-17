@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Bismuth
   vietnameseName: Bitmut
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 209
   color: {r: 0.7058824, g: 0.6862745, b: 0.7294118, a: 1}
   atomicNumber: 83

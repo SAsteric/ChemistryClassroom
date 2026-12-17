@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Iodine solution
   vietnameseName: "Dung d\u1ECBch i\u1ED1t"
   isColorless: 0
-  isLiquid: 1
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 254
   color: {r: 0.5686275, g: 0.25882354, b: 0.09803922, a: 1}
   formula: "I2 (trong dung m\xF4i)"

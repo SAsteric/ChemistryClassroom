@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Palladium
   vietnameseName: "Pala\u0111i"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 106.4
   color: {r: 0.7882353, g: 0.8, b: 0.80784315, a: 1}
   atomicNumber: 46

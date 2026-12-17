@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Polonium
   vietnameseName: Poloni
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 209
   color: {r: 0.69803923, g: 0.67058825, b: 0.72156864, a: 1}
   atomicNumber: 84

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Cerium
   vietnameseName: Xeri
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 140.1
   color: {r: 0.76862746, g: 0.78431374, b: 0.79607844, a: 1}
   atomicNumber: 58

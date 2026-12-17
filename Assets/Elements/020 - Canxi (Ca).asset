@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Calcium
   vietnameseName: Canxi
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 40
   color: {r: 0.75686276, g: 0.7764706, b: 0.79607844, a: 1}
   atomicNumber: 20

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Zinc sulfate
   vietnameseName: "K\u1EBDm sunfat"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 161
   color: {r: 0.9647059, g: 0.9647059, b: 0.9647059, a: 1}
   formula: ZnSO4

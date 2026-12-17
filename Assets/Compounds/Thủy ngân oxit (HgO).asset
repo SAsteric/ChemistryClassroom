@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Mercury(II) oxide
   vietnameseName: "Th\u1EE7y ng\xE2n oxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 216.6
   color: {r: 0.7529412, g: 0.22352941, b: 0.16862746, a: 1}
   formula: HgO

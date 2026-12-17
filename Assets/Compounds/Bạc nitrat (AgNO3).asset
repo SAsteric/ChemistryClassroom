@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CompoundData
   englishName: Silver nitrate
   vietnameseName: "B\u1EA1c nitrat"
-  isColorless: 1
+  isColorless: 0
   isSolid: 1
   isGas: 0
+  isTransparent: 0
   molarMass: 170
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: AgNO3

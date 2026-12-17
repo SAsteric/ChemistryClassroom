@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Ethanol
   vietnameseName: Etanol
   isColorless: 1
-  isLiquid: 1
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 46
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: C2H5OH

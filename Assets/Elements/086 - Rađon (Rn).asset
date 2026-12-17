@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Radon
   vietnameseName: "Ra\u0111on"
   isColorless: 1
-  isLiquid: 0
+  isSolid: 0
+  isGas: 1
+  isTransparent: 1
   molarMass: 222
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 86

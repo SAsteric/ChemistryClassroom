@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Methane
   vietnameseName: Metan
   isColorless: 1
-  isLiquid: 0
+  isSolid: 0
+  isGas: 1
+  isTransparent: 1
   molarMass: 16
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: CH4

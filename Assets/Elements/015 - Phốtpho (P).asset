@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Phosphorus
   vietnameseName: "Ph\u1ED1tpho"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 31
   color: {r: 0.9607843, g: 0.9411765, b: 0.7529412, a: 1}
   atomicNumber: 15

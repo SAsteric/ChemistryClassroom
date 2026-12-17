@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Tantalum
   vietnameseName: Tantali
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 180.9
   color: {r: 0.627451, g: 0.65882355, b: 0.6901961, a: 1}
   atomicNumber: 73

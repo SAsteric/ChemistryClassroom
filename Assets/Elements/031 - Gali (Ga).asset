@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Gallium
   vietnameseName: Gali
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 69.7
   color: {r: 0.74509805, g: 0.77254903, b: 0.8156863, a: 1}
   atomicNumber: 31

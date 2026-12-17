@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Copper(II) nitrate
   vietnameseName: "\u0110\u1ED3ng (II) nitrat"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 188
   color: {r: 0.14901961, g: 0.4509804, b: 0.8392157, a: 1}
   formula: Cu(NO3)2

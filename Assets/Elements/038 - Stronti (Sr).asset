@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Strontium
   vietnameseName: Stronti
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 87.6
   color: {r: 0.77254903, g: 0.7882353, b: 0.8039216, a: 1}
   atomicNumber: 38

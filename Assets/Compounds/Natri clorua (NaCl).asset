@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Sodium chloride
   vietnameseName: Natri clorua
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 58.5
   color: {r: 0.972549, g: 0.972549, b: 0.972549, a: 1}
   formula: NaCl

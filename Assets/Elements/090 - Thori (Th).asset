@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Thorium
   vietnameseName: Thori
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 232
   color: {r: 0.6901961, g: 0.69803923, b: 0.7137255, a: 1}
   atomicNumber: 90

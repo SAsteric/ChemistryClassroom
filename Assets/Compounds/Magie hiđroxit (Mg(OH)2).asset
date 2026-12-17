@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Magnesium hydroxide
   vietnameseName: "Magie hi\u0111roxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 58
   color: {r: 0.9607843, g: 0.9607843, b: 0.9529412, a: 1}
   formula: Mg(OH)2

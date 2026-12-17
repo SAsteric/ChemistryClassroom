@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Selenium
   vietnameseName: Selen
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 79
   color: {r: 0.42745098, g: 0.4392157, b: 0.45882353, a: 1}
   atomicNumber: 34

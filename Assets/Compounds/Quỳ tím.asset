@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Litmus
   vietnameseName: "Qu\u1EF3 t\xEDm"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 1
   color: {r: 0.4509804, g: 0.31764707, b: 0.65882355, a: 1}
   formula: "H\u1ED7n h\u1EE3p ch\u1EA5t ch\u1EC9 th\u1ECB"

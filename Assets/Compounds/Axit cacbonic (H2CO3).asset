@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Carbonic acid
   vietnameseName: Axit cacbonic
   isColorless: 1
-  isLiquid: 1
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 62
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: H2CO3

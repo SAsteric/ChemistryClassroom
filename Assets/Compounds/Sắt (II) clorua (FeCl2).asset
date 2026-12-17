@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Iron(II) chloride
   vietnameseName: "S\u1EAFt (II) clorua"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 127
   color: {r: 0.5882353, g: 0.78431374, b: 0.5686275, a: 1}
   formula: FeCl2

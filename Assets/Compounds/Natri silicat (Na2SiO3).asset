@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Sodium silicate
   vietnameseName: Natri silicat
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 122
   color: {r: 0.92156863, g: 0.94509804, b: 0.94509804, a: 1}
   formula: Na2SiO3
