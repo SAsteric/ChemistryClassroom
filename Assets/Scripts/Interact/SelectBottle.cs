@@ -8,7 +8,10 @@ using UnityEngine.UI;
 public class SelectBottle : MonoBehaviour
 {
     private BottleController bottleController;
+    private GameObject pipet;
     private PipetController pipetController;
+    private GameObject spoon;
+    private PipetController spoonController;
     private BeakerController beakerController;
     private PlayerController player;
     private InventoryManager inventory;
@@ -18,11 +21,18 @@ public class SelectBottle : MonoBehaviour
 
     [Header("Định lượng dung dịch và nút")]
     [SerializeField] private InputField amountInputField;
-    [SerializeField] private GameObject pipet;
     private ClickChangePos click;
 
     [Header("Bình khí tại bàn giữa")]
     [SerializeField] private Vector3 gasTablePosition = new Vector3(-4.109f, 1.18023f, 10.336f);
+
+    private PipetController activeToolController;
+    private bool isLastSelectedSolid;
+    [Header("Vị trí mặc định của Pipet và Spoon")]
+    [SerializeField] private Vector3 defaultPipetPos = new Vector3(-3.55f, 1.197f, 9.8615f);
+    [SerializeField] private Vector3 defaultPipetRot = new Vector3(0f, -90f, -19.058f);
+    [SerializeField] private Vector3 defaultSpoonPos = new Vector3(-3.6042f, 1.1997f, 9.8628f);
+    [SerializeField] private Vector3 defaultSpoonRot = new Vector3(0f, 90f, 25f);
     [Tooltip("Khoảng cách tối đa từ vị trí đặt bình khí trước khi coi bình đã rời bàn.")]
     [SerializeField] private float gasStationTolerance = 0.45f;
     private BottleController readyGasBottle;
@@ -37,12 +47,15 @@ public class SelectBottle : MonoBehaviour
     private void Awake()
     {
         if (cam == null) cam = Camera.main;
-        pipetController = FindAnyObjectByType<PipetController>();
         beakerController = FindAnyObjectByType<BeakerController>();
         player = FindAnyObjectByType<PlayerController>();
         input = new InputSystem_Actions();
         inventory = FindAnyObjectByType<InventoryManager>();
         pipet = GameObject.FindGameObjectWithTag("Pipet");
+        spoon = GameObject.FindGameObjectWithTag("Spoon");
+        if (pipet != null) pipetController = pipet.GetComponent<PipetController>();
+        if (spoon != null) spoonController = spoon.GetComponent<PipetController>();
+        activeToolController = pipetController;
         click = FindAnyObjectByType<ClickChangePos>();
     }
     private void OnEnable()
@@ -89,7 +102,7 @@ public class SelectBottle : MonoBehaviour
     {
         if (bottleController == null)
         {
-            Debug.Log("Chưa chọn chai để hút!");
+            Debug.Log("Chưa chọn chai để hút/múc!");
             return;
         }
         if (bottleController.CompareTag("GasBottle"))
@@ -97,30 +110,41 @@ public class SelectBottle : MonoBehaviour
             Debug.Log("Hãy chuyển bình khí đến bàn giữa để bơm khí.");
             return;
         }
-        if (pipetController == null)
-            pipetController = FindAnyObjectByType<PipetController>(FindObjectsInactive.Include);
-        if (pipetController == null)
+
+        PipetController tool = GetToolForBottle(bottleController);
+        if (tool == null)
         {
-            Debug.LogError("Không tìm thấy PipetController!");
+            Debug.LogError("Không tìm thấy PipetController/SpoonController phù hợp!");
             return;
         }
+
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
         float amount;
-        if (string.IsNullOrEmpty(inputText)) amount = pipetController.defaultSuckAmount;
+        if (string.IsNullOrEmpty(inputText)) amount = tool.defaultSuckAmount;
         else if (!float.TryParse(inputText, out amount) || amount <= 0f)
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
             return;
         }
-        ExecuteSuckFromBottle(bottleController, amount);
+
+        activeToolController = tool;
+        ExecuteSuckFromBottle(bottleController, tool, amount);
+    }
+    private PipetController GetToolForBottle(BottleController bottle)
+    {
+        bool isSolid = bottle != null && bottle.Substance != null && bottle.Substance.isSolid;
+        return isSolid ? spoonController : pipetController;
     }
     public void OnDispenseButtonClicked()
     {
-        if (pipetController == null)
-            pipetController = FindAnyObjectByType<PipetController>(FindObjectsInactive.Include);
-        if (pipetController == null)
+        // Ưu tiên công cụ vừa dùng để hút/múc; nếu chưa có thì lấy theo loại chai đang chọn
+        PipetController tool = activeToolController != null
+            ? activeToolController
+            : (isLastSelectedSolid ? spoonController : pipetController);
+
+        if (tool == null)
         {
-            Debug.LogError("Không tìm thấy PipetController!");
+            Debug.LogError("Không tìm thấy PipetController/SpoonController!");
             return;
         }
         if (beakerController == null)
@@ -130,26 +154,28 @@ public class SelectBottle : MonoBehaviour
             Debug.LogError("Không tìm thấy BeakerController!");
             return;
         }
+
         string inputText = amountInputField != null ? amountInputField.text.Trim() : "";
         float amount;
-        if (string.IsNullOrEmpty(inputText)) amount = pipetController.defaultSuckAmount;
+        if (string.IsNullOrEmpty(inputText)) amount = tool.defaultSuckAmount;
         else if (!float.TryParse(inputText, out amount))
         {
             Debug.LogError("Dữ liệu nhập vào không phải là số hợp lệ!");
             return;
         }
-        else if (amount <= 0f) amount = pipetController.defaultSuckAmount;
-        ExecuteDispenseToBeaker(beakerController, amount);
+        else if (amount <= 0f) amount = tool.defaultSuckAmount;
+
+        ExecuteDispenseToBeaker(beakerController, tool, amount);
     }
-    private void ExecuteSuckFromBottle(BottleController bottle, float amount)
+    private void ExecuteSuckFromBottle(BottleController bottle, PipetController tool, float amount)
     {
-        pipetController.SuckFromBottle(bottle, amount);
+        tool.SuckFromBottle(bottle, amount);
         if (amountInputField != null) amountInputField.text = "";
     }
-    private void ExecuteDispenseToBeaker(BeakerController beaker, float amount)
+    private void ExecuteDispenseToBeaker(BeakerController beaker, PipetController tool, float amount)
     {
-        pipetController.DispenseToBeaker(beaker, amount);
-        Debug.Log($"Đã bơm {amount}ml từ ống bơm vào bình pha chế.");
+        tool.DispenseToBeaker(beaker, amount);
+        Debug.Log($"Đã thêm {amount} vào bình pha chế bằng {(tool == spoonController ? "Spoon" : "Pipet")}.");
         if (amountInputField != null) amountInputField.text = "";
     }
     private void SelectInfront()
@@ -170,10 +196,27 @@ public class SelectBottle : MonoBehaviour
                 Debug.Log($"Đã chọn bottle {bottle.name}");
                 if (bottle.CompareTag("Bottle"))
                 {
+                    bool isSolid = bottle.Substance != null && bottle.Substance.isSolid;
+                    isLastSelectedSolid = isSolid;
+
                     Vector3 bottlePos = bottle.transform.position;
-                    Vector3 pipetPos = new Vector3(bottlePos.x - 0.02f, bottlePos.y + 0.3f, bottlePos.z - 0.02f);
-                    Vector3 pipetRotation = new Vector3(0f, -45f, 120f);
-                    if (player.isOnDisplayRackSide) SetPipetPos(pipetPos, pipetRotation);
+                    Vector3 toolPos = new Vector3(bottlePos.x - 0.02f, bottlePos.y + 0.3f, bottlePos.z - 0.02f);
+                    Vector3 toolRotation1 = new Vector3(0f, -45f, 120f);
+                    Vector3 toolRotation2 = new Vector3(0f, -45f, -60f);
+
+                    if (player.isOnDisplayRackSide)
+                    {
+                        if (isSolid)
+                        {
+                            SetPipetPos(defaultPipetPos, defaultPipetRot);
+                            SetSpoonPos(toolPos, toolRotation2);
+                        }
+                        else
+                        {
+                            SetSpoonPos(defaultSpoonPos, defaultSpoonRot);
+                            SetPipetPos(toolPos, toolRotation1);
+                        }
+                    }
                 }
             }
             else if (bottleController != null) ResetSelectBottle();
@@ -185,6 +228,12 @@ public class SelectBottle : MonoBehaviour
         if (pipet == null) return;
         pipet.transform.position = pos;
         pipet.transform.eulerAngles = rotation;
+    }
+    public void SetSpoonPos(Vector3 pos, Vector3 rotation)
+    {
+        if (spoon == null) return;
+        spoon.transform.position = pos;
+        spoon.transform.eulerAngles = rotation;
     }
     private void ResetSelectBottle() { bottleController = null; }
     public void PickUp()
