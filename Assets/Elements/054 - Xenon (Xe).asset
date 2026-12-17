@@ -15,8 +15,9 @@ MonoBehaviour:
   englishName: Xenon
   vietnameseName: Xenon
   isColorless: 1
-  isLiquid: 0
-  molarMass: 131.3
+  isSolid: 0
+  isGas: 1
+  molarMass: 131
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 54
   symbol: Xe

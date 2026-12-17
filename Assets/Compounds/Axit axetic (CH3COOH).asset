@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Acetic acid
   vietnameseName: Axit axetic
   isColorless: 1
-  isLiquid: 1
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 60
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: CH3COOH

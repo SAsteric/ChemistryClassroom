@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Calcium hydroxide
   vietnameseName: "Canxi hi\u0111roxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 74
   color: {r: 0.98039216, g: 0.98039216, b: 0.96862745, a: 1}
   formula: Ca(OH)2

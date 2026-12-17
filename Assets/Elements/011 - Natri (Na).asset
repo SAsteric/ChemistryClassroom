@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Sodium
   vietnameseName: Natri
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 23
   color: {r: 0.7647059, g: 0.78431374, b: 0.8039216, a: 1}
   atomicNumber: 11

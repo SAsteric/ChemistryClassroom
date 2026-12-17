@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Iron(II) sulfide
   vietnameseName: "S\u1EAFt (II) sunfua"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 88
   color: {r: 0.23921569, g: 0.22745098, b: 0.2, a: 1}
   formula: FeS

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Boron
   vietnameseName: Bo
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 11
   color: {r: 0.20392157, g: 0.18431373, b: 0.16470589, a: 1}
   atomicNumber: 5

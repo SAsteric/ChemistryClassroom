@@ -15,8 +15,9 @@ MonoBehaviour:
   englishName: Methyl orange
   vietnameseName: Metyl da cam
   isColorless: 0
-  isLiquid: 0
-  molarMass: 327.3
+  isSolid: 1
+  isGas: 0
+  molarMass: 327
   color: {r: 0.9411765, g: 0.5019608, b: 0.12941177, a: 1}
   formula: C14H14N3NaO3S
   description: "Ch\u1EA5t ch\u1EC9 th\u1ECB pH, m\xE0u \u0111\u1ECF trong axit v\xE0 v\xE0ng trong baz\u01A1"

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Mendelevium
   vietnameseName: "Men\u0111elevi"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 258
   color: {r: 0.7254902, g: 0.7411765, b: 0.7529412, a: 1}
   atomicNumber: 101

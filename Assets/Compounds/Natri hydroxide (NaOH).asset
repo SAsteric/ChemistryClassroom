@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Natri hidroxit
   vietnameseName: "X\xFAt \u0103n da"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 40
   color: {r: 1, g: 1, b: 1, a: 1}
   formula: NaOH

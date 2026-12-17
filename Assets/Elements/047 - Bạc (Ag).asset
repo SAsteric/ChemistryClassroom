@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Silver
   vietnameseName: "B\u1EA1c"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 108
   color: {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}
   atomicNumber: 47

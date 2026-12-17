@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Curium
   vietnameseName: Curi
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 247
   color: {r: 0.72156864, g: 0.7372549, b: 0.74509805, a: 1}
   atomicNumber: 96

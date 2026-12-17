@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Aluminium oxide
   vietnameseName: "Nh\xF4m oxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 102
   color: {r: 0.9137255, g: 0.9137255, b: 0.9137255, a: 1}
   formula: Al2O3

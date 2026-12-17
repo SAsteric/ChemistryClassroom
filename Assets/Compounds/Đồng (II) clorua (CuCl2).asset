@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Copper(II) chloride
   vietnameseName: "\u0110\u1ED3ng (II) clorua"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 135
   color: {r: 0.14901961, g: 0.61960787, b: 0.5686275, a: 1}
   formula: CuCl2

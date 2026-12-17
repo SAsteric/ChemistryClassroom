@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Zinc oxide
   vietnameseName: "K\u1EBDm oxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 81
   color: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
   formula: ZnO

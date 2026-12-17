@@ -15,8 +15,9 @@ MonoBehaviour:
   englishName: Arsenic
   vietnameseName: Asen
   isColorless: 0
-  isLiquid: 0
-  molarMass: 74.9
+  isSolid: 1
+  isGas: 0
+  molarMass: 75
   color: {r: 0.41960785, g: 0.44313726, b: 0.4627451, a: 1}
   atomicNumber: 33
   symbol: As

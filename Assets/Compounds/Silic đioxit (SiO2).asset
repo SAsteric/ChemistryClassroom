@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Silicon dioxide
   vietnameseName: "Silic \u0111ioxit"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 60
   color: {r: 0.92941177, g: 0.91764706, b: 0.8784314, a: 1}
   formula: SiO2

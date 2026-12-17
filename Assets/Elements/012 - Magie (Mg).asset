@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Magnesium
   vietnameseName: Magie
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 24
   color: {r: 0.7764706, g: 0.79607844, b: 0.81960785, a: 1}
   atomicNumber: 12

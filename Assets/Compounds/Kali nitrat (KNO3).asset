@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Potassium nitrate
   vietnameseName: Kali nitrat
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 101
   color: {r: 0.9647059, g: 0.9647059, b: 0.95686275, a: 1}
   formula: KNO3

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Argon
   vietnameseName: Agon
   isColorless: 1
-  isLiquid: 0
+  isSolid: 0
+  isGas: 1
+  isTransparent: 1
   molarMass: 40
   color: {r: 1, g: 1, b: 1, a: 1}
   atomicNumber: 18

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Copper(II) sulfate
   vietnameseName: "\u0110\u1ED3ng (II) sunfat"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 0
+  isGas: 0
+  isTransparent: 1
   molarMass: 160
   color: {r: 0.13800637, g: 0.47089005, b: 0.8037735, a: 1}
   formula: CuSO4

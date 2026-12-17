@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Ferric chloride
   vietnameseName: "S\u1EAFt(III) clorua"
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 162.5
   color: {r: 0.2754717, g: 0.2531221, b: 0.2531221, a: 1}
   formula: FeCl3

@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Silicon
   vietnameseName: Silic
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 28
   color: {r: 0.49803922, g: 0.54509807, b: 0.59607846, a: 1}
   atomicNumber: 14

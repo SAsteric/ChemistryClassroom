@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReactionData
   reactants:
   - substance: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
-    count: 1
+    count: 8
   - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
     count: 1
   products:
   - substance: {fileID: 11400000, guid: c4a5f190bbd58d244b01f8988bb15836, type: 2}
-    count: 1
+    count: 8
   conditions: 1
   description: "Nung s\u1EAFt v\u1EDBi l\u01B0u hu\u1EF3nh"

@@ -16,9 +16,9 @@ MonoBehaviour:
   - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
     count: 1
   - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
-    count: 1
+    count: 8
   products:
   - substance: {fileID: 11400000, guid: c37acb94213c6ab469eb4b081a0e55a7, type: 2}
-    count: 1
+    count: 8
   conditions: 1
   description: "\u0110\u1ED1t l\u01B0u hu\u1EF3nh"

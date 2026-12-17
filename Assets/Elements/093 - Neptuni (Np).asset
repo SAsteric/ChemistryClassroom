@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Neptunium
   vietnameseName: Neptuni
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 237
   color: {r: 0.6745098, g: 0.6901961, b: 0.69803923, a: 1}
   atomicNumber: 93

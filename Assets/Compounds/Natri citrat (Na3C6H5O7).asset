@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Trisodium citrate
   vietnameseName: Natri citrat
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 258
   color: {r: 0.96862745, g: 0.96862745, b: 0.9607843, a: 1}
   formula: Na3C6H5O7

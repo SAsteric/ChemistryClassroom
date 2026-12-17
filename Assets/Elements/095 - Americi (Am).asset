@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Americium
   vietnameseName: Americi
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 243
   color: {r: 0.7176471, g: 0.7294118, b: 0.7372549, a: 1}
   atomicNumber: 95

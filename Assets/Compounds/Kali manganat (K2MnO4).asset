@@ -15,7 +15,9 @@ MonoBehaviour:
   englishName: Potassium manganate
   vietnameseName: Kali manganat
   isColorless: 0
-  isLiquid: 0
+  isSolid: 1
+  isGas: 0
+  isTransparent: 0
   molarMass: 197
   color: {r: 0.14901961, g: 0.4509804, b: 0.25882354, a: 1}
   formula: K2MnO4
