@@ -37,6 +37,8 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     private ReactionCondition lastProducedConditions;
     public IReadOnlyDictionary<SubstanceData, float> SolutionVolumes => solutionVolumes;
     public bool IsReactionRunning => electrolysisCoroutine != null;
+    [Header("Hiệu ứng bám điện cực")]
+    [SerializeField, Min(0.1f)] private float maxSolidDepositMass = 50f;
 
     public void Configure(ElectrolysisParticles particleEffects, ElectrolysisLiquid liquidEffects,
         ElectrolysisElectrodes electrodeEffects, Renderer indicator, TMP_Text display)
@@ -333,6 +335,8 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         {
             electrodes.SetMetalDeposit(Pole.Cathode, 0f);
             electrodes.SetMetalDeposit(Pole.Anode, 0f);
+            electrodes.SetCrystalGrowth(Pole.Cathode, 0f);
+            electrodes.SetCrystalGrowth(Pole.Anode, 0f);
         }
         RefreshSolutionVisuals();
         Debug.Log("Đã chuyển chất rắn sang chén!");
@@ -368,35 +372,72 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     {
         yield return null;
         Debug.Log("Phản ứng điện phân đang xảy ra!");
+
+        bool producesSolid = false;
+        foreach (var product in reaction.products)
+        {
+            if (product.substance != null && product.substance.isSolid)
+            {
+                producesSolid = true;
+                break;
+            }
+        }
+
+        float totalElapsed = 0f;
+        float duration = Mathf.Max(0.5f, reactionDuration);
+
         while (true)
         {
             if (solutionVolumes.Count == 0)
                 break;
-            float step = Time.deltaTime / Mathf.Max(0.5f, reactionDuration);
+
+            float step = Time.deltaTime / duration;
             if (step <= 0f)
             {
                 yield return null;
                 continue;
             }
+
             float limit = GetLimitingReactionScale(reaction);
             if (limit <= 0f || float.IsInfinity(limit))
                 break;
+
             float tickScale = Mathf.Min(startScale * step, limit);
             if (tickScale <= 0f)
             {
                 yield return null;
                 continue;
             }
+
             bool exhausted = ApplyReactionSlice(reaction, tickScale);
             lastProducedReaction = reaction;
             lastProducedConditions = actualCondition;
+
+            if (producesSolid)
+            {
+                totalElapsed += Time.deltaTime;
+                float depositProgress = Mathf.Clamp01(totalElapsed / duration);
+
+                SetMetalDeposit(Pole.Cathode, depositProgress);
+                SetCrystalGrowth(Pole.Cathode, depositProgress);
+            }
+
             RefreshSolutionVisuals();
+
             if (exhausted)
                 break;
+
             yield return null;
         }
+
+        if (producesSolid)
+        {
+            SetMetalDeposit(Pole.Cathode, 1f);
+            SetCrystalGrowth(Pole.Cathode, 1f);
+        }
+
         electrolysisCoroutine = null;
-        Debug.Log("Phản ứng điện phân dừng hoặc hoàn tất.");
+        Debug.Log("Phản ứng điện phân hoàn tất.");
     }
 
     private bool ApplyReactionSlice(ReactionData reaction, float scale)
@@ -469,25 +510,33 @@ public sealed class ElectrolysisVisual : MonoBehaviour
 
     private void RefreshSolutionVisuals()
     {
-        float totalVolume = 0f;
-        SubstanceData dominantSubstance = null;
-        float maxVolume = -1f;
+        float totalLiquidVolume = 0f;
+        SubstanceData dominantLiquid = null;
+        float maxLiquidVolume = -1f;
+
         foreach (var kvp in solutionVolumes)
         {
-            if (kvp.Key == null || kvp.Value <= 0f)
+            SubstanceData sub = kvp.Key;
+            float vol = kvp.Value;
+
+            if (sub == null || vol <= 0f || sub.isGas)
                 continue;
-            totalVolume += kvp.Value;
-            if (kvp.Value > maxVolume)
+
+            totalLiquidVolume += vol;
+
+            if (!sub.isSolid && vol > maxLiquidVolume)
             {
-                maxVolume = kvp.Value;
-                dominantSubstance = kvp.Key;
+                maxLiquidVolume = vol;
+                dominantLiquid = sub;
             }
         }
-        float levelRatio = Mathf.Clamp01(totalVolume / Mathf.Max(1f, maxCapacityMl));
+
+        float levelRatio = Mathf.Clamp01(totalLiquidVolume / Mathf.Max(1f, maxCapacityMl));
         SetLiquidLevels(levelRatio, levelRatio);
-        if (dominantSubstance != null)
+
+        if (dominantLiquid != null)
         {
-            SetLiquidColor(dominantSubstance, colorTransitionDuration);
+            SetLiquidColor(dominantLiquid, colorTransitionDuration);
         }
     }
 }
