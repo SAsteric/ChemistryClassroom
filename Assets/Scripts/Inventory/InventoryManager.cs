@@ -105,11 +105,13 @@ public class InventoryManager : MonoBehaviour
 
     public void EquipItem(int slotIndex)
     {
-        if (inventory[slotIndex] == null) 
+        if (slotIndex < 0 || slotIndex >= inventory.Length) return;
+        if (inventory[slotIndex] == null)
         {
-            playerHand.gameObject.SetActive(false);
+            // Ô trống phải cất vật phẩm đang cầm, không chỉ ẩn cánh tay.
+            UnequipCurrent();
             Debug.Log("Hiện không có item nào ở ô vật phẩm này!");
-            return; 
+            return;
         }
 
         if (currentEquippedItem == inventory[slotIndex])
@@ -150,18 +152,19 @@ public class InventoryManager : MonoBehaviour
         Debug.Log("Đã cầm vật phẩm trên tay");
     }
 
-    // Hàm cất đồ khi bấm lại phím số
+    // Cất đồ khi bấm lại phím số hoặc chọn ô trống.
     public void UnequipCurrent()
     {
+        if (playerHand != null) playerHand.gameObject.SetActive(false);
         if (currentEquippedItem != null)
         {
-            playerHand.gameObject.SetActive(false);
             currentEquippedItem.gameObject.SetActive(false);
             currentEquippedItem.transform.SetParent(this.transform);
-            currentEquippedItem = null;
-            currentEquippedIndex = -1;
-            if (itemNameText != null) itemNameText.text = "";
         }
+        // Luôn xóa trạng thái chọn, kể cả khi vật phẩm đã mất tham chiếu.
+        currentEquippedItem = null;
+        currentEquippedIndex = -1;
+        if (itemNameText != null) itemNameText.text = "";
     }
 
     public void DropCurrentItem()
