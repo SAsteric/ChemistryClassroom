@@ -18,9 +18,7 @@ TagManager:
   - GasBottle
   - SampleGasBottle
   - SampleDish
-  - PowderBottle
-  - SolidBottle
-  - LitmusPaper
+  - Spoon
   layers:
   - Default
   - TransparentFX
