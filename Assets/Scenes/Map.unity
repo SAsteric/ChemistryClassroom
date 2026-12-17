@@ -1864,6 +1864,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 914930446}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -3941,6 +3945,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1220497160}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -4416,6 +4424,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 956678791}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -5259,6 +5271,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1610844364}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -7632,6 +7648,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1529139719}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -8235,6 +8255,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2111559135}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Amoni clorua (NH4Cl)
@@ -8343,6 +8367,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1880638744}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -12145,6 +12173,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 121841130}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -12470,6 +12502,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 741329291}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -12731,6 +12767,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 603794767}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -13189,6 +13229,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1695244569}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "B\u1EA1c nitrat (AgNO3)"
@@ -16137,6 +16181,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 223307037}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -16359,6 +16407,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1576076070}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Magie oxit (MgO)
@@ -16433,6 +16485,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1117742094}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -17288,6 +17344,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1683972173}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -17444,6 +17504,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1930140001}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -18381,6 +18445,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1735352719}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -18455,6 +18523,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1412969350}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Bari clorua (BaCl2)
@@ -18956,6 +19028,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1300759900}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -20159,6 +20235,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 799153482}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Phenolphtalein (C20H14O4)
@@ -20401,6 +20481,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1918494263}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Kali nitrat (KNO3)
@@ -23484,6 +23568,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1310697756}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -23679,6 +23767,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2051275807}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -23933,6 +24025,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 783561103}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Magie oxit (MgO)
@@ -25034,6 +25130,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9599689}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -25463,6 +25563,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 30139301}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -25638,6 +25742,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1019201067}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Magie oxit (MgO)
@@ -25712,6 +25820,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 790637418}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri cacbonat (Na2CO3)
@@ -31383,6 +31495,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 320130469}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Axit citric (C6H8O7)
@@ -32988,6 +33104,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 992398779}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -33937,6 +34057,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 963530036}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -34278,6 +34402,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1647489085}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -34932,6 +35060,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1167313367}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri cacbonat (Na2CO3)
@@ -39755,6 +39887,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2095776661}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -42649,6 +42785,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1782097438}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -42893,6 +43033,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 238656313}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -43921,6 +44065,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1466831827}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -44534,6 +44682,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 205781874}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "B\u1EA1c nitrat (AgNO3)"
@@ -47587,6 +47739,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1940044707}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri clorua (NaCl)
@@ -49391,6 +49547,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 913177005}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Silic \u0111ioxit (SiO2)"
@@ -50199,6 +50359,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 10191226}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111roxit (NaOH)"
@@ -50351,6 +50515,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2057608894}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Kali pemanganat (KMnO4)
@@ -50850,6 +51018,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1948707942}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi oxit (CaO)
@@ -51854,6 +52026,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1409066648}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi oxit (CaO)
@@ -52457,6 +52633,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1463437150}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi oxit (CaO)
@@ -53450,6 +53630,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 56411271}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Bari clorua (BaCl2)
@@ -55246,6 +55430,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 147909334}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: LitmusPaper
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Qu\u1EF3 t\xEDm"
@@ -55609,6 +55797,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 732028809}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Metyl da cam (C14H14N3NaO3S)
@@ -55683,6 +55875,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 343295082}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -59190,6 +59386,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 492708278}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri clorua (NaCl)
@@ -59645,6 +59845,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 790335762}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Kali nitrat (KNO3)
@@ -59746,6 +59950,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1686188138}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -62316,6 +62524,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 324062830}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Axit citric (C6H8O7)
@@ -67647,6 +67859,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1459365268}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Metyl da cam (C14H14N3NaO3S)
@@ -69008,6 +69224,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1122887138}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -69086,6 +69306,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 328023522}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -69242,6 +69466,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 157664574}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -70438,6 +70666,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 375369998}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -72407,6 +72639,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 107136072}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111rocacbonat (NaHCO3)"
@@ -72481,6 +72717,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1421137711}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi cacbonat (CaCO3)
@@ -72987,6 +73227,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 595835928}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Natri hi\u0111rocacbonat (NaHCO3)"
@@ -74403,6 +74647,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 973783298}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Silic \u0111ioxit (SiO2)"
@@ -75138,6 +75386,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1469357852}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Silic \u0111ioxit (SiO2)"
@@ -75879,6 +76131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1585484604}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "\u0110\u1ED3ng (II) oxit (CuO)"
@@ -75953,6 +76209,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1727488181}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Kali hi\u0111roxit (KOH)"
@@ -77340,6 +77600,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 909026101}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Phenolphtalein (C20H14O4)
@@ -77797,6 +78061,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 235701021}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Axit citric (C6H8O7)
@@ -80440,6 +80708,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1255126761}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: LitmusPaper
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Qu\u1EF3 t\xEDm"
@@ -81953,6 +82225,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1134032624}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Mangan \u0111ioxit (MnO2)"
@@ -82083,6 +82359,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2071247177}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -82887,6 +83167,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1402441942}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Mangan \u0111ioxit (MnO2)"
@@ -85771,6 +86055,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 498422256}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Canxi hi\u0111roxit (Ca(OH)2)"
@@ -87032,6 +87320,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1822823520}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -87773,6 +88065,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1178593812}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -88573,6 +88869,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1469649297}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Natri sunfat (Na2SO4)
@@ -88956,6 +89256,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419701071}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -89663,6 +89967,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 588996926}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 602198264814186078, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: metalPowder
       value: 1
@@ -90753,6 +91061,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 552661510}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Canxi cacbonat (CaCO3)
@@ -94305,6 +94617,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 633600233}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Magie hi\u0111roxit (Mg(OH)2)"
@@ -96609,6 +96925,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 247740700}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Metyl da cam (C14H14N3NaO3S)
@@ -96941,6 +97261,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 18421259}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: Phenolphtalein (C20H14O4)
@@ -100233,6 +100557,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 899483530}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt(III) clorua (FeCl3)"
@@ -100704,6 +101032,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 889566861}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -100868,6 +101200,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1950183025}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Mangan \u0111ioxit (MnO2)"
@@ -101027,6 +101363,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 100310204}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: PowderBottle
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "S\u1EAFt (III) oxit (Fe2O3)"
@@ -101728,7 +102068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5064329997757992573, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_TagString
-      value: Bottle
+      value: SolidBottle
       objectReference: {fileID: 0}
     - target: {fileID: 5549505534635807943, guid: ab192975bfa7990459ffd6d6d5a7ed4c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -102126,6 +102466,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 327355953}
     m_Modifications:
+    - target: {fileID: 5996543563942876553, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
+      propertyPath: m_TagString
+      value: LitmusPaper
+      objectReference: {fileID: 0}
     - target: {fileID: 4247330125995462037, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
       propertyPath: itemName
       value: "Qu\u1EF3 t\xEDm"
