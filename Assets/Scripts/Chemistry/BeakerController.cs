@@ -15,6 +15,8 @@ public class BeakerController : MonoBehaviour
     [Header("Hiển thị & Visuals")]
     [SerializeField] private Renderer liquidRenderer;
     [SerializeField] private Transform liquidTransform;
+    [SerializeField] private Renderer solidRenderer;
+    [SerializeField] private Transform solidTransform;
     [SerializeField] private Transform vfxSpawnPoint;
 
     [Header("Cấu hình nghiêng đổ nước")]
@@ -331,38 +333,99 @@ public class BeakerController : MonoBehaviour
 
     private void UpdateVisuals()
     {
-        if (liquidTransform != null)
+        float totalLiquidVolume = 0f;
+        Color liquidBlendedColor = Color.clear;
+        float totalColoredLiquidVolume = 0f;
+
+        float totalSolidVolume = 0f;
+        Color solidBlendedColor = Color.clear;
+        float totalColoredSolidVolume = 0f;
+
+        foreach (var kvp in substanceVolumes)
         {
-            float fillRatio = currentVolumeMl / maxCapacityMl;
-            liquidTransform.gameObject.SetActive(fillRatio > 0f);
-            Vector3 scale = liquidTransform.localScale;
-            scale.y = fillRatio;
-            liquidTransform.localScale = scale;
-        }
-        if (liquidRenderer != null && substanceVolumes.Count > 0)
-        {
-            Color blendedColor = Color.clear;
-            float totalColoredVolume = 0f;
-            foreach (var kvp in substanceVolumes)
+            SubstanceData substance = kvp.Key;
+            float volume = kvp.Value;
+
+            if (substance == null || volume <= 0f || substance.isGas)
+                continue;
+
+            if (substance.isSolid)
             {
-                SubstanceData substance = kvp.Key;
-                float volume = kvp.Value;
+                totalSolidVolume += volume;
                 if (!substance.isColorless)
                 {
-                    blendedColor += substance.color * volume;
-                    totalColoredVolume += volume;
+                    solidBlendedColor += substance.color * volume;
+                    totalColoredSolidVolume += volume;
                 }
-            }
-            if (totalColoredVolume == 0f)
-            {
-                blendedColor = new Color(0.9f, 0.95f, 1f, 0.3f);
             }
             else
             {
-                blendedColor /= totalColoredVolume;
-                blendedColor.a = 0.85f;
+                totalLiquidVolume += volume;
+                if (!substance.isColorless)
+                {
+                    liquidBlendedColor += substance.color * volume;
+                    totalColoredLiquidVolume += volume;
+                }
             }
-            liquidRenderer.material.color = blendedColor;
+        }
+
+        if (liquidTransform != null)
+        {
+            float liquidFillRatio = Mathf.Clamp01(totalLiquidVolume / Mathf.Max(1f, maxCapacityMl));
+            liquidTransform.gameObject.SetActive(liquidFillRatio > 0f);
+            Vector3 scale = liquidTransform.localScale;
+            scale.y = liquidFillRatio;
+            liquidTransform.localScale = scale;
+        }
+
+        if (liquidRenderer != null && totalLiquidVolume > 0f)
+        {
+            if (totalColoredLiquidVolume == 0f)
+            {
+                liquidBlendedColor = new Color(0.9f, 0.95f, 1f, 0.3f);
+            }
+            else
+            {
+                liquidBlendedColor /= totalColoredLiquidVolume;
+                liquidBlendedColor.a = 0.85f;
+            }
+            ApplyColor(liquidRenderer, liquidBlendedColor);
+        }
+
+        if (solidTransform != null)
+        {
+            float solidFillRatio = Mathf.Clamp01(totalSolidVolume / Mathf.Max(1f, maxCapacityMl));
+            solidTransform.gameObject.SetActive(solidFillRatio > 0f);
+            Vector3 solidScale = solidTransform.localScale;
+            solidScale.y = solidFillRatio;
+            solidTransform.localScale = solidScale;
+        }
+
+        if (solidRenderer != null && totalSolidVolume > 0f)
+        {
+            if (totalColoredSolidVolume == 0f)
+            {
+                solidBlendedColor = Color.white;
+            }
+            else
+            {
+                solidBlendedColor /= totalColoredSolidVolume;
+            }
+            solidBlendedColor.a = 1f;
+            ApplyColor(solidRenderer, solidBlendedColor);
+        }
+    }
+
+    private void ApplyColor(Renderer targetRenderer, Color color)
+    {
+        Material mat = targetRenderer.material;
+        if (mat.HasProperty("_BaseColor"))
+        {
+            mat.SetColor("_BaseColor", color);
+        }
+        if (mat.HasProperty("_Color"))
+        {
+            mat.color = color;
         }
     }
     private float CalculateMassFromMoles(SubstanceData substance, float moles)

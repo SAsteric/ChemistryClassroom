@@ -78,6 +78,10 @@ public class InventoryManager : MonoBehaviour
     {
         EquipItem(2);
     }
+    public GameObject GetEquippedGameObject()
+    {
+        return currentEquippedItem != null ? currentEquippedItem.gameObject : null;
+    }
     public void AddItem(PickupItem item)
     {
         for (int i = 0; i < inventory.Length; i++)

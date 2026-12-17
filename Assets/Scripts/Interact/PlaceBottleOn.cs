@@ -50,11 +50,18 @@ public class PlaceBottleOn : MonoBehaviour
         }
     }
     /// <summary>
-    /// Nhan nut de dat bottle len place rack
+    /// Nhấn nút để đặt bottle lên place rack nếu vật phẩm đang cầm có tag Bottle hoặc GasBottle
     /// </summary>
     public void PlaceBottle()
     {
         if (inventory == null || inventory.currentEquippedIndex == -1) return;
+
+        GameObject equippedObj = inventory.GetEquippedGameObject();
+        if (equippedObj == null || (!equippedObj.CompareTag("Bottle") && !equippedObj.CompareTag("GasBottle")))
+        {
+            Debug.Log("Chỉ có thể đặt vật phẩm có tag Bottle hoặc GasBottle lên display rack!");
+            return;
+        }
 
         for (int i = 0; i < ListPos.Length; i++)
         {
@@ -65,7 +72,12 @@ public class PlaceBottleOn : MonoBehaviour
                 Debug.Log("Đã đặt bottle lên display rack");
                 break;
             }
-        } 
+        }
+    }
+    private bool HasAllowedBottleTag(GameObject target)
+    {
+        if (target == null) return false;
+        return target.CompareTag("Bottle") || target.CompareTag("GasBottle");
     }
     /// <summary>
     /// Kiểm tra toàn bộ 8 vị trí, nếu vị trí nào không còn chai thì mở khóa (isHoldItem = false)
