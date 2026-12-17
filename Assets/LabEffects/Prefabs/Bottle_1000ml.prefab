@@ -339,6 +339,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 3682e3b003dc72d4e9279a4fdd0332a7, type: 2}
+  - {fileID: 2100000, guid: 565011fcbed4cb44598ec8885f5a8c8d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -398,3 +399,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottleLiquidLevel
   millilitres: 1000
+  bottle: {fileID: 7979066136420323519}
+  aqueousSolution: 0
+  litmusPaper: {fileID: 11400000, guid: f959e073c5a24fb28c71cc8c42dd3acc, type: 2}

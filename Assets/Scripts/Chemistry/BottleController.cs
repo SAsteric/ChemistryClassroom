@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Hiển thị dung dịch có trong bình chứa.</summary>
+/// <summary>Quản lý lượng hóa chất và hiển thị chất trong chai.</summary>
 public class BottleController : MonoBehaviour
 {
     [Header("Cấu hình Hóa chất")]
@@ -125,11 +125,20 @@ public class BottleController : MonoBehaviour
         UpdateVisuals();
     }
 
+    public float FillFraction => maxCapacityMl > 0f ? Mathf.Clamp01(currentVolumeMl / maxCapacityMl) : 0f;
+
     public void UpdateVisuals()
     {
+        if (liquidTransform && liquidTransform.TryGetComponent(out BottleLiquidLevel contents)
+            && contents.Source == this)
+        {
+            contents.Refresh();
+            return;
+        }
+
         if (liquidTransform != null)
         {
-            float fillBottle = maxCapacityMl > 0f ? currentVolumeMl / maxCapacityMl : 0f;
+            float fillBottle = FillFraction;
             liquidTransform.gameObject.SetActive(fillBottle > 0f);
 
             Vector3 scale = liquidTransform.localScale;
