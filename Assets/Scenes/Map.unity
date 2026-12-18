@@ -24125,15 +24125,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 543008753}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e46ef3a1a35f8ec4296f6737cbd3534a, type: 3}
+  m_Script: {fileID: 11500000, guid: eebc53d9abf5af442b3456f09189e542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   substanceData: {fileID: 0}
   currentVolumeMl: 0
   liquidRenderer: {fileID: 0}
   liquidTransform: {fileID: 0}
-  <ProducedReaction>k__BackingField: {fileID: 0}
-  <ProducedConditions>k__BackingField: 0
+  gasBottleSpot: {fileID: 0}
+  sampleDishSpot: {fileID: 0}
+  snapDuration: 0.35
 --- !u!1 &544403644 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9000000000000000030, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
@@ -57041,6 +57042,7 @@ MonoBehaviour:
   HeatPos: {x: -5.997, y: 1.369, z: 11.725}
   MatPos1: {x: -3.59997, y: 1.18093, z: 10.3154}
   MatPos2: {x: -5.7426, y: 1.18043, z: 12.2}
+  equipmentClickDistance: 3
 --- !u!1001 &1118163392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106601,7 +106603,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3745312564605761646}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e46ef3a1a35f8ec4296f6737cbd3534a, type: 3}
+  m_Script: {fileID: 11500000, guid: eebc53d9abf5af442b3456f09189e542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SampleReceive
   substanceData: {fileID: 0}
