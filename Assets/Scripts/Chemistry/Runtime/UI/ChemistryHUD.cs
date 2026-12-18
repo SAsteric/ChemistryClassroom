@@ -16,24 +16,13 @@ using UnityEditor;
 
 /// The gameplay HUD for the chemistry game - PC AND touch.
 /// ----------------------------------------------------------------------------
-/// FILE MAP - one class, split into partial files (same ChemistryHUD class,
-/// same serialized fields; ChemistryHUD.cs keeps the name Unity serializes,
-/// so nothing in any scene or prefab needs re-wiring):
-///   THIS FILE (ChemistryHUD.cs): inspector settings, UI references, team
-///                             links, runtime state, lifecycle, reading
-///                             the team's state
-///   ChemistryHUD.Updates.cs : per-frame updates - slots, card, indicator,
-///                             drop button, side arrows, toasts
-///   ChemistryHUD.Input.cs   : the one input route for PC + mobile (Event-
-///                             System repair, world taps, ml typing)
-///   ChemistryHUD.TablePanel.cs : extract/dispense UI - bottle selection,
-///                             pickup popup, SUCK / BƠM amounts
-///   ChemistryHUD.Outline.cs : selection + hover outlines (shell + brackets)
-///   ChemistryHUD.Actions.cs : equip / drop / onClick re-wiring / sounds
-///   ChemistryHUD.Build.cs   : BuildUiNow + the core Build* methods
-///   ChemistryHUD.Widgets.cs : condition panel / side arrows / table panel
-///                             / popup builders + small helpers
-///   ChemistryHUD.Sprites.cs : custom sprite loading + generated art
+/// FILE MAP - one class, split into five responsibility-based files.
+/// ChemistryHUD.cs: settings, state and main lifecycle (Unity script GUID).
+/// ChemistryHUD.Build.cs: all UI layout, widgets, fonts and sprite helpers.
+/// ChemistryHUD.Input.cs: input, inventory actions and table selection.
+/// ChemistryHUD.Lifecycle.cs: equipment, gas, sink and navigation controls.
+/// ChemistryHUD.Updates.cs: HUD refresh, reaction toast and outlines.
+/// PauseMenu.cs: independent modal pause menu and gameplay input guard.
 ///
 /// QUICK ANSWERS:
 ///   How do I add it to a scene?     "Chemistry > HUD > Add HUD To Current Scene"
@@ -394,6 +383,7 @@ private void Start()
 
     private void Update()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (canvas == null) return;
 
         if (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight)

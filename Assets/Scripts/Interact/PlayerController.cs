@@ -158,6 +158,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
 
         if (!isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
@@ -168,6 +169,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
         {
             Vector2 moveInput = input.Player.Move.ReadValue<Vector2>();
@@ -209,13 +211,14 @@ public class PlayerController : MonoBehaviour
 
         transform.Rotate(Vector3.up * mouseX);
     }
-    private void OnPressCtl(InputAction.CallbackContext context) { PlayerCrouch(); }
+    private void OnPressCtl(InputAction.CallbackContext context) { if (!PauseMenu.BlocksGameplayInput) PlayerCrouch(); }
     private void OnPressShift(InputAction.CallbackContext context)
     {
         SetSpeed(context.ReadValueAsButton());
     }
     private void OnInteract(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (exitingInteraction) return;
         if (!isOnTable && !isUsingSink && !onEquipment)
         {
@@ -252,9 +255,11 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
-    // Giữ nguyên chữ ký: HUD.Navigation gọi chính hàm này qua reflection.
+    // Escape now opens PauseMenu. The HUD X uses the public ExitInteraction API.
     private void OnExitTable(InputAction.CallbackContext context)
     {
+        // Keep Escape as the legacy exit action only when no pause menu is available.
+        if (PauseMenu.IsAvailable) return;
         ExitInteraction();
     }
 
@@ -268,6 +273,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnSwitchSideLeft(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!isOnTable || isUsingSink || exitingInteraction) return;
         // Máy -> bàn 2, bàn 2 -> bàn 1, bàn 1 -> kệ.
         if (onEquipment)
@@ -279,6 +285,7 @@ public class PlayerController : MonoBehaviour
     }
     private void OnSwitchSideRight(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!isOnTable || isUsingSink || exitingInteraction) return;
         if (onCam1)
             SwitchToCamTable2();

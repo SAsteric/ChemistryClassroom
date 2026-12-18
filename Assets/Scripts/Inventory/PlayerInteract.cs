@@ -36,6 +36,7 @@ public class PlayerInteract : MonoBehaviour
     private void OnDestroy() { input?.Dispose(); }
     private void OnAttackPerformed(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (player == null) player = FindAnyObjectByType<PlayerController>();
         if (player != null && player.isOnTable) return;
         Vector2 point = new Vector2(Screen.width*.5f, Screen.height*.5f);
@@ -72,6 +73,7 @@ public class PlayerInteract : MonoBehaviour
     // button must not block its own click by running PointerOverAction again.
     public void PickItem()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!ResolvePickupCamera()) return;
         PickAlong(cam.ViewportPointToRay(new Vector3(.5f,.5f,0f)));
     }

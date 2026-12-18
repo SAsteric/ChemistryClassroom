@@ -154,10 +154,12 @@ public class SelectBottle : MonoBehaviour
     }
     private void OnSelectBottle(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (player != null && player.isOnTable && !player.isUsingSink && !player.onEquipment) SelectInfront();
     }
     private void OnGetBottle(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (player != null && player.isOnTable && bottleController != null) PickUp();
     }
     private bool ReadAmount(float fallback, out float amount)
