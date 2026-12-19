@@ -99,8 +99,7 @@ public class PlayerController : MonoBehaviour
             rb.freezeRotation = true;
         }
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        SetStandingCursor();
 
         if (cam == null)
         {
@@ -115,6 +114,14 @@ public class PlayerController : MonoBehaviour
 
         if (blockDisplay != null) blockDisplay.SetActive(true);
     }
+    // Android must leave the screen pointer free for its on-screen UI.
+    // The desktop continues to use normal locked first-person mouse-look.
+    private static void SetStandingCursor()
+    {
+        Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
     private void Start()
     {
         if (inventory == null)
@@ -158,6 +165,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         Vector2 lookInput = input.Player.Look.ReadValue<Vector2>();
 
         if (!isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
@@ -168,6 +176,14 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (PauseMenu.BlocksGameplayInput)
+        {
+            // Tab frees the mouse without pausing physics. Don't keep the
+            // player's previous walking velocity while clicking the shortcut.
+            if (!PauseMenu.IsPaused && !isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
+                PlayerMove(Vector2.zero);
+            return;
+        }
         if (!isOnTable && !isUsingSink && !onEquipment && !exitingInteraction)
         {
             Vector2 moveInput = input.Player.Move.ReadValue<Vector2>();
@@ -209,13 +225,14 @@ public class PlayerController : MonoBehaviour
 
         transform.Rotate(Vector3.up * mouseX);
     }
-    private void OnPressCtl(InputAction.CallbackContext context) { PlayerCrouch(); }
+    private void OnPressCtl(InputAction.CallbackContext context) { if (!PauseMenu.BlocksGameplayInput) PlayerCrouch(); }
     private void OnPressShift(InputAction.CallbackContext context)
     {
         SetSpeed(context.ReadValueAsButton());
     }
     private void OnInteract(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (exitingInteraction) return;
         if (!isOnTable && !isUsingSink && !onEquipment)
         {
@@ -252,9 +269,11 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
-    // Giữ nguyên chữ ký: HUD.Navigation gọi chính hàm này qua reflection.
+    // Escape now opens PauseMenu. The HUD X uses the public ExitInteraction API.
     private void OnExitTable(InputAction.CallbackContext context)
     {
+        // Keep Escape as the legacy exit action only when no pause menu is available.
+        if (PauseMenu.IsAvailable) return;
         ExitInteraction();
     }
 
@@ -268,6 +287,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnSwitchSideLeft(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!isOnTable || isUsingSink || exitingInteraction) return;
         // Máy -> bàn 2, bàn 2 -> bàn 1, bàn 1 -> kệ.
         if (onEquipment)
@@ -279,6 +299,7 @@ public class PlayerController : MonoBehaviour
     }
     private void OnSwitchSideRight(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!isOnTable || isUsingSink || exitingInteraction) return;
         if (onCam1)
             SwitchToCamTable2();
@@ -450,8 +471,7 @@ public class PlayerController : MonoBehaviour
                 if (rb != null && rb.isKinematic) rb.isKinematic = false;
                 Debug.LogWarning("[PlayerController] Không có vị trí đứng đã lưu.", this);
             }
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            SetStandingCursor();
             exitingInteraction = false;
             Debug.Log("Đã rời bàn pha chế!");
         }

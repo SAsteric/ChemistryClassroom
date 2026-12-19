@@ -64,6 +64,7 @@ public class BeakerPosOnTable : MonoBehaviour
     }
     private void Update()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (ActiveSelection == this && (player == null || !player.onEquipment))
         {
             // PlayerController has already restored the beaker on exit.
@@ -103,6 +104,7 @@ public class BeakerPosOnTable : MonoBehaviour
     }
     private void OnTouch(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!CanSelect() || cam == null) return;
         // Only pointer actions have a meaningful screen position here.
         if (context.control != null && !(context.control.device is Pointer)) return;

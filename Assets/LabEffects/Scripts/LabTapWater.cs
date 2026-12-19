@@ -50,6 +50,7 @@ public sealed class LabTapWater : MonoBehaviour
 
     private void Update()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         // Giữ đường tương tác cũ dưới dạng tùy chọn; không cho ngắt chu trình rửa.
         var mouse = Mouse.current;
         if (allowManualHandle && !IsWashing && handleTarget != null && mouse != null &&

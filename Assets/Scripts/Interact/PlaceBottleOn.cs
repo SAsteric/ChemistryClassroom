@@ -43,6 +43,7 @@ public class PlaceBottleOn : MonoBehaviour
     }
     private void OnPlaceBottle(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (player.isOnTable && player.isOnDisplayRackSide)
         {
             ResetSlot(); // Cập nhật lại trạng thái các ô trống trước khi đặt

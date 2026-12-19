@@ -135,6 +135,7 @@ public sealed class MissionBoard : MonoBehaviour
     }
     private void Update()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if(generatedCanvas==null)return;
         Camera cam=playerCamera!=null?playerCamera:Camera.main;
         generatedCanvas.worldCamera=cam;
