@@ -59,17 +59,65 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        musicVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
-        sfxVolume = PlayerPrefs.GetFloat("SFXVolume", 1f);
+        ReadStoredVolumes();
+        RefreshVolumeControls();
+    }
+
+    private static void ReadStoredVolumes()
+    {
+        musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f));
+        sfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat("SFXVolume", 1f));
         MusicIsEnable = PlayerPrefs.GetInt("MusicEnable", 1) == 1;
         SFXIsEnable = PlayerPrefs.GetInt("SFXEnable", 1) == 1;
-        if (Music != null) Music.value = musicVolume;
-        if (SFX != null) SFX.value = sfxVolume;
+    }
+
+    private void RefreshVolumeControls()
+    {
+        // The original title screen sliders still use normalized 0-1 values.
+        // Don't invoke their preview callbacks while syncing saved preferences.
+        if (Music != null) Music.SetValueWithoutNotify(musicVolume);
+        if (SFX != null) SFX.SetValueWithoutNotify(sfxVolume);
         tempMusicVol = musicVolume;
         tempSfxVol = sfxVolume;
         tempMusicEnable = MusicIsEnable;
         tempSfxEnable = SFXIsEnable;
         ApplyVolumeToSources();
+    }
+
+    // Runtime pause settings share the title menu's PlayerPrefs keys. All
+    // methods are safe even if the scene's audio sources/clips are not wired.
+    public static float GetMusicVolume()
+    {
+        return PlayerPrefs.GetInt("MusicEnable", 1) == 1
+            ? Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f)) : 0f;
+    }
+
+    public static float GetSfxVolume()
+    {
+        return PlayerPrefs.GetInt("SFXEnable", 1) == 1
+            ? Mathf.Clamp01(PlayerPrefs.GetFloat("SFXVolume", 1f)) : 0f;
+    }
+
+    public static void SetMusicVolume(float volume)
+    {
+        SetStoredVolume("MusicVolume", "MusicEnable", volume);
+    }
+
+    public static void SetSfxVolume(float volume)
+    {
+        SetStoredVolume("SFXVolume", "SFXEnable", volume);
+    }
+
+    private static void SetStoredVolume(string volumeKey, string enabledKey, float volume)
+    {
+        PlayerPrefs.SetFloat(volumeKey, Mathf.Clamp01(volume));
+        // Zero volume is silent without disabling playback: a lab loop can
+        // start at zero and become audible when the player raises the volume.
+        // Moving the slider also clears any legacy title-menu mute toggle.
+        PlayerPrefs.SetInt(enabledKey, 1);
+        ReadStoredVolumes();
+        foreach (AudioManager manager in FindObjectsByType<AudioManager>(FindObjectsInactive.Include))
+            if (manager != null) manager.RefreshVolumeControls();
     }
     public void OnSliderChanged()
     {

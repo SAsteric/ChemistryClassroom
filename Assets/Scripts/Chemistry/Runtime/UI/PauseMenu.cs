@@ -40,6 +40,9 @@ public sealed class PauseMenu : MonoBehaviour
     private GameObject overlay, mainPage, settingsPage, confirmPage;
     private Button resumeButton, settingsBackButton, confirmBackButton;
     private Text confirmTitle, confirmText, confirmButtonText;
+    private Slider musicSlider, sfxSlider;
+    private Text musicPercent, sfxPercent;
+    private bool volumeSettingsDirty;
     private Font font;
     private int lastWidth, lastHeight;
     private Rect lastSafeArea;
@@ -171,6 +174,7 @@ public sealed class PauseMenu : MonoBehaviour
     private void ReleasePause(bool restoreCursor)
     {
         if (!paused) return;
+        SaveVolumeSettings();
         paused = false;
         blockedThroughFrame = Time.frameCount + 1;
         Time.timeScale = previousTimeScale;
@@ -232,6 +236,12 @@ public sealed class PauseMenu : MonoBehaviour
 
     private void ShowPage(Page page)
     {
+        if (currentPage == Page.Settings && page != Page.Settings)
+            SaveVolumeSettings();
+
+        if (page == Page.Settings)
+            RefreshVolumeSliders();
+
         currentPage = page;
         mainPage.SetActive(page == Page.Main);
         settingsPage.SetActive(page == Page.Settings);
@@ -244,8 +254,8 @@ public sealed class PauseMenu : MonoBehaviour
                 : "Leave the lab and close the game?";
             confirmButtonText.text = title ? "Return to title" : "Quit to desktop";
         }
-        Button focus = page == Page.Main ? resumeButton :
-            page == Page.Settings ? settingsBackButton : confirmBackButton;
+        Selectable focus = page == Page.Main ? (Selectable)resumeButton :
+            page == Page.Settings ? (Selectable)musicSlider : confirmBackButton;
         if (EventSystem.current != null && focus != null)
             EventSystem.current.SetSelectedGameObject(focus.gameObject);
     }
@@ -296,8 +306,15 @@ public sealed class PauseMenu : MonoBehaviour
 
         settingsPage = Stretch(card, "SettingsPage").gameObject;
         Label(settingsPage.transform, "SETTINGS", 35, Color.white, new Vector2(0, 178), new Vector2(390, 54));
-        Label(settingsPage.transform, "Settings are coming soon.", 22, Muted, new Vector2(0, 33), new Vector2(350, 100));
-        settingsBackButton = MenuButton(settingsPage.transform, "Back", -132, Neutral, Color.white, () => ShowPage(Page.Main));
+        musicSlider = VolumeSlider(settingsPage.transform, "Music", 76, out musicPercent);
+        sfxSlider = VolumeSlider(settingsPage.transform, "Sound effects", -27, out sfxPercent);
+        musicSlider.onValueChanged.AddListener(value => SetVolume(value, musicPercent, true));
+        sfxSlider.onValueChanged.AddListener(value => SetVolume(value, sfxPercent, false));
+
+        settingsBackButton = MenuButton(settingsPage.transform, "Back", -151, Neutral, Color.white, () => ShowPage(Page.Main));
+        SetVerticalNavigation(musicSlider, settingsBackButton, sfxSlider);
+        SetVerticalNavigation(sfxSlider, musicSlider, settingsBackButton);
+        SetVerticalNavigation(settingsBackButton, sfxSlider, musicSlider);
 
         confirmPage = Stretch(card, "ConfirmPage").gameObject;
         confirmTitle = Label(confirmPage.transform, "", 31, Color.white, new Vector2(0, 178), new Vector2(390, 54));
@@ -314,6 +331,99 @@ public sealed class PauseMenu : MonoBehaviour
         pauseShortcut.pivot = Vector2.one;
 
         overlay.SetActive(false);
+    }
+
+    private void RefreshVolumeSliders()
+    {
+        // Display the stored, effective volume without invoking change callbacks.
+        float music = Mathf.RoundToInt(AudioManager.GetMusicVolume() * 100f);
+        float sfx = Mathf.RoundToInt(AudioManager.GetSfxVolume() * 100f);
+        musicSlider.SetValueWithoutNotify(music);
+        sfxSlider.SetValueWithoutNotify(sfx);
+        musicPercent.text = Mathf.RoundToInt(music) + "%";
+        sfxPercent.text = Mathf.RoundToInt(sfx) + "%";
+    }
+
+    private void SetVolume(float value, Text percentage, bool isMusic)
+    {
+        percentage.text = Mathf.RoundToInt(value) + "%";
+        if (isMusic) AudioManager.SetMusicVolume(value / 100f);
+        else AudioManager.SetSfxVolume(value / 100f);
+        volumeSettingsDirty = true;
+    }
+
+    private void SaveVolumeSettings()
+    {
+        if (!volumeSettingsDirty) return;
+        PlayerPrefs.Save();
+        volumeSettingsDirty = false;
+    }
+
+    private Slider VolumeSlider(Transform parent, string title, float y, out Text percentage)
+    {
+        Text label = Label(parent, title, 20, Color.white, new Vector2(-41, y + 34), new Vector2(260, 30));
+        label.alignment = TextAnchor.MiddleLeft;
+        percentage = Label(parent, "100%", 20, Accent, new Vector2(134, y), new Vector2(74, 36));
+        percentage.alignment = TextAnchor.MiddleRight;
+
+        // A full-height transparent hit area makes both dragging and touch easy.
+        RectTransform root = MakeRect(parent, title + "Slider", new Vector2(-41, y), new Vector2(260, 38));
+        Image hitArea = root.gameObject.AddComponent<Image>();
+        hitArea.color = Color.clear;
+        Slider slider = root.gameObject.AddComponent<Slider>();
+        slider.direction = Slider.Direction.LeftToRight;
+        slider.minValue = 0f;
+        slider.maxValue = 100f;
+        slider.wholeNumbers = true;
+
+        RectTransform track = MakeRect(root, "Track", Vector2.zero, new Vector2(260, 14));
+        Image trackImage = track.gameObject.AddComponent<Image>();
+        trackImage.sprite = ChemistryHUD.RoundedSprite(7);
+        trackImage.type = Image.Type.Sliced;
+        trackImage.color = Neutral;
+        trackImage.raycastTarget = false;
+
+        RectTransform fillArea = Stretch(track, "FillArea");
+        fillArea.offsetMin = new Vector2(11, 0);
+        fillArea.offsetMax = new Vector2(-11, 0);
+        RectTransform fill = Stretch(fillArea, "Fill");
+        Image fillImage = fill.gameObject.AddComponent<Image>();
+        fillImage.color = Accent;
+        fillImage.raycastTarget = false;
+
+        RectTransform handleArea = Stretch(root, "HandleArea");
+        handleArea.offsetMin = new Vector2(11, 0);
+        handleArea.offsetMax = new Vector2(-11, 0);
+        RectTransform handle = MakeRect(handleArea, "Handle", Vector2.zero, new Vector2(22, 26));
+        // Slider drives the handle's anchors; keep its vertical stretch inset.
+        handle.anchorMin = new Vector2(.5f, 0f);
+        handle.anchorMax = new Vector2(.5f, 1f);
+        handle.sizeDelta = new Vector2(22, -12);
+        Image handleImage = handle.gameObject.AddComponent<Image>();
+        handleImage.sprite = ChemistryHUD.RoundedSprite(11);
+        handleImage.type = Image.Type.Sliced;
+
+        slider.fillRect = fill;
+        slider.handleRect = handle;
+        slider.targetGraphic = handleImage;
+        ColorBlock colors = slider.colors;
+        colors.normalColor = Accent;
+        colors.highlightedColor = Color.Lerp(Accent, Color.white, .38f);
+        colors.selectedColor = Color.white;
+        colors.pressedColor = Color.Lerp(Accent, Color.black, .18f);
+        colors.fadeDuration = .08f;
+        slider.colors = colors;
+        slider.SetValueWithoutNotify(100f);
+        return slider;
+    }
+
+    private static void SetVerticalNavigation(Selectable control, Selectable up, Selectable down)
+    {
+        Navigation navigation = control.navigation;
+        navigation.mode = Navigation.Mode.Explicit;
+        navigation.selectOnUp = up;
+        navigation.selectOnDown = down;
+        control.navigation = navigation;
     }
 
     private void UpdateLayout()
