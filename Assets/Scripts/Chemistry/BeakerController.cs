@@ -42,6 +42,7 @@ public class BeakerController : MonoBehaviour
     public ReactionCondition LastProducedConditions{get;private set;}
     public ReactionData PreviousProducedReaction{get;private set;}
     public ReactionCondition PreviousProducedConditions{get;private set;}
+    private AudioManager audio;
     public void RecordProducedReaction(ReactionData reaction,ReactionCondition conditions)
     {
         if(reaction==null){ForgetReactionEvidence();return;}
@@ -50,7 +51,7 @@ public class BeakerController : MonoBehaviour
     }
     public void ForgetReactionEvidence(){LastProducedReaction=null;LastProducedConditions=ReactionCondition.None;PreviousProducedReaction=null;PreviousProducedConditions=ReactionCondition.None;}
     public bool isAtSinkArea;
-    private void Awake(){if(reactionDatabase==null)reactionDatabase=ReactionDatabase.Load();rb=GetComponent<Rigidbody>();UpdateVisuals();}
+    private void Awake(){if(reactionDatabase==null)reactionDatabase=ReactionDatabase.Load();rb=GetComponent<Rigidbody>();UpdateVisuals();audio = FindAnyObjectByType<AudioManager>(); }
     private void OnDisable(){if(reactionCoroutine!=null){StopCoroutine(reactionCoroutine);reactionCoroutine=null;}}
     public void SetPourAmount(float amountMl){defaultPourAmountMl=Mathf.Max(1f,amountMl);Debug.Log($"Đã chọn lượng rót: {defaultPourAmountMl} ml");}
     public void AddSubstance(SubstanceData newSubstance,float volumeMl=-1f)
@@ -67,7 +68,7 @@ public class BeakerController : MonoBehaviour
     public void PourHorizontalTilt()
     {
         if(!isAtSinkArea)return;if(!isCleaning){Debug.Log("Bạn chưa bật nước!");return;}
-        if(pourRoutine!=null)StopCoroutine(pourRoutine);pourRoutine=StartCoroutine(PourRoutine());ClearBeaker();
+        if(pourRoutine!=null)StopCoroutine(pourRoutine); audio.PourClip(); pourRoutine=StartCoroutine(PourRoutine());ClearBeaker();
     }
     private IEnumerator PourRoutine()
     {
@@ -116,6 +117,7 @@ public class BeakerController : MonoBehaviour
             if(exhausted)break;yield return null;
         }
         reactionCoroutine=null;Debug.Log("Phản ứng hoàn tất!");
+
     }
     private bool ApplyReactionSlice(ReactionData reaction,float scale)
     {

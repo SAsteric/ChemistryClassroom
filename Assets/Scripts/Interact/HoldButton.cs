@@ -12,6 +12,12 @@ public class HoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     private Func<bool> canHold;
     public bool IsHolding => isHolding;
 
+    private AudioManager audio;
+    private void Awake()
+    {
+        audio = FindAnyObjectByType<AudioManager>();
+    }
+
     // Cho phép HUD tạo nút ở runtime mà vẫn dùng chính HoldButton của team.
     public void Bind(UnityAction start, UnityAction end, Func<bool> guard = null)
     {
@@ -29,10 +35,11 @@ public class HoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         holdingPointer = eventData.pointerId;
         isHolding = true;
         onHoldStart?.Invoke();
+        audio.PlayReactionGas();
     }
     public void OnPointerUp(PointerEventData eventData)
     {
-        if (isHolding && eventData.pointerId == holdingPointer) CancelHold();
+        if (isHolding && eventData.pointerId == holdingPointer) { CancelHold();audio.StopGas(); }
     }
     public void CancelHold()
     {

@@ -274,7 +274,6 @@ public partial class ChemistryHUD : MonoBehaviour
             return;
         }
         ClearAmountField();
-        if (audio != null) PlaySound(audio.PlayLiqidSound, "suck");
     }
     private void ClearAmountField()
     {

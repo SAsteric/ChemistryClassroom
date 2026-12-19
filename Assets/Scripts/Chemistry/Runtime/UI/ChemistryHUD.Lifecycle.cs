@@ -152,7 +152,7 @@ public partial class ChemistryHUD : MonoBehaviour
 
     private void OnCollectSolidClicked() { CollectMachineProduct(false); }
 
-    private void OnCollectGasClicked() { CollectMachineProduct(true); }
+    private void OnCollectGasClicked() { CollectMachineProduct(true);}
 
     private void CollectMachineProduct(bool gas)
     {

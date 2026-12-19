@@ -19,13 +19,20 @@ public class PipetController : MonoBehaviour
     private bool visualScaleCaptured;
     private Material fallbackMaterial;
     public SubstanceData HeldSubstance => heldSubstance;
+    private AudioManager audio;
 
     private void Awake()
     {
         selected = FindAnyObjectByType<SelectBottle>();
         CaptureVisualScale();
+        audio = FindAnyObjectByType<AudioManager>();
     }
-    private void Start() { UpdateVisuals(); }
+    private void Start() 
+    {
+        if(audio == null)
+            audio = FindAnyObjectByType<AudioManager>();
+        UpdateVisuals(); 
+    }
     private static bool ValidAmount(float v) => v > 0f && !float.IsNaN(v) && !float.IsInfinity(v);
 
     // Preserve existing public UnityEvent / script APIs.
@@ -57,6 +64,7 @@ public class PipetController : MonoBehaviour
     public void DispenseToBeaker(BeakerController beaker, float amountToDispenseMl)
     {
         if (!TryDispenseToBeaker(beaker, amountToDispenseMl, out _, out string message)) Debug.LogWarning(message, this);
+        audio.PlayLiqidSound();
     }
     public bool TryDispenseToBeaker(BeakerController beaker, float amount, out float transferred, out string message)
     {

@@ -727,7 +727,10 @@ public class PlayerController : MonoBehaviour
         {
             Vector3 pos = new Vector3(-3.55f,1.197f,9.8615f);
             Vector3 rot = new Vector3(0, -90, -19.058f);
+            Vector3 pos2 = new Vector3(-3.6042f, 1.197f, 9.8628f);
+            Vector3 rot2 = new Vector3(0, 90, 25f);
             selected.SetPipetPos(pos, rot);
+            selected.SetSpoonPos(pos2, rot2);
         }
         else
         {

@@ -19,7 +19,6 @@ public class StirStick : MonoBehaviour
     private Vector3 initialPosition;
     private Quaternion initialRotation;
     private bool isStirring = false;
-
     private void Start()
     {
         condition = FindAnyObjectByType<ConditionController>();

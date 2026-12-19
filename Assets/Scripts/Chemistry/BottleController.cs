@@ -18,8 +18,18 @@ public class BottleController : MonoBehaviour
     [SerializeField] private float stepChunkMl = 0.1f;
     private bool isHoldingPour = false;
     private float accumulatedMl = 0f;
+    private AudioManager audio;
 
-    private void Start() { UpdateVisuals(); }
+    private void Awake()
+    {
+        audio = FindAnyObjectByType<AudioManager>();
+    }
+    private void Start() 
+    {
+        if(audio == null)
+            audio = FindAnyObjectByType<AudioManager>();
+        UpdateVisuals(); 
+    }
     private void Update()
     {
         if (!isHoldingPour) return;

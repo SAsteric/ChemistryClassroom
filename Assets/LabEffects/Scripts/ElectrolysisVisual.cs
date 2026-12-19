@@ -32,11 +32,12 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     private ReactionCondition lastProducedConditions;
     public IReadOnlyDictionary<SubstanceData,float> SolutionVolumes=>solutionVolumes;
     public bool IsReactionRunning=>electrolysisCoroutine!=null;
+    private AudioManager audio;
     [Header("Hiệu ứng bám điện cực")]
     [SerializeField,Min(.1f)] private float maxSolidDepositMass=50f;
     public void Configure(ElectrolysisParticles particleEffects,ElectrolysisLiquid liquidEffects,ElectrolysisElectrodes electrodeEffects,Renderer indicator,TMP_Text display)
     {particles=particleEffects;liquid=liquidEffects;electrodes=electrodeEffects;powerLight=indicator;voltageDisplay=display;}
-    private void Awake(){if(reactionDatabase==null)reactionDatabase=ReactionDatabase.Load();}
+    private void Awake(){if(reactionDatabase==null)reactionDatabase=ReactionDatabase.Load();audio = FindAnyObjectByType<AudioManager>(); }
     private void Start()=>ResetVisuals();
     private void OnDisable()=>StopElectrolysisReaction();
     public void Play()=>Play(defaultProfile);
@@ -44,9 +45,9 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     {
         if(profile==null)return;
         SetPowerDisplay(true,profile.voltage);SetBubbles(Pole.Cathode,profile.cathodeBubbles);SetBubbles(Pole.Anode,profile.anodeBubbles);
-        SetSurfaceEffects(Pole.Cathode,profile.cathodeBubbles);SetSurfaceEffects(Pole.Anode,profile.anodeBubbles);StartElectrolysisReaction(electrolysisCondition);
+        SetSurfaceEffects(Pole.Cathode,profile.cathodeBubbles);SetSurfaceEffects(Pole.Anode,profile.anodeBubbles);StartElectrolysisReaction(electrolysisCondition);audio.PlayElectrolysisLoop();
     }
-    public void Stop(){StopElectrolysisReaction();if(particles!=null)particles.StopEmission();if(liquid!=null)liquid.FreezeColor();SetPowerDisplay(false,0);}
+    public void Stop(){StopElectrolysisReaction();if(particles!=null)particles.StopEmission();if(liquid!=null)liquid.FreezeColor();SetPowerDisplay(false,0);audio.StopElectrolysisLoop(); }
     public void ResetVisuals(){Stop();ClearSolution();if(particles!=null)particles.Clear();if(liquid!=null)liquid.ResetLiquid();if(electrodes!=null)electrodes.ResetElectrodes();}
     public void SetBubbles(Pole pole,float intensity){if(particles!=null)particles.SetBubbles(pole,intensity);}
     public void SetSurfaceEffects(Pole pole,float intensity){if(particles!=null)particles.SetSurfaceEffects(pole,intensity);}

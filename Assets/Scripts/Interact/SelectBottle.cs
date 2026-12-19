@@ -30,7 +30,7 @@ public class SelectBottle : MonoBehaviour
     [Header("Vị trí mặc định của Pipet và Spoon")]
     [SerializeField] private Vector3 defaultPipetPos = new Vector3(-3.55f, 1.197f, 9.8615f);
     [SerializeField] private Vector3 defaultPipetRot = new Vector3(0f, -90f, -19.058f);
-    [SerializeField] private Vector3 defaultSpoonPos = new Vector3(-3.6042f, 1.1997f, 9.8628f);
+    [SerializeField] private Vector3 defaultSpoonPos = new Vector3(-5f, 1.1997f, 9.8628f);
     [SerializeField] private Vector3 defaultSpoonRot = new Vector3(0f, 90f, 25f);
     [Tooltip("Khoảng cách tối đa từ vị trí đặt bình khí trước khi coi bình đã rời bàn.")]
     [SerializeField] private float gasStationTolerance = 0.45f;

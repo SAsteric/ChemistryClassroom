@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using static Unity.VisualScripting.Member;
 
 /// <summary>
 /// Trung tâm âm thanh - các slot clip khớp 1:1 với thư mục trong Assets/Audio/
@@ -12,7 +13,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource SFXAudioSource;
     [SerializeField] private AudioSource MusicAudioSource;
     [Tooltip("Nguồn riêng cho các loop điều kiện (KHUẤY / NHIỆT / ĐIỆN). Tự tạo runtime nếu để trống.")]
-    [SerializeField] private AudioSource loopSource;
+    [SerializeField] private AudioSource HeatloopSource;
+    [SerializeField] private AudioSource ElecloopSource;
 
     [Header("Audio Clips")]
     [SerializeField] private AudioClip completeMixClip;
@@ -22,7 +24,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip placeItemClip;
     [SerializeField] private AudioClip newItemFoundClip;
     [SerializeField] private AudioClip btnClick;
-
+    [SerializeField] private AudioClip pourClip;
     [Header("Audio Clips - Lab Loops (Assets/Audio/SFX/Stir, Heat, Electrolysis)")]
     [SerializeField] private AudioClip stirLoop;
     [SerializeField] private AudioClip heatLoop;
@@ -109,10 +111,15 @@ public class AudioManager : MonoBehaviour
             MusicAudioSource.mute = !MusicIsEnable;
             MusicAudioSource.volume = musicVolume;
         }
-        if (loopSource != null)
+        if (HeatloopSource != null)
         {
-            loopSource.mute = !SFXIsEnable;
-            loopSource.volume = sfxVolume * loopVolumeScale;
+            HeatloopSource.mute = !SFXIsEnable;
+            HeatloopSource.volume = sfxVolume * loopVolumeScale;
+        }
+        if (ElecloopSource != null)
+        {
+            ElecloopSource.mute = !SFXIsEnable;
+            ElecloopSource.volume = sfxVolume * loopVolumeScale;
         }
     }
 
@@ -120,60 +127,88 @@ public class AudioManager : MonoBehaviour
 
     public void PlayLiqidSound()
     {
-        PlayOneShotRandomPitch(putLiquidInClip);
+        PlayOneShotRandomPitch(putLiquidInClip, 1);
     }
     public void PlaceItemSound()
     {
-        PlayOneShotRandomPitch(placeItemClip);
+        PlayOneShotRandomPitch(placeItemClip, 1);
     }
     public void TakeBottleSound()
     {
-        PlayOneShotRandomPitch(takeBottleClip);
+        PlayOneShotRandomPitch(takeBottleClip, 1);
     }
     public void BurnSound()
     {
-        PlayOneShotRandomPitch(burnSoundClip);
+        PlayOneShotRandomPitch(burnSoundClip, 1);
     }
     public void PlayMixSound()
     {
-        PlayOneShotRandomPitch(completeMixClip);
+        PlayOneShotRandomPitch(completeMixClip, 1);
     }
     public void NewItemFound()
     {
-        PlayOneShotRandomPitch(newItemFoundClip);
+        PlayOneShotRandomPitch(newItemFoundClip, 1);
     }
     public void ButtonClick()
     {
-        PlayOneShotRandomPitch(btnClick);
+        PlayOneShotRandomPitch(btnClick, 0.3f);
+    }
+    public void PourClip()
+    {
+        PlayOneShotRandomPitch(pourClip, 1);
     }
 
     // ---- Họ phản ứng (Assets/Audio/SFX/Reactions - bảng §4 trong README) ----
 
     /// <summary>Họ Gas - xì / bọt khí.</summary>
-    public void PlayReactionGas() { PlayOneShotRandomPitch(gasClip); }
+    public void PlayReactionGas() { PlayLoop(SFXAudioSource, gasClip, sfxVolume); }
     /// <summary>Họ Combustion - cháy; nếu trống thì dùng burnSoundClip.</summary>
-    public void PlayReactionCombustion() { PlayOneShotRandomPitch(combustionClip != null ? combustionClip : burnSoundClip); }
+    public void PlayReactionCombustion() { PlayOneShotRandomPitch(combustionClip != null ? combustionClip : burnSoundClip,1); }
     /// <summary>Họ Burst - nổ nhẹ (Na, K + nước), nhỏ hơn chút.</summary>
-    public void PlayReactionBurst() { PlayOneShotRandomPitch(burstClip, 0.9f); }
+    public void PlayReactionBurst() { PlayOneShotRandomPitch(burstClip,1); }
     /// <summary>Họ Thermal - nung / khử dưới đèn.</summary>
-    public void PlayReactionThermal() { PlayOneShotRandomPitch(thermalClip, 0.85f); }
+    public void PlayReactionThermal() { PlayOneShotRandomPitch(thermalClip, 1); }
     /// <summary>Họ Precipitate - kết tủa.</summary>
-    public void PlayReactionPrecipitate() { PlayOneShotRandomPitch(precipitateClip); }
+    public void PlayReactionPrecipitate() { PlayOneShotRandomPitch(precipitateClip, 1); }
     /// <summary>Họ Neutralize - trung hòa, dịu hơn ~30%.</summary>
-    public void PlayReactionNeutralize() { PlayOneShotRandomPitch(neutralizeClip, 0.7f); }
+    public void PlayReactionNeutralize() { PlayOneShotRandomPitch(neutralizeClip, 1); }
 
     // ---- Loop điều kiện (KHUẤY / NHIỆT / ĐIỆN) ----
 
     /// <summary>Bật loop KHUẤY - gọi khi bật điều kiện khuấy.</summary>
-    public void PlayStirLoop() { PlayLoop(stirLoop); }
+    public void PlayStirLoop() { SFXAudioSource.PlayOneShot(stirLoop); }
     /// <summary>Bật loop NHIỆT - gọi khi bật đèn đun.</summary>
-    public void PlayHeatLoop() { PlayLoop(heatLoop); }
+    public void PlayHeatLoop() { PlayLoop(HeatloopSource,heatLoop,1); }
     /// <summary>Bật loop ĐIỆN - gọi khi bật điện phân.</summary>
-    public void PlayElectrolysisLoop() { PlayLoop(electrolysisLoop); }
+    public void PlayElectrolysisLoop() { PlayLoop(ElecloopSource,electrolysisLoop,0.5f); }
     /// <summary>Tắt mọi loop điều kiện đang chạy.</summary>
     public void StopLabLoop()
     {
-        if (loopSource != null) loopSource.Stop();
+        if (ElecloopSource != null) ElecloopSource.Stop();
+    }
+    public void StopHeatLoop()
+    {
+        if (HeatloopSource != null)
+        {
+            HeatloopSource.clip = heatLoop;
+            HeatloopSource.Stop();
+        }
+    }
+    public void StopGas()
+    {
+        if (SFXAudioSource != null)
+        {
+            SFXAudioSource.clip = gasClip;
+            SFXAudioSource.Stop();
+        }
+    }
+    public void StopElectrolysisLoop()
+    {
+        if (ElecloopSource != null)
+        {
+            ElecloopSource.clip = electrolysisLoop;
+            ElecloopSource.Stop();
+        }
     }
 
     public void PlayMusic()
@@ -184,30 +219,30 @@ public class AudioManager : MonoBehaviour
 
     // ---- Helpers ----
 
-    private void PlayOneShotRandomPitch(AudioClip clip, float volumeScale = 1f)
+    private void PlayOneShotRandomPitch(AudioClip clip, float sound)
     {
         if (!SFXIsEnable || clip == null || SFXAudioSource == null) return;
         SFXAudioSource.pitch = Random.Range(PitchMin, PitchMax);
-        SFXAudioSource.PlayOneShot(clip, volumeScale);
+        SFXAudioSource.PlayOneShot(clip, sound);
     }
 
-    private void PlayLoop(AudioClip clip)
+    private void PlayLoop(AudioSource source ,AudioClip clip, float volume)
     {
         if (!SFXIsEnable || clip == null) return;
-        EnsureLoopSource();
-        if (loopSource.clip == clip && loopSource.isPlaying) return; // clip này đang chạy rồi
-        loopSource.clip = clip;
-        loopSource.loop = true;
-        loopSource.mute = !SFXIsEnable;
-        loopSource.volume = sfxVolume * loopVolumeScale;
-        loopSource.Play();
+        EnsureLoopSource(source);
+        if (source.clip == clip && source.isPlaying) return; // clip này đang chạy rồi
+        source.clip = clip;
+        source.loop = true;
+        source.mute = !SFXIsEnable;
+        source.volume = volume;
+        source.Play();
     }
 
-    private void EnsureLoopSource()
+    private void EnsureLoopSource(AudioSource source)
     {
-        if (loopSource != null) return;
-        loopSource = gameObject.AddComponent<AudioSource>();
-        loopSource.playOnAwake = false;
-        loopSource.spatialBlend = 0f; // 2D - âm lab / UI
+        if (source != null) return;
+        source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 0f; // 2D - âm lab / UI
     }
 }
