@@ -64,18 +64,22 @@ public class InventoryManager : MonoBehaviour
 
     private void OnDropItem(InputAction.CallbackContext context) 
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         DropCurrentItem();
     }
     private void OnEquipItem1(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         EquipItem(0);
     }
     private void OnEquipItem2(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         EquipItem(1);
     }
     private void OnEquipItem3(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         EquipItem(2);
     }
     public GameObject GetEquippedGameObject()

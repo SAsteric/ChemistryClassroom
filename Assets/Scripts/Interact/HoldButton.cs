@@ -24,6 +24,7 @@ public class HoldButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     }
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (isHolding || eventData.button != PointerEventData.InputButton.Left ||
             (canHold != null && !canHold())) return;
         holdingPointer = eventData.pointerId;

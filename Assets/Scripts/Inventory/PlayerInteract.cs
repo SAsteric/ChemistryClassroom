@@ -36,12 +36,15 @@ public class PlayerInteract : MonoBehaviour
     private void OnDestroy() { input?.Dispose(); }
     private void OnAttackPerformed(InputAction.CallbackContext context)
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (player == null) player = FindAnyObjectByType<PlayerController>();
         if (player != null && player.isOnTable) return;
         Vector2 point = new Vector2(Screen.width*.5f, Screen.height*.5f);
         bool locked = Cursor.lockState == CursorLockMode.Locked;
         var touch = Touchscreen.current;
-        bool touching = touch != null && touch.primaryTouch.press.isPressed;
+        // Tap actions perform on release; retain the touch position then,
+        // rather than accidentally using the mouse or screen center.
+        bool touching = touch != null && (touch.primaryTouch.press.isPressed || context.control.device is Touchscreen);
         if (touching) point = touch.primaryTouch.position.ReadValue();
         else if (!locked && Mouse.current != null) point = Mouse.current.position.ReadValue();
         if (PointerOverAction(point)) return;
@@ -72,6 +75,7 @@ public class PlayerInteract : MonoBehaviour
     // button must not block its own click by running PointerOverAction again.
     public void PickItem()
     {
+        if (PauseMenu.BlocksGameplayInput) return;
         if (!ResolvePickupCamera()) return;
         PickAlong(cam.ViewportPointToRay(new Vector3(.5f,.5f,0f)));
     }
