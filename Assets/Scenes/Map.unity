@@ -1245,6 +1245,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59e8d4bc4a64e3c45a6aa5af9bb36479, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectBottle
+  pipetController: {fileID: 0}
+  spoonController: {fileID: 0}
   amountInputField: {fileID: 109148289}
   gasTablePosition: {x: -4.109, y: 1.18023, z: 10.336}
   defaultPipetPos: {x: -3.55, y: 1.197, z: 9.8615}
@@ -10766,6 +10768,7 @@ MonoBehaviour:
   DoorRight: {fileID: 955756025}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &246292291
 GameObject:
@@ -17111,6 +17114,9 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8516566898501353154, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1076521904}
+    - targetCorrespondingSourceObject: {fileID: 8516566898501353154, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1768664321}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8644284845318963540, guid: 10ba9643ed064e84db5df41380ea9f6c, type: 3}
@@ -17777,7 +17783,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &398894705
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24185,15 +24191,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 543008753}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e46ef3a1a35f8ec4296f6737cbd3534a, type: 3}
+  m_Script: {fileID: 11500000, guid: eebc53d9abf5af442b3456f09189e542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   substanceData: {fileID: 0}
   currentVolumeMl: 0
   liquidRenderer: {fileID: 0}
   liquidTransform: {fileID: 0}
-  gasBottleSpot: {fileID: 0}
-  sampleDishSpot: {fileID: 0}
+  gasBottleSpot: {fileID: 943934114}
+  sampleDishSpot: {fileID: 630838604}
   snapDuration: 0.35
 --- !u!1 &544403644 stripped
 GameObject:
@@ -31093,6 +31099,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1971085608484540914, guid: 90dbb427ac5963541b1cdbc7520999e3, type: 3}
   m_PrefabInstance: {fileID: 630012964}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &630838603
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 630838604}
+  m_Layer: 0
+  m_Name: SampleDish
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &630838604
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630838603}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.2353, y: 0.032, z: 0.033}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1627584833}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &631992105
 GameObject:
   m_ObjectHideFlags: 0
@@ -34806,10 +34843,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Heat_Resistant_Mat (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
+      propertyPath: m_TagString
+      value: TableSide1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2064359146}
   m_SourcePrefab: {fileID: 100100000, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
 --- !u!4 &743889984 stripped
 Transform:
@@ -36139,6 +36183,7 @@ MonoBehaviour:
   DoorRight: {fileID: 380274454}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &787203831
 GameObject:
@@ -48297,6 +48342,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 3a1f0373d4474b18afc9a8138c1d3a9c, type: 2}
+--- !u!1 &943934113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 943934114}
+  m_Layer: 0
+  m_Name: SampleGas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &943934114
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943934113}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.5738, y: 0.034, z: 0.033}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1627584833}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &944032383 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6187761575302767962, guid: f057d0218bbf4dc9ae5e1f4fcf715c4b, type: 3}
@@ -54931,6 +55007,135 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1076521903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1076521904}
+  - component: {fileID: 1076521908}
+  - component: {fileID: 1076521907}
+  - component: {fileID: 1076521906}
+  - component: {fileID: 1076521905}
+  m_Layer: 0
+  m_Name: Solid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1076521904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076521903}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.00210011, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1118137243}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1076521905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076521903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18b93584589c8db4ab406cee5c73110b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VesselLiquidLevel
+  fullLiquid: {fileID: 8648097273072157912, guid: 3f44b2fca30385c4db28c6a6d6b5bcbe, type: 3}
+  heightPercent: 50
+--- !u!136 &1076521906
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076521903}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Radius: 0.045727864
+  m_Height: 0.106106795
+  m_Direction: 1
+  m_Center: {x: -0.002808379, y: 0.050633203, z: 0}
+--- !u!23 &1076521907
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076521903}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3682e3b003dc72d4e9279a4fdd0332a7, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1076521908
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076521903}
+  m_Mesh: {fileID: 0}
 --- !u!1 &1078185144
 GameObject:
   m_ObjectHideFlags: 0
@@ -57091,8 +57296,8 @@ MonoBehaviour:
   defaultPourAmountMl: 50
   liquidRenderer: {fileID: 2070523321}
   liquidTransform: {fileID: 2070523316}
-  solidRenderer: {fileID: 0}
-  solidTransform: {fileID: 0}
+  solidRenderer: {fileID: 1076521907}
+  solidTransform: {fileID: 1076521904}
   vfxSpawnPoint: {fileID: 2070523316}
   tiltAngleZ: -35
   tiltDuration: 0.35
@@ -57131,6 +57336,7 @@ MonoBehaviour:
   HeatPos: {x: -5.997, y: 1.369, z: 11.725}
   MatPos1: {x: -3.59997, y: 1.18093, z: 10.3154}
   MatPos2: {x: -5.7426, y: 1.18043, z: 12.2}
+  equipmentClickDistance: 3
 --- !u!1001 &1118163392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61084,6 +61290,7 @@ MonoBehaviour:
   DoorRight: {fileID: 1882841965}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &1225171632
 GameObject:
@@ -68162,7 +68369,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>NHI\u1EC6M V\u1EE4 01 / 16</b>   <color=#F0D48A><b>CH\u01AFA HO\xC0N TH\xC0NH</b></color>\n\u0110\u1ED9 kh\xF3: D\u1EC5   |   \u0110\xE3 n\u1ED9p: 0/1\n\n<b>2Cu + _____ = 2CuO</b>\nTr\u1ED9n ch\u1EA5t + \u0110un n\xF3ng\nS\u1EA3n ph\u1EA9m 1/1\n<color=#E0E0D4>Th\u1EA3 c\u1ED1c v\xE0o v\xF9ng n\u1ED9p s\u1EA3n ph\u1EA9m.</color>"
+  m_text: "<b>Tutorial \u2014 T-01 (01/06)</b>   <color=#F0D48A><b>CH\u01AFA HO\xC0N TH\xC0NH</b></color>\n\u0110\xE3 n\u1ED9p: 0/1\n\n<b>CuSO4 + 2NaOH \u2192 Cu(OH)2 + Na2SO4</b>\nC\u01A1 ch\u1EBF: Khu\u1EA5y\n\n<b>Hi\u1EC7n t\u01B0\u1EE3ng:</b> D\xF9ng pipet h\xFAt CuSO4 (xanh lam) v\xE0 NaOH(kh\xF4ng m\xE0u) nh\u1ECF v\xE0o c\u1ED1c, khu\u1EA5y t\u1EA1o k\u1EBFt t\u1EE7a xanh lam.\n\n<b>S\u1EA3n ph\u1EA9m y\xEAu c\u1EA7u:</b>\n[ ] Cu(OH)2 \u2014 C\u1ED1c th\xED nghi\u1EC7m\n\nTh\u1EA3 m\u1EABu v\xE0o v\xF9ng n\u1ED9p s\u1EA3n ph\u1EA9m."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -68189,7 +68396,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32.8
+  m_fontSize: 17.6
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -71094,6 +71301,7 @@ MonoBehaviour:
   DoorRight: {fileID: 639558599}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &1376227673
 GameObject:
@@ -71277,139 +71485,736 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionBoard
   database: {fileID: 11400000, guid: 636e747ad5e359f43944ca32fcca4c58, type: 2}
   reactionMissions:
-  - id: "db_010 - Nung \u0111\u1ED3ng trong oxi"
-    difficulty: Easy
+  - id: T-01
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "D\xF9ng pipet h\xFAt CuSO4 (xanh lam) v\xE0 NaOH(kh\xF4ng m\xE0u) nh\u1ECF v\xE0o c\u1ED1c, khu\u1EA5y t\u1EA1o k\u1EBFt t\u1EE7a xanh lam."
     objectives:
-    - reaction: {fileID: 11400000, guid: 89b39fea0e5c7d948bd87b1ba04e5020, type: 2}
+    - reaction: {fileID: 11400000, guid: e88ae0405d9048cf856f2824509d08b4, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: df11036ad2cd4621ae6edc45f871aea9, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_020 - \u0110i\u1EC7n ph\xE2n n\u01B0\u1EDBc"
-    difficulty: Medium
+  - id: T-02
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "T\u1EA1o ch\u1EA5t r\u1EAFn m\xE0u l\u1EE5c nh\u1EA1t"
     objectives:
-    - reaction: {fileID: 11400000, guid: 2afd35cd0bdd6a14e92aad71af5bdde6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_001 - T\xF4i v\xF4i (CaO t\xE1c d\u1EE5ng n\u01B0\u1EDBc)"
-    difficulty: Easy
-    objectives:
-    - reaction: {fileID: 11400000, guid: bc59ac4da59fc1242b453b84e168d67b, type: 2}
+    - reaction: {fileID: 11400000, guid: d96ac78cc3e82b549bb3dbc43067d7de, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7a2940f83c433a94bac216821c1ab110, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_002 - K\u1EBDm tan trong axit sinh hidro"
-    difficulty: Easy
+  - id: T-03
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "Chuy\u1EC3n m\u1EABu Cu(OH)2 l\xEAn \u0111\xE8n c\u1ED3n, \u0111un cho \u0111\u1EBFn khi r\u1EAFn chuy\u1EC3n h\u1EB3n sang m\xE0u \u0111en CuO."
     objectives:
-    - reaction: {fileID: 11400000, guid: 16ee3e943b8750a47a1229f830b199f7, type: 2}
+    - reaction: {fileID: 11400000, guid: f5e63d2971bb0e644a88b12c1e783f3b, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_003 - S\u1EAFt \u0111\u1EA9y \u0111\u1ED3ng ra kh\u1ECFi mu\u1ED1i \u0111\u1ED3ng"
-    difficulty: Easy
+  - id: T-04
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "Dung d\u1ECBch nh\u1EA1t d\u1EA7n th\xE0nh kh\xF4ng m\xE0u"
+    objectives:
+    - reaction: {fileID: 11400000, guid: f7774006e5828db498929a9b758cd28f, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 577ba56e5d9a4464daec646292c67a2d, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: T-05
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "\u0110\u1ED5 dung d\u1ECBch CuSO4 v\xE0 H2O v\xE0o m\xE1y \u0111i\u1EC7n ph\xE2n, b\u1EADt ngu\u1ED3n. Ho\xE0n th\xE0nh khi r\u1EAFn Cu \u0111\u1ECF \u0111\u1ED3ng b\xE1m c\u1EF1c \xE2m \u0111\u01B0\u1EE3c chuy\u1EC3n v\xE0o SampleDish v\xE0 kh\xED O2 chuy\u1EC3n v\xE0o SampleGasBottle."
+    objectives:
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: T-06
+    difficulty: "H\u01B0\u1EDBng d\u1EABn"
+    observation: "Cho dd FeCl2 v\xE0o m\xE1y \u0111i\u1EC7n ph\xE2n. Khi b\u1EADt m\xE1y \u0111i\u1EC7n ph\xE2n th\xEC kim lo\u1EA1i Fe m\xE0u x\xE1m b\xE1m v\xE0o \u0111i\u1EC7n c\u1EF1c \xE2m."
+    objectives:
+    - reaction: {fileID: 11400000, guid: 7dd633d689f364145a30d6dc7aa2bfe2, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-1
+    difficulty: 
+    observation: AlCl3
+    objectives:
+    - reaction: {fileID: 11400000, guid: d0ac4095cf384dc691865b31a0871ab8, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c9bae5536544427eb391b59390fde9fb, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-2
+    difficulty: 
+    observation: NaAlO2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 83656b163f299f54f864ff9247ad52bf, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 962ab3f0e4059de4f972469936db1b0f, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-3
+    difficulty: 
+    observation: "Al(OH)3 k\u1EBFt t\u1EE7a tr\u1EAFng"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 1672162eb7a0c20489030d9955258b1f, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 61c08303de3f775418eaec2c58f00b4a, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-4
+    difficulty: 
+    observation: "Al2O3 b\u1ED9t tr\u1EAFng"
+    objectives:
+    - reaction: {fileID: 11400000, guid: a45dacbfd61b9e34aa805913b42da552, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 0e525d80d9a7ae1458bca840ae042804, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Al-5
+    difficulty: 
+    observation: "Thu Al tr\u1EAFng b\u1EA1c"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 3cf6264ab8644b07a068f71031de4c84, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-1
+    difficulty: 
+    observation: "FeCl2 l\u1EE5c nh\u1EA1t"
+    objectives:
+    - reaction: {fileID: 11400000, guid: f954d7c82c02415b827d184102b0319e, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7fc16051a1944fb69e3cea536db7ea8d, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-2
+    difficulty: 
+    observation: Fe(OH)2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 128d6053262cb7f4e89da5e4c550fbcd, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7a2940f83c433a94bac216821c1ab110, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-3
+    difficulty: 
+    observation: Fe(OH)3
+    objectives:
+    - reaction: {fileID: 11400000, guid: 27fe5ddedac5bb14c984babb9a5895ef, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 3a54b1da950870943bc7202692cd2aec, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-4
+    difficulty: 
+    observation: Fe2O3
+    objectives:
+    - reaction: {fileID: 11400000, guid: b28656b3e63dced44bd1d75eaeed1c84, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: dbebf716cffe701418c03e16f6574745, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Fe-5
+    difficulty: 
+    observation: "O2 kh\xED"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 2550845df770c054ca4f45b9e0287077, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-1
+    difficulty: 
+    observation: FeSO4 + Cu
     objectives:
     - reaction: {fileID: 11400000, guid: fe2c3535c7608d3469599ff5b1b44842, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 1b2bf0958f48d564dbd3ae8e0c6d2f64, type: 2}
+      - {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
       hideFirstReactant: 0
-      hideOtherReactants: 1
+      hideOtherReactants: 0
       hidePreparation: 0
-  - id: "db_071 - \u0110i\u1EC7n ph\xE2n dung d\u1ECBch \u0111\u1ED3ng(II) clorua"
-    difficulty: Medium
+  - id: Cu-2
+    difficulty: 
+    observation: CuSO4
+    objectives:
+    - reaction: {fileID: 11400000, guid: 9e787b1619164c799c32934dcacc5279, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-3
+    difficulty: 
+    observation: CuO
+    objectives:
+    - reaction: {fileID: 11400000, guid: f5e63d2971bb0e644a88b12c1e783f3b, type: 2}
+      previousReaction: {fileID: 11400000, guid: e88ae0405d9048cf856f2824509d08b4, type: 2}
+      requiredProducts:
+      - {fileID: 11400000, guid: b47e9c97abe9dfa49b6a6d9ddde10bd8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-4
+    difficulty: 
+    observation: Cl2
     objectives:
     - reaction: {fileID: 11400000, guid: 6c07a9783797418eaae36341231588d6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_005 - \u0110\u1ED1t hidro trong oxi"
-    difficulty: Medium
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Cu-5
+    difficulty: 
+    observation: Cu + O2
     objectives:
-    - reaction: {fileID: 11400000, guid: 20fef3abec45c7a448b16273d93c5dcd, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_016 - Hidro kh\u1EED \u0111\u1ED3ng oxit"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: a9de234420c713d498c5a183f873eb29, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-1
+    difficulty: 
+    observation: AgCl
     objectives:
-    - reaction: {fileID: 11400000, guid: a9549d7b886243542b648117149a7643, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_062 - Nhi\u1EC7t ph\xE2n baking soda"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 9d21b47b695f431a869d85670221c397, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: ea07287c4afb4896903a88905040d0f8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-2
+    difficulty: 
+    observation: "Ag d\u01B0\u1EDBi \u0111\xE1y"
     objectives:
-    - reaction: {fileID: 11400000, guid: 9b37489bb5ce4bae89fadc06ce57a052, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_006 - \u0110\u1ED1t than"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 7d579cea2e389c04faca6fea0e7acd45, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-3
+    difficulty: 
+    observation: Ag2O
     objectives:
-    - reaction: {fileID: 11400000, guid: b9c646cd5dbd4ad409ed96c544017311, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_007 - \u0110\u1ED1t l\u01B0u hu\u1EF3nh"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 6c9dc0592ae4d34428f1d59b38bfe679, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: ddc80717951473a4f88b939d309b64a5, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-4
+    difficulty: 
+    observation: Ag
     objectives:
-    - reaction: {fileID: 11400000, guid: 7792109fee4888342b0b02584f47b9cf, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "db_008 - \u0110\u1ED1t magie"
-    difficulty: Medium
+    - reaction: {fileID: 11400000, guid: 9b2237e750b43a040ae7d0263146e224, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Ag-5
+    difficulty: 
+    observation: Ag + O2
     objectives:
-    - reaction: {fileID: 11400000, guid: e84c6be49521f2a419176c6abdfb521a, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "multi_010 - Nung \u0111\u1ED3ng trong oxi"
-    difficulty: Hard
+    - reaction: {fileID: 11400000, guid: 52db0938b00da564cb61b2640bd4d9b2, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: 52db0938b00da564cb61b2640bd4d9b2, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-1
+    difficulty: 
+    observation: KOH
     objectives:
-    - reaction: {fileID: 11400000, guid: 89b39fea0e5c7d948bd87b1ba04e5020, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 2afd35cd0bdd6a14e92aad71af5bdde6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "multi_001 - T\xF4i v\xF4i (CaO t\xE1c d\u1EE5ng n\u01B0\u1EDBc)"
-    difficulty: Hard
+    - reaction: {fileID: 11400000, guid: b167b82b924449ba9e2b800cf154dfbb, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52daefb10124cf58640038f3eab7385, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-2
+    difficulty: 
+    observation: "Ch\u1EA5t r\u1EAFn t\xEDm chuy\u1EC3n sang xanh l\u1EE5c \u0111en K2MnO4 + MnO2"
     objectives:
-    - reaction: {fileID: 11400000, guid: bc59ac4da59fc1242b453b84e168d67b, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 16ee3e943b8750a47a1229f830b199f7, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "multi_003 - S\u1EAFt \u0111\u1EA9y \u0111\u1ED3ng ra kh\u1ECFi mu\u1ED1i \u0111\u1ED3ng"
-    difficulty: Hard
+    - reaction: {fileID: 11400000, guid: a6d2357fac1e40dcb7192f07f001094a, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: a3580b79032145eb8dd0e4fba1b7d36b, type: 2}
+      - {fileID: 11400000, guid: 26418279dcd24c7391685a735a0ee7f4, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-3
+    difficulty: 
+    observation: "K\u1EBFt t\u1EE7a AgCl"
     objectives:
-    - reaction: {fileID: 11400000, guid: fe2c3535c7608d3469599ff5b1b44842, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 6c07a9783797418eaae36341231588d6, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-  - id: "triple_005 - \u0110\u1ED1t hidro trong oxi"
-    difficulty: Expert
+    - reaction: {fileID: 11400000, guid: 48a0eeccb749d9f419502248a343205a, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: ea07287c4afb4896903a88905040d0f8, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-4
+    difficulty: 
+    observation: KNO2
     objectives:
-    - reaction: {fileID: 11400000, guid: 20fef3abec45c7a448b16273d93c5dcd, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: a9549d7b886243542b648117149a7643, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
-    - reaction: {fileID: 11400000, guid: 9b37489bb5ce4bae89fadc06ce57a052, type: 2}
-      hideFirstReactant: 1
-      hideOtherReactants: 1
-      hidePreparation: 1
+    - reaction: {fileID: 11400000, guid: a202d33af90c435287eef95be5d1216b, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 7636d6bdce9e419598f00250369cbd38, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: K-5
+    difficulty: 
+    observation: Cl2 + K
+    objectives:
+    - reaction: {fileID: 11400000, guid: ff587bdbb4af06e4fafa9ab1e75d70c1, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: ff587bdbb4af06e4fafa9ab1e75d70c1, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-1
+    difficulty: 
+    observation: NaOH
+    objectives:
+    - reaction: {fileID: 11400000, guid: 5e91d98ad23448738423b2ac23f1b457, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 43bb09fe83d14ec4e8e6e8973f55ae55, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-2
+    difficulty: 
+    observation: "Cu(OH)2 k\u1EBFt t\u1EE7a xanh"
+    objectives:
+    - reaction: {fileID: 11400000, guid: e88ae0405d9048cf856f2824509d08b4, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: df11036ad2cd4621ae6edc45f871aea9, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-3
+    difficulty: 
+    observation: Fe(OH)3
+    objectives:
+    - reaction: {fileID: 11400000, guid: 27fe5ddedac5bb14c984babb9a5895ef, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 3a54b1da950870943bc7202692cd2aec, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-4
+    difficulty: 
+    observation: "M\xE0u v\xE0ng nh\u1EA1t"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 160902058c8e6ab4d8260e2f532f3d96, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 104e09d59e92f5b40901c76cfadb5001, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Na-5
+    difficulty: 
+    observation: Na + Cl
+    objectives:
+    - reaction: {fileID: 11400000, guid: 319d520efa874cc78560cd234616ef22, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: 319d520efa874cc78560cd234616ef22, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-1
+    difficulty: 
+    observation: MgCl2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 19d131da169b47bbb76daed8dcaf80b5, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e2a9ba7dfee24ba4a099bc7c617d0b76, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-2
+    difficulty: 
+    observation: Mg(OH)2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 2b19fc78c2a249746925a132351422fd, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 9a9caa2a9e914e62a31747bf9021dbee, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-3
+    difficulty: 
+    observation: MgO
+    objectives:
+    - reaction: {fileID: 11400000, guid: bd62ead1f4454ad89e74860a46e6b428, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: a20bf9a00df2d434a91409894995f7b4, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-4
+    difficulty: 
+    observation: "Dd trong su\u1ED1t MgSO4"
+    objectives:
+    - reaction: {fileID: 11400000, guid: c876c5f9252022947934b8324058e621, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 6060d9e544534533ba5947f8bc910260, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Mg-5
+    difficulty: 
+    observation: Mg
+    objectives:
+    - reaction: {fileID: 11400000, guid: ac470d232c5a45b0a496502c174bfbed, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 4c91cfc91df4cb64186979b01aefb605, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-1
+    difficulty: 
+    observation: "T\u1EEB dung d\u1ECBch xanh lam th\xE0nh ZnSO4 ko m\xE0u"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 5b77e1f3ab5a0d542a827e6c9e8763d5, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 89070f5bf4d346879165d3b8f1f35ffe, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-2
+    difficulty: 
+    observation: "Dd ko m\xE0u sang m\xE0u x\xE1m \u0111\u1EE5c do c\xF3 Ag"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 142dfd8d0a29a244ab50b71e5b5a1187, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: c52ef8cfc5c5de04eb9fce582f15a6e6, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-3
+    difficulty: 
+    observation: "K\u1EBFt t\u1EE7a ZN(OH)2"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 0e21d6ea124ccb34fa27b7e31bb3c977, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 8281cbba876c3ae4fa03bbaa4fbff01e, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-4
+    difficulty: 
+    observation: ZnO
+    objectives:
+    - reaction: {fileID: 11400000, guid: f34fc9d388d0abc40b6047757530a0ba, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: a9ffbff94ab6bd64393a1ff22c9e7f8a, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Zn-5
+    difficulty: 
+    observation: Zn + O2
+    objectives:
+    - reaction: {fileID: 11400000, guid: 15f4eb2e129f50b4c8e739bc139508fe, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 1d738fd8837163f46999d36a003e7188, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: 15f4eb2e129f50b4c8e739bc139508fe, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-1
+    difficulty: 
+    observation: "HAuCl4 m\xE0u cam"
+    objectives:
+    - reaction: {fileID: 11400000, guid: afe17d0ef870e5d47857d8958ae65d54, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 139269193e4b2ce4e935b0849162ef4f, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-2
+    difficulty: 
+    observation: "M\xE0u v\xE0ng th\xE0nh ko m\xE0u, thu Au"
+    objectives:
+    - reaction: {fileID: 11400000, guid: 8596b11d2e8153e4ca1538b7dd83b719, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e4ff40e4335167144a68283daf18b089, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-3
+    difficulty: 
+    observation: "Dd m\xE0u cam th\xE0nh m\xE0u v\xE0ng n\xE2u"
+    objectives:
+    - reaction: {fileID: 11400000, guid: af1844d141c4b0a41946b3215be8084f, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: b49cab95558e543499ab7eb0e0e71a6f, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-4
+    difficulty: 
+    observation: Au
+    objectives:
+    - reaction: {fileID: 11400000, guid: d461020165a42634d90a06083201596b, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e4ff40e4335167144a68283daf18b089, type: 2}
+      submissionType: 0
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+  - id: Au-5
+    difficulty: 
+    observation: Au + Cl2
+    objectives:
+    - reaction: {fileID: 11400000, guid: fd8beb1640754ef4ba2c90a515cf3660, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: e4ff40e4335167144a68283daf18b089, type: 2}
+      submissionType: 1
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
+    - reaction: {fileID: 11400000, guid: fd8beb1640754ef4ba2c90a515cf3660, type: 2}
+      previousReaction: {fileID: 0}
+      requiredProducts:
+      - {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+      submissionType: 2
+      minimumAmount: 0.01
+      hideFirstReactant: 0
+      hideOtherReactants: 0
+      hidePreparation: 0
   saveSlot: classroom
+  documentCurriculumVersion: 1
   face: 0
   widthFit: 0.95
   heightFit: 0.92
@@ -71429,8 +72234,7 @@ MonoBehaviour:
   slideDuration: 0.28
   visibleResetScrew: 1
   enableHiddenReset: 1
-  submissionTable: {fileID: 0}
-  requireReactionConditions: 0
+  submissionTable: {fileID: 22380755}
   generatedCanvas: {fileID: 956415337}
   generatedRaycaster: {fileID: 956415336}
   slideContent: {fileID: 1572922559}
@@ -82507,6 +83311,8 @@ Transform:
   - {fileID: 566908676}
   - {fileID: 543450653414371687}
   - {fileID: 1863159317}
+  - {fileID: 630838604}
+  - {fileID: 943934114}
   m_Father: {fileID: 1877055009}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!65 &1627584834
@@ -88450,6 +89256,7 @@ MonoBehaviour:
   DoorRight: {fileID: 1306855157}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1001 &1787209249
 PrefabInstance:
@@ -89224,6 +90031,7 @@ MonoBehaviour:
   DoorRight: {fileID: 793567260}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1001 &1801449224
 PrefabInstance:
@@ -91980,6 +92788,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
       propertyPath: m_Name
       value: Heat_Resistant_Mat (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
+      propertyPath: m_TagString
+      value: TableSide2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -99075,6 +99887,7 @@ MonoBehaviour:
   DoorRight: {fileID: 800851684}
   openAngleY: 120
   duration: 0.6
+  interactionAnchor: {fileID: 0}
   isOpen: 0
 --- !u!1 &2003340291
 GameObject:
@@ -101095,6 +101908,33 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5412551146526602052, guid: 9e647dce27212e7478c09eb1a526c213, type: 3}
   m_PrefabInstance: {fileID: 2063942653}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2064359143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
+  m_PrefabInstance: {fileID: 743889983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &2064359146
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064359143}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6474427843046017058, guid: bb5244d11352fbd46b22d385d6007dad, type: 3}
 --- !u!1 &2066849537
 GameObject:
   m_ObjectHideFlags: 0
@@ -101642,6 +102482,10 @@ MonoBehaviour:
   gasPumpSprite: {fileID: 0}
   hideLegacyGasControls: 1
   legacyGasControls: []
+  showCollectProducts: 1
+  showCabinetIndicator: 1
+  cabinetInteractDistance: 3
+  cabinetIndicatorSize: {x: 48, y: 48}
   showExitInteractionButton: 1
   exitInteractionButtonSize: {x: 44, y: 44}
   exitInteractionButtonPosition: {x: -16, y: -16}
@@ -101656,6 +102500,8 @@ MonoBehaviour:
   sinkWashButtonSprite: {fileID: 0}
   hideLegacySinkWashButtons: 1
   legacySinkWashControls: []
+  sinkZoneOverride: {fileID: 0}
+  sinkItemSpacing: 0.1
   cardHoldTime: 3.5
   showKeyHints: 1
   accentColor: {r: 0.3, g: 0.88, b: 0.8, a: 1}
@@ -106190,15 +107036,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 3745312564605761646}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e46ef3a1a35f8ec4296f6737cbd3534a, type: 3}
+  m_Script: {fileID: 11500000, guid: eebc53d9abf5af442b3456f09189e542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SampleReceive
   substanceData: {fileID: 0}
   currentVolumeMl: 0
   liquidRenderer: {fileID: 1766995344585948496}
   liquidTransform: {fileID: 184972477116083999}
-  gasBottleSpot: {fileID: 0}
-  sampleDishSpot: {fileID: 0}
+  gasBottleSpot: {fileID: 943934114}
+  sampleDishSpot: {fileID: 630838604}
   snapDuration: 0.35
 --- !u!114 &8046720498783130894
 MonoBehaviour:
