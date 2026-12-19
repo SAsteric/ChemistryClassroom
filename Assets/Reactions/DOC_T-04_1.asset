@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: DOC_T-04_1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 375a4b8f471a79e4f9dec694ddfe408e, type: 2}
+    count: 3
+  products:
+  - substance: {fileID: 11400000, guid: 577ba56e5d9a4464daec646292c67a2d, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: e113282b5915fa1458078cb6dae69a0b, type: 2}
+    count: 3
+  conditions: 1
+  description: "M\xF4 ph\u1ECFng gi\xE1o d\u1EE5c: 2Al + 3CuSO4 -> Al2(SO4)3 + 3Cu"

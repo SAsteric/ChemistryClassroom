@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: DOC_K-5_1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: 3fc121954bcd4036bd0a75a7883a6925, type: 2}
+    count: 2
+  products:
+  - substance: {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1
+  conditions: 3
+  description: "M\xF4 ph\u1ECFng gi\xE1o d\u1EE5c: 2KCl -> 2K + Cl2"

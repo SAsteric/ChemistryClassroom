@@ -22,5 +22,5 @@ MonoBehaviour:
     count: 2
   - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
     count: 1
-  conditions: 0
+  conditions: 4
   description: "Natri ph\u1EA3n \u1EE9ng m\u1EA1nh v\u1EDBi n\u01B0\u1EDBc sinh kh\xED hi\u0111ro v\xE0 dung d\u1ECBch ki\u1EC1m"

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: DOC_Na-4_1
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: fd44eb9db1eddeb4e813e9bb3adca6a7, type: 2}
+    count: 4
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 1
+  products:
+  - substance: {fileID: 11400000, guid: 104e09d59e92f5b40901c76cfadb5001, type: 2}
+    count: 2
+  conditions: 1
+  description: "M\xF4 ph\u1ECFng gi\xE1o d\u1EE5c: 4Na + O2 -> 2Na2O"

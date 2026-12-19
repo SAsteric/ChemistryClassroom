@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: AuCl3
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: "V\xE0ng (III) clorua"
+  vietnameseName: "V\xE0ng (III) clorua"
+  isColorless: 0
+  isSolid: 0
+  isGas: 0
+  molarMass: 303.33
+  color: {r: 0.95, g: 0.65, b: 0.08, a: 1}
+  formula: AuCl3
+  description: 
+  composedOf: []
