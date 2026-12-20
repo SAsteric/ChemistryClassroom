@@ -8,48 +8,6 @@ using UnityEngine.UI;
 using UnityEditor;
 #endif
 
-// NOTE: if the compiler cannot find InventoryManager / PlayerInteract /
-// PlayerController / PickupItem / BottleController / BeakerController /
-// PipetController / AudioManager / SubstanceData, those team scripts live
-// in a namespace. Open them, look at their "namespace ..." lines, and add
-// matching "using ...;" lines below this one.
-
-/// The gameplay HUD for the chemistry game - PC AND touch.
-/// ----------------------------------------------------------------------------
-/// FILE MAP - one class, split into five responsibility-based files.
-/// ChemistryHUD.cs: settings, state and main lifecycle (Unity script GUID).
-/// ChemistryHUD.Build.cs: all UI layout, widgets, fonts and sprite helpers.
-/// ChemistryHUD.Input.cs: input, inventory actions and table selection.
-/// ChemistryHUD.Lifecycle.cs: equipment, gas, sink and navigation controls.
-/// ChemistryHUD.Updates.cs: HUD refresh, reaction toast and outlines.
-/// PauseMenu.cs: independent modal pause menu and gameplay input guard.
-///
-/// QUICK ANSWERS:
-///   How do I add it to a scene?     "Chemistry > HUD > Add HUD To Current Scene"
-///                                    (or add the component, then its context
-///                                    menu "Build UI"; details: region Building)
-///   Buttons do nothing when tapped?  The HUD creates a missing
-///                                    EventSystem at runtime (Input System UI
-///                                    module or the legacy one). Buttons are
-///                                    ordinary Unity Buttons - one input route
-///                                    for PC and mobile alike.
-///   Which parts appear where?       slots = bottom center; name card = top
-///                                    center; indicator = screen center; toast
-///                                    = below the card; DROP = bottom right
-///                                    (touch); key hints = bottom left (PC);
-///                                    side arrows = screen edges (lab table,
-///                                    auto-hide at dead ends); table panel =
-///                                    bottom right at the lab table (bottle
-///                                    selection + extract/pour UI).
-///   How is the team's code used?    read-only reflection for their private
-///                                    fields, public methods for actions -
-///                                    their scripts are never modified.
-///   What if I see it twice?         Duplicate guard in Lifecycle: extra
-///                                    copies disable themselves in Awake.
-///   Reactions toast how?            Hooks their beaker's log line, looks up
-///                                    the equation in their ReactionDatabase.
-
-
 [AddComponentMenu("Chemistry/Chemistry HUD")]
 [DisallowMultipleComponent]
 public partial class ChemistryHUD : MonoBehaviour

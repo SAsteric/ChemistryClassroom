@@ -14,6 +14,20 @@ public class SampleReceive : MonoBehaviour
 
     public ReactionData ProducedReaction { get; private set; }
     public ReactionCondition ProducedConditions { get; private set; }
+    public bool HasSample => substanceData != null && currentVolumeMl > 0f
+        && !float.IsInfinity(currentVolumeMl);
+
+    // Same anchors used by OnCollisionEnter when TableSide2 snaps a sample home.
+    public bool AtSampleSpot
+    {
+        get
+        {
+            Transform spot = CompareTag("SampleGasBottle") ? gasBottleSpot :
+                CompareTag("SampleDish") ? sampleDishSpot : null;
+            return isActiveAndEnabled && spot != null &&
+                (transform.position - spot.position).sqrMagnitude <= 0.05f * 0.05f;
+        }
+    }
     private void Start()=>ClearSample();
     public bool TryReceiveProducedSample(SubstanceData substance,float amount,ReactionData reaction,ReactionCondition conditions)
     {

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65114091f3fcb3489cd52c094a7ea26, type: 3}
+  m_Name: FeCl3_Electrolysis
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionData
+  reactants:
+  - substance: {fileID: 11400000, guid: eba314f83d22e20448402b0e5925f266, type: 2}
+    count: 2
+  products:
+  - substance: {fileID: 11400000, guid: 7fc16051a1944fb69e3cea536db7ea8d, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1
+  conditions: 2
+  description: "\u0110i\u1EC7n ph\xE2n s\u1EAFt(III) clorua trong m\xF4 ph\u1ECFng. Ion Fe\xB3\u207A b\u1ECB kh\u1EED th\xE0nh Fe\xB2\u207A. Kh\xED clo tho\xE1t ra \u1EDF c\u1EF1c d\u01B0\u01A1ng. Dung d\u1ECBch chuy\u1EC3n d\u1EA7n sang m\xE0u l\u1EE5c nh\u1EA1t."
