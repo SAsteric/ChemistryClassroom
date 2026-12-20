@@ -111,6 +111,8 @@ public class BottleLiquidLevel : MonoBehaviour
         bool gas = substance.isGas && !aqueousSolution;
         bool solid = substance.isSolid && !aqueousSolution;
         bool metal = solid && substance is ElementData;
+        bool looseMetal = metal && !metalPowder &&
+            !(bottle.transform.parent && bottle.transform.parent.name.StartsWith("Stock_", System.StringComparison.Ordinal));
         if (gas && substance.isColorless) return;
 
         if (contentRenderer == null) contentRenderer = GetComponent<Renderer>();
@@ -122,9 +124,9 @@ public class BottleLiquidLevel : MonoBehaviour
         if (solid)
         {
             tint.a = 1f;
-            smoothness = metal && !metalPowder ? 0.47f : 0.15f;
+            smoothness = looseMetal ? 0.47f : 0.15f;
             if (substance == litmusPaper) BuildPaperStrips(fill);
-            else if (metal && !metalPowder) BuildMetal((ElementData)substance, fill);
+            else if (looseMetal) BuildMetal((ElementData)substance, fill);
             else BuildFill(Mathf.Lerp(Wall[0].y, .105f, fill), true);
         }
         else if (gas)
@@ -142,7 +144,7 @@ public class BottleLiquidLevel : MonoBehaviour
         }
 
         properties.SetColor("_BaseColor", tint);
-        properties.SetFloat("_Metallic", metal ? (metalPowder ? .24f : .62f) : 0f);
+        properties.SetFloat("_Metallic", metal ? (looseMetal ? .62f : .24f) : 0f);
         properties.SetFloat("_Smoothness", smoothness);
         contentRenderer.SetPropertyBlock(properties);
     }
@@ -166,13 +168,15 @@ public class BottleLiquidLevel : MonoBehaviour
             indices.Add(c);
         }
 
-        void Ring(float radius, float y, float variation = 0f)
+        void Ring(float radius, float y, float variation = 0f, float grit = 0f)
         {
             int start = vertices.Count;
             for (int i = 0; i < Segments; i++)
             {
                 float angle = 2 * Mathf.PI * i / Segments;
                 float offset = variation * (Mathf.Sin(3 * angle) + .45f * Mathf.Sin(7 * angle + start));
+                if (grit > 0f)
+                    offset += grit * (2f * Mathf.Repeat(Mathf.Sin(i * 71f + start) * 4375f, 1f) - 1f);
                 vertices.Add(new Vector3(radius * Mathf.Cos(angle), y + offset, radius * Mathf.Sin(angle)));
                 if (start == 0) continue;
                 int a = start + i, b = start + (i + 1) % Segments;
@@ -211,10 +215,13 @@ public class BottleLiquidLevel : MonoBehaviour
 
         if (powder)
         {
-            // A slightly uneven heap with a raised centre and a matte surface.
-            Ring(radius * .92f, height + rise * .20f, rise * .13f);
-            Ring(radius * .61f, height + rise * .60f, rise * .12f);
-            Ring(radius * .25f, height + rise * .91f, rise * .06f);
+            // Fixed surface noise keeps the powder grains stable as the bottle empties.
+            for (int i = 1; i <= 14; i++)
+            {
+                float t = i / 15f;
+                Ring(radius * (1f - t), height + rise * t * (1.8f - .8f * t),
+                    rise * .14f * (1f - t), rise * .065f);
+            }
             height += rise;
         }
         int lastRing = vertices.Count - Segments;
