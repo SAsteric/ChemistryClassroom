@@ -19,7 +19,7 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     [SerializeField] private ElectrolysisElectrodes electrodes;
     [SerializeField] private Renderer powerLight;
     [SerializeField] private TMP_Text voltageDisplay;
-    [SerializeField] private Profile defaultProfile=new Profile();
+    [SerializeField] private Profile defaultProfile = new Profile();
     private readonly Dictionary<SubstanceData,float> solutionVolumes=new Dictionary<SubstanceData,float>();
     [SerializeField] private float maxCapacityMl=250f;
     [SerializeField] private float colorTransitionDuration=.5f;
@@ -57,6 +57,11 @@ public sealed class ElectrolysisVisual : MonoBehaviour
     public void SpreadLiquidColor(Pole pole,SubstanceData substance,float duration){if(liquid!=null)liquid.SpreadLiquidColor(pole,ResolveSubstanceColor(substance,Color.white),duration);}
     public void SetLiquidLevels(float cathodeLevel,float anodeLevel){if(liquid!=null)liquid.SetLevels(cathodeLevel,anodeLevel);}
     public void SetMetalDeposit(Pole pole,float amount){if(electrodes!=null)electrodes.SetMetalDeposit(pole,amount);}
+    public void SetDepositColor(Pole pole, SubstanceData substance)
+    {
+        if (electrodes != null)
+            electrodes.SetDepositColor(pole, ResolveSubstanceColor(substance, Color.white));
+    }
     public void SetElectrodeCorrosion(Pole pole,float amount){if(electrodes!=null)electrodes.SetElectrodeCorrosion(pole,amount);}
     public void SetCrystalGrowth(Pole pole,float amount){if(electrodes!=null)electrodes.SetCrystalGrowth(pole,amount);}
     private static Color ResolveSubstanceColor(SubstanceData substance,Color fallback)=>substance==null?fallback:substance.isColorless?new Color(1f,1f,1f,.15f):substance.color;
@@ -213,26 +218,62 @@ public sealed class ElectrolysisVisual : MonoBehaviour
         Debug.LogWarning("Không tìm thấy phản ứng điện phân phù hợp.");
     }
     public void StopElectrolysisReaction(){if(electrolysisCoroutine!=null){StopCoroutine(electrolysisCoroutine);electrolysisCoroutine=null;}}
-    private IEnumerator ElectrolysisReactionRoutine(ReactionData reaction,float startScale,ReactionCondition actualCondition)
+    private IEnumerator ElectrolysisReactionRoutine(ReactionData reaction, float startScale, ReactionCondition actualCondition)
     {
-        yield return null;Debug.Log("Phản ứng điện phân đang xảy ra!");
-        bool producesSolid=false;foreach(var product in reaction.products){if(product.substance!=null&&product.substance.isSolid){producesSolid=true;break;}}
-        float totalElapsed=0f,duration=Mathf.Max(.5f,reactionDuration);
-        while(true)
+        yield return null;
+        Debug.Log("Phản ứng điện phân đang xảy ra!");
+
+        SubstanceData solidProduct = null;
+        foreach (var product in reaction.products)
         {
-            if(solutionVolumes.Count==0)break;
-            float step=Time.deltaTime/duration;if(step<=0f){yield return null;continue;}
-            float limit=GetLimitingReactionScale(reaction);if(limit<=0f||float.IsInfinity(limit))break;
-            float tickScale=Mathf.Min(startScale*step,limit);if(tickScale<=0f)break;
-            bool exhausted=ApplyReactionSlice(reaction,tickScale);lastProducedReaction=reaction;lastProducedConditions=actualCondition;
-            if(producesSolid){totalElapsed+=Time.deltaTime;float depositProgress=Mathf.Clamp01(totalElapsed/duration);SetMetalDeposit(Pole.Cathode,depositProgress);SetCrystalGrowth(Pole.Cathode,depositProgress);}
-            RefreshSolutionVisuals();if(exhausted)break;yield return null;
+            if (product.substance != null && product.substance.isSolid && !product.substance.isGas)
+            {
+                solidProduct = product.substance;
+                break;
+            }
         }
-        if(producesSolid){SetMetalDeposit(Pole.Cathode,1f);SetCrystalGrowth(Pole.Cathode,1f);}
-        electrolysisCoroutine=null;Debug.Log("Phản ứng điện phân hoàn tất.");
-        foreach(var item in solutionVolumes)
-            if(item.Key != null && item.Value > 0f && IsProducedElectrolysisProduct(item.Key))
-                Debug.Log($"[Electrolysis product] {item.Key.Formula}: {item.Value:0.###}; solid={item.Key.isSolid}; gas={item.Key.isGas}",this);
+        bool producesSolid = solidProduct != null;
+        if (producesSolid)
+        {
+            SetDepositColor(Pole.Cathode, solidProduct);
+        }
+
+        float totalElapsed = 0f, duration = Mathf.Max(.5f, reactionDuration);
+        while (true)
+        {
+            if (solutionVolumes.Count == 0) break;
+            float step = Time.deltaTime / duration;
+            if (step <= 0f) { yield return null; continue; }
+            float limit = GetLimitingReactionScale(reaction);
+            if (limit <= 0f || float.IsInfinity(limit)) break;
+            float tickScale = Mathf.Min(startScale * step, limit);
+            if (tickScale <= 0f) break;
+
+            bool exhausted = ApplyReactionSlice(reaction, tickScale);
+            lastProducedReaction = reaction;
+            lastProducedConditions = actualCondition;
+            if (producesSolid)
+            {
+                totalElapsed += Time.deltaTime;
+                float depositProgress = Mathf.Clamp01(totalElapsed / duration);
+                SetMetalDeposit(Pole.Cathode, depositProgress);
+                SetCrystalGrowth(Pole.Cathode, depositProgress);
+            }
+            RefreshSolutionVisuals();
+            if (exhausted) break;
+            yield return null;
+        }
+
+        if (producesSolid)
+        {
+            SetMetalDeposit(Pole.Cathode, 1f);
+            SetCrystalGrowth(Pole.Cathode, 1f);
+        }
+        electrolysisCoroutine = null;
+        Debug.Log("Phản ứng điện phân hoàn tất.");
+        foreach (var item in solutionVolumes)
+            if (item.Key != null && item.Value > 0f && IsProducedElectrolysisProduct(item.Key))
+                Debug.Log($"[Electrolysis product] {item.Key.Formula}: {item.Value:0.###}; solid={item.Key.isSolid}; gas={item.Key.isGas}", this);
     }
     private bool ApplyReactionSlice(ReactionData reaction,float scale)
     {

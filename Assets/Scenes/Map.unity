@@ -58479,6 +58479,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 013890adb5b7cdd4581b3f0e349bd85c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LabTapWater
+  handle: {fileID: 0}
+  handleTarget: {fileID: 0}
+  water: {fileID: 0}
+  localAxis: {x: 1, y: 0, z: 0}
+  allowManualHandle: 0
+  waterLeadIn: 0.15
+  waterAfterRinse: 0.15
+  fallbackLiftTime: 0.5
 --- !u!1001 &1122164862
 PrefabInstance:
   m_ObjectHideFlags: 0
