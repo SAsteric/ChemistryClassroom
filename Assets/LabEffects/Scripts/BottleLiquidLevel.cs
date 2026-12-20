@@ -123,6 +123,9 @@ public class BottleLiquidLevel : MonoBehaviour
 
         if (solid)
         {
+            // Powder appearance differs from the bulk metal or dissolved reagent.
+            if (substance.Formula == "Fe") tint = new Color(.32f, .33f, .35f);
+            else if (substance.Formula == "KMnO4") tint = new Color(.22f, .08f, .25f);
             tint.a = 1f;
             smoothness = looseMetal ? 0.47f : 0.15f;
             if (substance == litmusPaper) BuildPaperStrips(fill);

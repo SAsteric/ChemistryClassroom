@@ -181,6 +181,13 @@ public partial class ChemistryHUD : MonoBehaviour
             chemistryContext = true;
             swatch = bottle.Substance;
             name = CardChemicalName(swatch, "Chai hóa chất");
+            // Stock labels use shortened names for the bottle and the inventory.
+            if (swatch != null && bottle.TryGetComponent<PickupItem>(out var bottleItem) &&
+                !string.IsNullOrWhiteSpace(bottleItem.itemName) &&
+                (bottleItem.itemName.EndsWith("(" + swatch.Formula + ")") ||
+                 (!string.IsNullOrEmpty(swatch.DisplayName) &&
+                  bottleItem.itemName.EndsWith(swatch.DisplayName, System.StringComparison.OrdinalIgnoreCase))))
+                name = bottleItem.itemName;
             info.Add("Chai: " + CardVolume(bottle.CurrentVolume));
         }
         else if (selectedBeaker != null || heldBeaker != null)
