@@ -79,6 +79,51 @@ public partial class ChemistryHUD : MonoBehaviour
 
     // ItemNameCard: chỉ đọc trạng thái thực tế từ các hệ thống có sẵn.
     // Không lưu thêm thể tích, không tạo thêm Canvas hoặc HUD.
+    private static string VesselName(SampleReceive sample)
+    {
+        return sample.CompareTag("SampleGasBottle") ? "Bình khí" : "Khay mẫu";
+    }
+
+    private static string SampleContents(SampleReceive sample)
+    {
+        if (!sample.HasSample) return "Trống";
+        string amount = sample.currentVolumeMl < .01f ? "< 0.01" : sample.currentVolumeMl.ToString("0.##");
+        return CardChemicalName(sample.substanceData, "Mẫu") + " · " + amount + " đv";
+    }
+
+    private static string StationLine(SampleReceive sample, string label)
+    {
+        return label + " · " + (sample != null ? SampleContents(sample) : "Chưa đặt lên bàn");
+    }
+
+    private bool SampleCard(PickupItem equipped, out string title, out string detail,
+        out SubstanceData colour)
+    {
+        title = detail = "";
+        colour = null;
+        if (SelectedMachine() != null)
+        {
+            title = StationLine(TableSample(true), "Bình khí");
+            detail = StationLine(TableSample(false), "Khay mẫu");
+            return true;
+        }
+
+        SampleReceive sample = SinkMode ? BasinDish() : null;
+        if (!sample && equipped) sample = equipped.GetComponentInChildren<SampleReceive>(true);
+        if (!sample && !SinkMode && player != null && !player.isOnTable && !player.onEquipment &&
+            equipped == null && viewCam != null)
+        {
+            Ray ray = viewCam.ViewportPointToRay(new Vector3(.5f, .5f, 0f));
+            if (Physics.Raycast(ray, out RaycastHit hit, interact != null ? interact.interactRange : 3f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                sample = hit.collider.GetComponentInParent<SampleReceive>();
+        }
+        if (!sample) return false;
+        title = VesselName(sample);
+        detail = SampleContents(sample);
+        if (sample.HasSample) colour = sample.substanceData;
+        return true;
+    }
     private void UpdateCard()
     {
         PickupItem equipped = Equipped();
@@ -126,7 +171,12 @@ public partial class ChemistryHUD : MonoBehaviour
         bool chemistryContext = false;
         var info = new List<string>(3);
 
-        if (bottle != null)
+        bool sampleVisible = SampleCard(equipped, out name, out detail, out swatch);
+        if (sampleVisible)
+        {
+            chemistryContext = true;
+        }
+        else if (bottle != null)
         {
             chemistryContext = true;
             swatch = bottle.Substance;
@@ -150,7 +200,7 @@ public partial class ChemistryHUD : MonoBehaviour
             name = CardBeakerName(activeBeaker, out swatch);
         }
 
-        if (chemistryContext)
+        if (chemistryContext && !sampleVisible)
         {
             if (activePipet != null)
             {
@@ -163,7 +213,7 @@ public partial class ChemistryHUD : MonoBehaviour
                 info.Add("Cốc: " + CardVolume(beakerMl));
             detail = string.Join(" · ", info);
         }
-        else if (equipped != null)
+        else if (!sampleVisible && equipped != null)
         {
             name = string.IsNullOrEmpty(equipped.itemName) ? "Vật phẩm" : equipped.itemName;
         }
@@ -363,6 +413,8 @@ public partial class ChemistryHUD : MonoBehaviour
             {
                 SubstanceData sub = SubstanceOf(target);
                 string name = sub != null ? sub.DisplayName : target.itemName;
+                var pickedSample = target.GetComponentInChildren<SampleReceive>(true);
+                if (pickedSample != null) name = VesselName(pickedSample);
                 BottleController bottle = target.GetComponent<BottleController>();
                 if (bottle != null && bottle.CurrentVolume > 0.01f)
                     name += "  -  " + VolumeInfo(bottle.CurrentVolume);

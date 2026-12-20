@@ -17,6 +17,79 @@ public partial class ChemistryHUD : MonoBehaviour
     private DoorOpen cabinetTarget;
     private DoorOpen[] cachedCabinets = System.Array.Empty<DoorOpen>();
     private float nextCabinetScan;
+    private Button emptyGasButton, emptyDishButton;
+    private SampleReceive[] sampleContainers;
+    private float nextSampleScan;
+    private SampleReceive shownGas, shownDish;
+
+    private void CacheSamples()
+    {
+        if (sampleContainers != null && Time.unscaledTime < nextSampleScan) return;
+        sampleContainers = FindObjectsByType<SampleReceive>(FindObjectsInactive.Include);
+        nextSampleScan = Time.unscaledTime + 1f;
+    }
+
+    // Never use a global first-match lookup for a destructive action.
+    private SampleReceive TableSample(bool gas)
+    {
+        CacheSamples();
+        SampleReceive found = null;
+        foreach (SampleReceive s in sampleContainers)
+        {
+            if (s == null || s.gameObject.scene != gameObject.scene || !s.isActiveAndEnabled ||
+                !s.CompareTag(gas ? "SampleGasBottle" : "SampleDish") || !s.AtSampleSpot) continue;
+            var item = s.GetComponentInParent<PickupItem>();
+            if (item == null || InInventory(item)) continue;
+            if (found != null) return null;
+            found = s;
+        }
+        return found;
+    }
+
+    private SampleReceive BasinDish()
+    {
+        if (!SinkMode || sinkZone == null) return null;
+        SampleReceive empty = null;
+        foreach (var item in sinkItems)
+        {
+            if (!item || !item.gameObject.activeInHierarchy || InInventory(item)) continue;
+            var dish = item.GetComponentInChildren<SampleReceive>();
+            if (!dish || !dish.isActiveAndEnabled || !dish.CompareTag("SampleDish")) continue;
+            if (dish.HasSample) return dish;
+            empty = dish;
+        }
+        return empty;
+    }
+
+    private void EmptyReturnedGas()
+    {
+        var machine = SelectedMachine();
+        if (PauseMenu.BlocksGameplayInput || !machine || machine.IsReactionRunning) return;
+        var gas = TableSample(true);
+        if (!gas || gas != shownGas || !gas.HasSample) return;
+        gas.ClearSample();
+        emptyGasButton.interactable = false;
+        ShowTextToast("Đã làm trống bình khí.");
+    }
+
+    private void EmptyDishInSink()
+    {
+        if (PauseMenu.BlocksGameplayInput || !SinkMode || SinkBusy) return;
+        ResolveSinkWashTargets();
+        Physics.SyncTransforms();
+        ScanSinkItems();
+        var dish = BasinDish();
+        if (!dish || dish != shownDish || !dish.HasSample || !IsContainerInSink(dish, sinkZone))
+        {
+            ShowTextToast("Đặt khay có mẫu vào bồn rửa.");
+            return;
+        }
+        // This clears a sample only. The beaker wash still requires a working tap.
+        dish.ClearSample();
+        emptyDishButton.interactable = false;
+        sinkNextScan = 0f;
+        ShowTextToast("Đã làm sạch khay mẫu.");
+    }
 
     private void LateUpdate()
     {
@@ -78,8 +151,20 @@ public partial class ChemistryHUD : MonoBehaviour
             sampleCollectionRow.anchoredPosition = tablePanelRect != null ? tablePanelRect.anchoredPosition : new Vector2(-20f, 92f);
             collectSolidRect = BuildSampleCollectionButton(sampleCollectionRow, "BtnCollectSolid", "THU RẮN", 0, OnCollectSolidClicked, out collectSolidButton);
             collectGasRect = BuildSampleCollectionButton(sampleCollectionRow, "BtnCollectGas", "THU KHÍ", 1, OnCollectGasClicked, out collectGasButton);
+            RectTransform clear = BuildSampleCollectionButton(sampleCollectionRow,
+                "BtnEmptyGas", "XẢ KHÍ", 0, EmptyReturnedGas, out emptyGasButton);
+            if (clear != null)
+            {
+                clear.sizeDelta = new Vector2(sampleCollectionRow.sizeDelta.x, Mathf.Max(44f, size * .65f));
+                clear.anchoredPosition = new Vector2(0f, size + gap);
+                emptyGasButton.image.color = new Color(.56f, .24f, .13f, .97f);
+            }
         }
         if (sampleCollectionRow != null) sampleCollectionRow.gameObject.SetActive(show);
+        shownGas = show ? TableSample(true) : null;
+        if (emptyGasButton != null)
+            emptyGasButton.interactable = show && !visual.IsReactionRunning &&
+                shownGas != null && shownGas.HasSample;
         if (collectSolidRect != null)
         {
             collectSolidRect.gameObject.SetActive(show);
@@ -808,6 +893,9 @@ public partial class ChemistryHUD : MonoBehaviour
         bool busy = SinkBusy;
         if (busy && PickupPopupIsOpen) ClosePickupPopup();
         sinkDropAll.interactable = ready && !busy && carried > 0;
+        shownDish = ready ? BasinDish() : null;
+        if (emptyDishButton != null)
+            emptyDishButton.interactable = !busy && shownDish != null && shownDish.HasSample;
         sinkWashButton.interactable = ready && !busy && sinkActiveTap != null &&
             sinkActiveTap.IsConfigured && washable > 0;
         sinkPickupAll.interactable = ready && !busy && sinkItems.Count > 0 && InventoryHasSpace();
@@ -842,6 +930,13 @@ public partial class ChemistryHUD : MonoBehaviour
         drop.offsetMin = new Vector2(0f,6f); drop.offsetMax = new Vector2(-3f,6f+h);
         pickup.anchorMin = new Vector2(.5f,1f); pickup.anchorMax = new Vector2(1f,1f);
         pickup.offsetMin = new Vector2(3f,6f); pickup.offsetMax = new Vector2(0f,6f+h);
+        emptyDishButton = CreateSinkButton("BtnEmptyDish", "RỬA KHAY", 0f, EmptyDishInSink, out _);
+        RectTransform dishRect = (RectTransform)emptyDishButton.transform;
+        dishRect.anchorMin = new Vector2(0f, 1f);
+        dishRect.anchorMax = new Vector2(1f, 1f);
+        dishRect.offsetMin = new Vector2(0f, h + 12f);
+        dishRect.offsetMax = new Vector2(0f, 2f * h + 12f);
+        emptyDishButton.image.color = new Color(.055f, .39f, .41f, .97f);
         go.SetActive(false);
     }
     private Button CreateSinkButton(string name, string label, float x,
