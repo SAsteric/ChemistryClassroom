@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: Fe3O4
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: "Iron(II,III) oxide"
+  vietnameseName: "Oxit s\u1eaft t\u1eeb"
+  isColorless: 0
+  isSolid: 1
+  isGas: 0
+  molarMass: 231.531
+  color: {r: 0.133333, g: 0.145098, b: 0.164706, a: 1}
+  formula: Fe3O4
+  description:
+  composedOf:
+  - substance: {fileID: 11400000, guid: 137ea9b38251fca49854cc5d5cea5e49, type: 2}
+    count: 3
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 4

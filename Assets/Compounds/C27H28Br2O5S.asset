@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: C27H28Br2O5S
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: "Bromothymol blue indicator"
+  vietnameseName: "Bromothymol xanh"
+  isColorless: 0
+  isSolid: 0
+  isGas: 0
+  molarMass: 624.384
+  color: {r: 0.270588, g: 0.611765, b: 0.4, a: 1}
+  formula: C27H28Br2O5S
+  description:
+  composedOf:
+  - substance: {fileID: 11400000, guid: 6ea1c02f2114f9e4080b2759b7ad3d2f, type: 2}
+    count: 27
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 28
+  - substance: {fileID: 11400000, guid: 2f00540fdb0801f499e2d4543ff6f866, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 5
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1
