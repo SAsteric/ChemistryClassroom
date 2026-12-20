@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: Starch
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Starch
+  vietnameseName: "Tinh b\u1ed9t"
+  isColorless: 0
+  isSolid: 1
+  isGas: 0
+  molarMass: 162.14
+  color: {r: 1.0, g: 0.992157, b: 0.956863, a: 1}
+  formula: "(C6H10O5)n"
+  description: "Kh\u1ed1i l\u01b0\u1ee3ng mol t\u00ednh theo m\u1ed9t m\u1eaft x\u00edch."
+  composedOf:
+  - substance: {fileID: 11400000, guid: 6ea1c02f2114f9e4080b2759b7ad3d2f, type: 2}
+    count: 6
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 10
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 5

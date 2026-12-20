@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: C16H18ClN3S
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: "Methylene blue solution"
+  vietnameseName: "Xanh metylen"
+  isColorless: 0
+  isSolid: 0
+  isGas: 0
+  molarMass: 319.851
+  color: {r: 0.090196, g: 0.298039, b: 0.670588, a: 1}
+  formula: C16H18ClN3S
+  description:
+  composedOf:
+  - substance: {fileID: 11400000, guid: 6ea1c02f2114f9e4080b2759b7ad3d2f, type: 2}
+    count: 16
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 18
+  - substance: {fileID: 11400000, guid: 237005703f2936d47b9f34be731d063a, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 1a98c4e91e97cb3458cd152c30cbf481, type: 2}
+    count: 3
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 1

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: PotashAlum
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: Potassium alum
+  vietnameseName: "Ph\u00e8n chua"
+  isColorless: 0
+  isSolid: 1
+  isGas: 0
+  molarMass: 474.39
+  color: {r: 0.960784, g: 0.960784, b: 0.980392, a: 1}
+  formula: "KAl(SO4)2\u00b712H2O"
+  description: ""
+  composedOf:
+  - substance: {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: 3a463959d4772da4d8bd7644bc36f3b3, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: ba6aa2f0d0eb2f64fb2edaf94f1e8293, type: 2}
+    count: 2
+  - substance: {fileID: 11400000, guid: 603a76d843b34f640bd1ce8257ad046c, type: 2}
+    count: 20
+  - substance: {fileID: 11400000, guid: 1f5543a2ed9baa44492bbbd578d5812d, type: 2}
+    count: 24

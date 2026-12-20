@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e0735d298f7e6341aeeee6a1a77a3a5, type: 3}
+  m_Name: KI
+  m_EditorClassIdentifier: Assembly-CSharp::CompoundData
+  englishName: "Potassium iodide solution"
+  vietnameseName: "Kali iodua (dd)"
+  isColorless: 1
+  isSolid: 0
+  isGas: 0
+  molarMass: 166.002
+  color: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+  formula: KI
+  description:
+  composedOf:
+  - substance: {fileID: 11400000, guid: 81d5281efd74f9b4bb441a68f4b186da, type: 2}
+    count: 1
+  - substance: {fileID: 11400000, guid: f0753622125118a448ce9ea4be25a701, type: 2}
+    count: 1
