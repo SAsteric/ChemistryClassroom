@@ -11,7 +11,7 @@ public class SampleReceive : MonoBehaviour
     [SerializeField] private Transform gasBottleSpot;
     [SerializeField] private Transform sampleDishSpot;
     [SerializeField] private float snapDuration = 0.35f;
-    private Coroutine snapRoutine;
+
     public ReactionData ProducedReaction { get; private set; }
     public ReactionCondition ProducedConditions { get; private set; }
     private void Start()=>ClearSample();
