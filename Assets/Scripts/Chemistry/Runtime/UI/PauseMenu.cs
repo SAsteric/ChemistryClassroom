@@ -125,10 +125,16 @@ public sealed class PauseMenu : MonoBehaviour
     private static bool PausePressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
+        if (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame) return true;
+#endif
+        return EscapePressed();
+    }
+
+    private static bool EscapePressed()
+    {
+#if ENABLE_INPUT_SYSTEM
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) return true;
-        Gamepad pad = Gamepad.current;
-        if (pad != null && pad.startButton.wasPressedThisFrame) return true;
 #endif
 #if ENABLE_LEGACY_INPUT_MANAGER
         if (Input.GetKeyDown(KeyCode.Escape)) return true;
@@ -221,10 +227,30 @@ public sealed class PauseMenu : MonoBehaviour
 
         if (PausePressedThisFrame())
         {
+            if (!paused && EscapePressed() && TryLeaveStation()) return;
             if (!paused) Open();
             else if (currentPage == Page.Main) Resume();
             else ShowPage(Page.Main);
         }
+    }
+
+    private bool TryLeaveStation()
+    {
+        foreach (PlayerController player in FindObjectsByType<PlayerController>())
+        {
+            if (!player.isActiveAndEnabled || player.gameObject.scene != gameObject.scene) continue;
+            if (!player.isOnTable && !player.isUsingSink && !player.onEquipment) continue;
+
+            blockedThroughFrame = Time.frameCount;
+            EndDesktopPointer();
+            foreach (HoldButton hold in FindObjectsByType<HoldButton>())
+                if (hold != null) hold.CancelHold();
+            foreach (ChemistryHUD hud in FindObjectsByType<ChemistryHUD>())
+                if (hud != null) hud.ReleaseAmountFocusForPause();
+            player.ExitInteraction();
+            return true;
+        }
+        return false;
     }
 
     private void LateUpdate()
@@ -675,3 +701,4 @@ public sealed class PauseMenu : MonoBehaviour
         return rect;
     }
 }
+

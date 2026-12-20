@@ -1244,6 +1244,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   SFXAudioSource: {fileID: 628499243}
   MusicAudioSource: {fileID: 1330711332}
+  HeatloopSource: {fileID: 0}
+  ElecloopSource: {fileID: 0}
   completeMixClip: {fileID: 0}
   putLiquidInClip: {fileID: 0}
   burnSoundClip: {fileID: 0}
@@ -1251,6 +1253,17 @@ MonoBehaviour:
   placeItemClip: {fileID: 0}
   newItemFoundClip: {fileID: 0}
   btnClick: {fileID: 0}
+  pourClip: {fileID: 0}
+  stirLoop: {fileID: 0}
+  heatLoop: {fileID: 0}
+  electrolysisLoop: {fileID: 0}
+  loopVolumeScale: 0.8
+  gasClip: {fileID: 0}
+  combustionClip: {fileID: 0}
+  burstClip: {fileID: 0}
+  thermalClip: {fileID: 0}
+  precipitateClip: {fileID: 0}
+  neutralizeClip: {fileID: 0}
   SFX: {fileID: 1928912593}
   Music: {fileID: 845799722}
 --- !u!4 &717506358
@@ -1990,11 +2003,13 @@ MonoBehaviour:
   EnterLabBtn: {fileID: 1923320323}
   ExitLabBtn: {fileID: 1802180273}
   SettingBtn: {fileID: 193636091}
+  musicSlider: {fileID: 845799722}
+  sfxSlider: {fileID: 1928912593}
+  audioManager: {fileID: 717506357}
   mouseSensitiveSlider: {fileID: 0}
   InteractUI: {fileID: 0}
   MobileUI: {fileID: 0}
   PcUI: {fileID: 0}
-  audio: {fileID: 0}
 --- !u!4 &1075016054
 Transform:
   m_ObjectHideFlags: 0
